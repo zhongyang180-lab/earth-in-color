@@ -1012,8 +1012,8 @@ header[inert],footer[inert]{opacity:.58;pointer-events:none}body:has(main[aria-b
 #gemWorld #mSample:disabled{opacity:.78;color:#cfdfdf;cursor:default;background:#08162191}
 
 
-#gemWorld #mineralBar{display:flex;width:max-content;padding:3px;background:#041521df;border:1px solid #ffdf9666;border-radius:20px;margin:10px 0 5px;pointer-events:auto}
-#gemWorld #mineralBar button{color:#fff1d3;padding:5px 12px;font-size:12px;border-radius:16px}
+#gemWorld #mineralBar{position:relative;z-index:6;display:flex;width:max-content;padding:3px;background:#041521df;border:1px solid #ffdf9666;border-radius:20px;margin:10px 0 5px;pointer-events:auto}
+#gemWorld #mineralBar button{color:#fff1d3;padding:5px 12px;font-size:12px;border-radius:16px;pointer-events:auto;cursor:pointer;touch-action:manipulation}
 #gemWorld #mineralBar button[aria-pressed=true]{background:#ffda90;color:#142332}
 #oreNote{font-size:11px;color:#ffeaca;text-shadow:0 1px 3px black,0 1px 6px black}
 @media(max-height:670px),(max-width:600px){#gemWorld #mineralBar{margin:3px 0}#gemWorld #mineralBar button{padding:3px 8px}#mTools{margin-top:5px}}
@@ -4898,7 +4898,7 @@ function drawHUD(v){
  ids.forEach((id,i)=>{setTxt(id,L(['原地貌','表土矿物','底土矿物'][i],['Terrain','Topsoil','Subsoil'][i]));if($(id).getAttribute('aria-pressed')!==String(i===oreMode))$(id).setAttribute('aria-pressed',String(i===oreMode))})
  const data=oreMode===2?deep:soil
  const idx=hasPair(k)&&scLead(soil,k)>=0&&scLead(deep,k)>=0?dominant(data,k):-1
- setTxt('oreNote',idx<0?L('无配对数据或首位并列 · 保留地貌','No pair or tied · terrain only'):(oreMode?L('准星处 · 八组黏粒组分估算','All eight estimated clay groups at centre'):L('原地貌 · 下方为表土八组黏粒估算','Terrain view · eight topsoil clay estimates below')))
+ setTxt('oreNote',idx<0?L('无配对数据或首位并列 · 保留地貌','No pair or tied · terrain only'):(oreMode===1?L('表土矿物 · 准星处八组黏粒组分估算','Topsoil · all eight estimated clay groups at centre'):oreMode===2?L('底土矿物 · 准星处八组黏粒组分估算','Subsoil · all eight estimated clay groups at centre'):L('原地貌 · 下方为表土八组黏粒估算','Terrain view · eight topsoil clay estimates below')))
  setTxt('mExplain',mineralExplain(data,k,idx))
  setTxt('mPlace',nearestPlaceName())
  setTxt('mSource',L('来源：矿物 Ito & Wagai 2016 · PANGAEA（5′估算）；高程 ETOPO 2022 / Copernicus GLO-90；地名 Natural Earth 居民点。','Sources: minerals Ito & Wagai 2016 · PANGAEA (5′ estimates); elevation ETOPO 2022 / Copernicus GLO-90; settlements Natural Earth.'))
@@ -5069,7 +5069,7 @@ function landPick(x,y){
 }
 function reliefBinding(){
  scBind()
- ;['oreOff','oreTop','oreBase'].forEach((id,i)=>$(id).onclick=()=>{oreMode=i;drawSoon()})
+ ;['oreOff','oreTop','oreBase'].forEach((id,i)=>{const setOre=e=>{if(e)e.stopPropagation();oreMode=i;['oreOff','oreTop','oreBase'].forEach((x,j)=>$(x).setAttribute('aria-pressed',String(j===i)));drawSoon()};$(id).addEventListener('pointerdown',setOre);$(id).addEventListener('click',setOre)})
  $('mLaunch').onclick=()=>fly(0)
  $('mTiles').onclick=()=>{quitPath();enabledTiles(!modeTiles);if(modeTiles)pointCamera(...spot,4.85);else pointCamera(lon,lat,1.55)}
  $('mExit').onclick=leaveMountain
