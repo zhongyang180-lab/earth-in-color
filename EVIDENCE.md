@@ -30,4 +30,4 @@ Participant email: zhongyang180@gmail.com
 ## Links
 - Live: http://120.55.79.41/ · EN http://120.55.79.41/?lang=en
 - Mirror: http://43.112.65.191/
-- Repo: **[yang to fill after push]**
+- Repo: https://github.com/zhongyang180-lab/earth-in-color
