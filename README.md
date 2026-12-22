@@ -4,11 +4,11 @@
 
 核心问题：如果从矿物组成的视角重新观察地球，我们会发现一个怎样的世界？
 
-作品目标：通过科学数据、矿物岩彩与交互式地图，揭示全球矿物组成的空间差异，帮助公众认识隐藏在熟悉地表景观之下的矿物世界。 · 《大地有色》
+作品目标：通过科学数据、矿物岩彩与交互式地图，揭示全球矿物组成的空间差异，帮助公众认识隐藏在熟悉地表景观之下的矿物世界。
 
-**Where the Land Gets Its Colour** — an interactive mineral-pigment atlas of the Earth.
+**Seeing Earth Through Its Minerals** — an interactive mineral-pigment atlas of the Earth.
 
-Live: http://120.55.79.41/ (English: http://120.55.79.41/?lang=en) · Mirror: http://43.112.65.191/
+Live: https://earthincolor.us.ci/ (English: https://earthincolor.us.ci/?lang=en) · Mirror: http://120.55.79.41/
 
 ## The annoying problem
 
