@@ -2,6 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>window.__earlyAssets={};for(const u of['assets/soils.bin','assets/hue.webp','assets/gemRelief.bin','assets/lustre.bin','assets/top.webp','assets/spectra.bin','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:u.includes('soils')||u.includes('hue')||u.includes('gemRelief')?'high':'auto'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
 <style>
 *{box-sizing:border-box}body{margin:0;height:100dvh;background:#f6f0e0;color:#173344;--ink:#173344;--ser:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,serif;--sans:"Microsoft YaHei","Pingfang SC",sans-serif;--gold:#98713f;--sep:#b094618a;--red:#a14128;font:14px var(--sans);overflow:hidden;overscroll-behavior:none;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
@@ -1645,7 +1646,7 @@ const sleepMs=ms=>new Promise(r=>setTimeout(r,ms));
 // verified, each attempt has a generous timeout, backoff grows with jitter,
 // and later attempts bypass the HTTP cache in case a cached copy is corrupt.
 // Real download progress for the first-screen assets (bytes received / total).
-const LOAD_SIZES={'hue.webp':3243712,'top.webp':542416,'spectra.bin':78666,'soils.bin':4700967,'lands.bin':56505,'lustre.bin':1564223};
+const LOAD_SIZES={'hue.webp':3243712,'top.webp':542416,'spectra.bin':78299,'soils.bin':4601831,'lands.bin':49763,'lustre.bin':1546395,'gemRelief.bin':1809554};
 const LOAD_TOTAL=Object.values(LOAD_SIZES).reduce((a,b)=>a+b,0),loadGot={};
 let loadDone=false;
 function renderLoadProgress(){
@@ -1661,6 +1662,11 @@ function noteLoadBytes(url,n){
  renderLoadProgress()
 }
 async function fetchBlob(url,tries=5,bust=false){
+ if(!bust&&window.__earlyAssets&&window.__earlyAssets[url]){
+  const early=window.__earlyAssets[url];delete window.__earlyAssets[url];
+  try{const b=await Promise.race([early,sleepMs(90000).then(()=>{throw Error('early timeout')})]);
+   if(b&&b.size){noteLoadBytes(url,b.size);return b}}catch(e){}
+ }
  let err;
  for(let i=0;i<tries;i++){
   const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),90000);
@@ -1682,7 +1688,7 @@ async function fetchBlob(url,tries=5,bust=false){
  }
  throw err
 }
-const EXPECTED={spectra:220*720*11,soils:9*nland,lands:ww*hh/8,lustre:4*nland,stratum:9*nland};
+const EXPECTED={gemRelief:3072*1536,spectra:220*720*11,soils:9*nland,lands:ww*hh/8,lustre:4*nland,stratum:9*nland};
 const unpack=async id=>{
  let err;
  for(let i=0;i<3;i++){
@@ -1838,8 +1844,9 @@ function litLayers(){if(j>=0)return palette();return [...palette(),lithicLight(m
 async function start(round=0){
  try{
   translatePage();
-  const loaded=await loadPool([()=>raster('hue'),()=>raster('top'),()=>unpack('spectra'),()=>unpack('soils'),()=>unpack('lands'),()=>unpack('lustre')],3);
-  let hueTop=[loaded[0],loaded[1]];[em,soil,landmask,gleam]=loaded.slice(2);
+  const loaded=await loadPool([()=>unpack('soils'),()=>raster('hue'),()=>unpack('gemRelief'),()=>unpack('lustre'),()=>raster('top'),()=>unpack('spectra'),()=>unpack('lands')],6);
+  window.__gemRelief=loaded[2];
+  let hueTop=[loaded[1],loaded[4]];soil=loaded[0];gleam=loaded[3];em=loaded[5];landmask=loaded[6];
   images=[hueTop[0],hueTop[1],hueTop[0],hueTop[0]];deep=new Uint8Array(9*nland);
   for(let y=0,c=0;y<hh;y++){
    indexPrefix[y]=c;let p=y*512;for(let k=0;k<512;k++)c+=bits[landmask[p+k]]
@@ -6402,7 +6409,7 @@ function fail(){
 }
 async function init(){
  try{
-  reliefData=await unpack('gemRelief');if(reliefData.length!==3072*1536)throw Error('Terrain')
+  reliefData=window.__gemRelief||await unpack('gemRelief');if(reliefData.length!==3072*1536)throw Error('Terrain')
   prepareGPU()
   try{terrainEnabled();loadHeights().catch(console.error)}catch(err){console.error(err);mountains=null;gl.useProgram(program);gl.bindVertexArray(null);$('mStart').hidden=true}
   bind();reliefBinding();initialized=true;resizeGem();labels()
