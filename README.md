@@ -30,6 +30,13 @@ lets anyone interrogate every colour back to its data source.
   stretched pixels.
 - 306 representative mineral deposits (FINEPRINT, Jasansky et al. 2023,
   CC BY 4.0, doi:10.5281/zenodo.7369478), coordinates fully validated.
+- Three guided themes plus free exploration: (1) Two continents, one red?
+  — Amazon vs Australia side-by-side with composition bars, same-ruler
+  reveal, and pick-any-two-points comparison; (2) Equator to high latitudes
+  — preset transects across Africa, South America, Eurasia and Australia
+  with stacked composition / single-mineral curves; (3) The world beneath
+  — topsoil vs subsoil with a schematic profile, eight-group paired bars,
+  representative-contrast sites and a global difference map.
 - Interactions: peel topsoil vs subsoil, collect pigment chips, trace a
   transect, paint local pigments, 2D/3D globe with true-elevation relief
   (exaggeration slider, 1× = true scale, labelled), bilingual CN/EN.
