@@ -4,6 +4,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>window.__earlyAssets={};for(const u of['assets/soils.bin','assets/hue.webp','assets/gemRelief.bin','assets/lustre.bin','assets/top.webp','assets/spectra.bin','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:u.includes('soils')||u.includes('hue')||u.includes('gemRelief')?'high':'auto'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="preload" href="assets/f48ba1fd4549.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="assets/2c1a6a3214f2.woff" as="font" type="font/woff" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:0;height:100dvh;background:#f6f0e0;color:#173344;--ink:#173344;--ser:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,serif;--sans:"Microsoft YaHei","Pingfang SC",sans-serif;--gold:#98713f;--sep:#b094618a;--red:#a14128;font:14px var(--sans);overflow:hidden;overscroll-behavior:none;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 button,a{color:inherit;font:inherit}button{background:none;cursor:pointer;border:0;line-height:1.4;padding:0;-webkit-tap-highlight-color:transparent}button:hover,a:hover{color:var(--red)}button:disabled{opacity:.35;pointer-events:none}button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #ac4829;outline-offset:3px}button:active{transform:translateY(1px)}[hidden]{display:none!important}
@@ -1359,6 +1361,37 @@ header[inert],footer[inert]{opacity:.58;pointer-events:none}body:has(main[aria-b
  #depthProfile .profileBars{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:750px){#redCompare{left:3vw;top:6px;width:94vw}#depthWords .depBtns #depthRecommend{display:inline-block!important;padding:4px 7px}#themeHub{font-size:12px;white-space:nowrap}}
+
+/* Grok方案优化: loading fade, depth profile, mode key separation, touch labels, small text */
+#light,#places,.mapbuttons,#caption{transition:opacity .5s ease}
+body:not(.ready) :is(#light,#places,.mapbuttons,#caption,#redQuest){opacity:0!important;pointer-events:none!important}
+#depthProfile .profileBars div{grid-template-columns:max-content minmax(16px,1fr) max-content;gap:5px}
+#depthProfile .profileBars span,#depthProfile .profileBars em{white-space:nowrap}
+#depthProfile .profileBars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-height:720px){#depthProfile{padding-top:4px}#depthProfile .profileSchematic div{padding:4px 7px}#depthProfile .profileBars{gap:2px 10px}#depthProfile .profileBars i{height:6px}}
+@media(max-width:780px){#depthProfile{grid-template-columns:76px 1fr;gap:6px}#depthProfile .profileBars{font-size:10px;gap:3px 8px}#depthProfile .profileSchematic{font-size:10px}#depthProfile .profileSchematic div{padding:5px 6px}}
+#gemWorld #gModeKey{bottom:2.2%}
+@media(min-width:781px) and (max-height:860px){#gemWorld[data-mode="0"] #gModeKey{display:none}}
+#gemWorld #gFlat{flex-direction:column;gap:0;height:44px;line-height:1.15}
+#gemWorld #gFlat small{display:block;font-size:9px;font-weight:500;letter-spacing:.14em;color:#e8c58e}
+#foldUp{height:44px}
+@media(max-width:750px){#gemWorld #gFlat{height:40px}#foldUp{height:40px}}
+@media(pointer:coarse) and (max-width:780px){
+ #gemWorld .gtools{gap:9px}
+ #gemWorld .gtools button{flex-direction:column;gap:1px}
+ #gemWorld .gtools button span{display:block!important;font-size:8.5px;line-height:1.1;letter-spacing:.05em}
+ #gemWorld .gtools #gArchive span{display:none!important}
+ #gemWorld .gtools #gFlat span{font-size:12px}
+}
+.pick{font-size:clamp(12px,.95vw,15px);color:#3d2c1c}
+.set h3{color:#4c3a26}
+.set h3 small{font-size:11.5px;color:#6b543a}
+@media(max-width:1180px){.pick{font-size:11.5px}}
+@media(max-width:580px){.pick,.pick.long{font-size:11px}}
+.noteSummary{border:1px solid var(--sep);background:#f6ecd6;padding:10px 14px;margin:0 0 10px;font-size:13.5px;line-height:1.75}
+.noteToc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.noteToc button{border:1px solid var(--sep);border-radius:999px;padding:3px 11px;font-size:12px;background:#fff8e8;color:#5c341f}
+.noteToc button:hover{background:#f7e8c8}
 </style></head>
 <body data-src="0" class="cosmos">
 <header inert>
@@ -1465,7 +1498,7 @@ header[inert],footer[inert]{opacity:.58;pointer-events:none}body:has(main[aria-b
  <div class="gbrand"><svg viewBox="0 0 50 52" aria-hidden="true"><path d="M25 1 47 13V39L25 51 3 39V13ZM3 13 25 26 47 13M25 26V51M14 7 36 20V45M14 45V20L36 7M3 39 14 33M36 33 47 39"/></svg><span id="gBrand">大地有色</span><i></i><em>MINERAL ATLAS</em></div>
  <div class="gtools">
 <button id="gArchive"><svg viewBox="0 0 24 24"><path d="M3 6H21V21H3ZM2 2H22V6H2ZM9 10H15"/></svg><span></span><b id="gCount">0</b></button>
-<button id="gFlat" title="切换到2D平面图" aria-label="切换到2D平面图"><span>2D</span></button><button id="gGuide"><svg viewBox="0 0 24 24"><path d="M12 6Q6 2 2 5V20Q7 17 12 21Q17 17 22 20V5Q17 2 12 6V21"/></svg><span>读图</span></button><button id="gCapture"><svg viewBox="0 0 24 24"><path d="M3 7H7L9 4H15L17 7H21V20H3Z"/><circle cx="12" cy="13" r="4"/></svg><span>存画</span></button><button id="gFocus"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button><button id="gMines" type="button" aria-pressed="false" title="矿区图层 Mines" aria-label="矿区图层 Mines">⛏<span>矿区</span></button><button id="gLang">EN</button></div>
+<button id="gFlat" title="切换到2D平面图" aria-label="切换到2D平面图"><span>2D</span><small>平面图册</small></button><button id="gGuide"><svg viewBox="0 0 24 24"><path d="M12 6Q6 2 2 5V20Q7 17 12 21Q17 17 22 20V5Q17 2 12 6V21"/></svg><span>读图</span></button><button id="gCapture"><svg viewBox="0 0 24 24"><path d="M3 7H7L9 4H15L17 7H21V20H3Z"/><circle cx="12" cy="13" r="4"/></svg><span>存画</span></button><button id="gFocus"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button><button id="gMines" type="button" aria-pressed="false" title="矿区图层 Mines" aria-label="矿区图层 Mines">⛏<span>矿区</span></button><button id="gLang">EN</button></div>
 </div>
 <div id="gemIntro">
 <div id="gIntroTitle"><h2>大地有色</h2><div>Earth in Color</div></div>
@@ -1485,13 +1518,13 @@ header[inert],footer[inert]{opacity:.58;pointer-events:none}body:has(main[aria-b
 
 <div id="gInspect" hidden><div id="iTitle"></div><canvas id="iStone" tabindex="0"></canvas><div id="iChips"></div><div id="iRead"></div><div id="iActions"></div></div>
 <div id="gSide"><button id="gPeel" class="gMode" type="button" title="双层剥离" aria-label="双层剥离"><svg viewBox="0 0 28 28"><path d="M2 9 14 3 26 9 14 15Z M2 14 14 20 26 14 M2 19 14 25 26 19"/></svg><span></span></button><button id="gLens" class="gMode" type="button" title="读晶体" aria-label="读晶体"><svg viewBox="0 0 28 28"><circle cx="12" cy="12" r="8.5"/><path d="M18 18 25 25 M12 7 16 10 15 16 9 16 8 10Z"/></svg><span></span></button><button id="gTrail" class="gMode" type="button" title="矿物长卷" aria-label="矿物长卷"><svg viewBox="0 0 28 28"><path d="M3 9Q8 3 14 8T25 7V20Q20 26 14 21T3 22ZM3 15Q8 9 14 14T25 13"/></svg><span></span></button><button id="gOpen" class="gMode" type="button" title="全球换色" aria-label="全球换色"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><path d="M4 14H24M7 7Q14 19 21 7M7 21Q14 9 21 21"/></svg><span></span></button><button id="gPlus">+</button><button id="gMinus">−</button><button id="gHome"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="8"/><circle cx="13" cy="13" r="2"/><path d="M13 1V7M13 19V25M1 13H7M19 13H25"/></svg></button><button id="gSpinToggle" type="button" aria-pressed="false" title="暂停自转" aria-label="暂停自转"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button id="gFs" type="button" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
-<div id="gRelief"><label id="gReliefWord" for="gReliefRange">地形起伏</label><input id="gReliefRange" type="range" min="1" max="80" step="1" value="50" aria-label="地形起伏夸张倍数"><b id="gReliefVal">50×</b><button id="gReliefTrue" type="button" title="真实比例">1×</button></div>
+<div id="gRelief"><label id="gReliefWord" for="gReliefRange">地形起伏</label><input id="gReliefRange" type="range" min="1" max="80" step="1" value="30" aria-label="地形起伏夸张倍数"><b id="gReliefVal">30×</b><button id="gReliefTrue" type="button" title="真实比例">1×</button></div>
 <div id="gLighting"><button id="gSun"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="5.3"/><path d="M14 1V6M14 22V27M1 14H6M22 14H27M4.8 4.8L8.4 8.4M19.6 19.6L23.2 23.2M4.8 23.2L8.4 19.6M19.6 8.4L23.2 4.8"/></svg></button><div><label for="gAngle" id="gLightWord"></label><input id="gAngle" type="range" min="0" max="360" value="45"></div></div>
 <div id="gRadius" hidden><label id="gWidth" for="gSize"></label><input type="range" id="gSize" min="250" max="1150" value="545"><label id="gTall" for="gDepth"></label><input type="range" id="gDepth" min="0" max="100" value="75"><button id="gSweep"></button><button id="gHold" type="button"></button></div>
 <div id="gModeKey"></div>
 </div>
 <button id="gReturn" hidden>退出净览</button>
-<div id="gLoading"><span>大地有色</span><div class="loadTrack"><span class="loadFill" id="gLoadFill"></span></div><div class="loadPct" id="gLoadPct">0%</div><small>正在铺展矿物与地形</small></div>
+<div id="gLoading"><span>大地有色</span><div class="loadTrack"><span class="loadFill" id="gLoadFill"></span></div><div class="loadPct" id="gLoadPct">0%</div><small id="gLoadWord">正在铺展矿物与地形</small></div>
 </div>
 <dialog id="gemBook"><button id="gClose">×</button><div id="gPages"></div></dialog><script>
 'use strict';
@@ -1754,6 +1787,7 @@ function renderLoadProgress(){
  const pct=loadDone?100:Math.min(99,Math.floor(got/LOAD_TOTAL*100));
  for(const id of['loadFill','gLoadFill']){const e=$(id);if(e)e.style.width=pct+'%'}
  for(const id of['loadPct','gLoadPct']){const e=$(id);if(e)e.textContent=pct+'%'}
+ if(pct>=99&&!loadDone){const w=$('waitWord');if(w)w.textContent=tr('Decoding minerals and terrain…','正在解码矿物与地形…');const gw=$('gLoadWord');if(gw)gw.textContent=tr('Decoding minerals and terrain','正在解码矿物与地形')}
 }
 function noteLoadBytes(url,n){
  const name=url.split('/').pop().split('?')[0];
@@ -1952,7 +1986,7 @@ async function start(round=0){
    indexPrefix[y]=c;let p=y*512;for(let k=0;k<512;k++)c+=bits[landmask[p+k]]
   }
   if(indexPrefix[hh-1]+landmask.slice(-512).reduce((a,b)=>a+bits[b],0)!==nland||em.length!==220*720*11||soil.length!==9*nland||gleam.length!==4*nland)throw Error('数据长度不匹配');
-  loadDone=true;renderLoadProgress();ready=true;initPerfWorker();
+  loadDone=true;renderLoadProgress();ready=true;body.classList.add('ready');initPerfWorker();
   document.querySelector('main').setAttribute('aria-busy','false');
   for(const area of document.querySelectorAll('header,footer'))area.removeAttribute('inert');
   drawChips();$('wait').hidden=true;resize();interfaceState();
@@ -2365,7 +2399,7 @@ function translatePage(){
 }
 function interfaceState(){
  $('twoReds').hidden=mode!==0||j>=0||tracing||painting||collecting||collection.length>3;
- const rq=$('redQuest');if(rq){rq.hidden=redQuestOff||mode!==0||j>=0||tracing||painting||collecting||depthOn||clean;$('rqTag').textContent=tr('EARTH IN COLOR · THREE QUESTIONS','大地有色 · 三个问题');$('rqQ').textContent=tr('What world appears through mineral composition?','如果从矿物组成的视角重新观察地球，我们会发现一个怎样的世界？');$('rqSub').textContent=tr('We know mountains, forests and oceans, but rarely the mineral world beneath our feet. Choose a theme, or explore freely.','我们熟悉山川、森林与海洋，却很少认识脚下的矿物世界。选一个主题，或自由探索。');
+ const rq=$('redQuest');if(rq){rq.hidden=redQuestOff||!!loc||mode!==0||j>=0||tracing||painting||collecting||depthOn||clean;$('rqTag').textContent=tr('EARTH IN COLOR · THREE QUESTIONS','大地有色 · 三个问题');$('rqQ').textContent=tr('What world appears through mineral composition?','如果从矿物组成的视角重新观察地球，我们会发现一个怎样的世界？');$('rqSub').textContent=tr('We know mountains, forests and oceans, but rarely the mineral world beneath our feet. Choose a theme, or explore freely.','我们熟悉山川、森林与海洋，却很少认识脚下的矿物世界。选一个主题，或自由探索。');
  $('themeRed').innerHTML=tr('<b>1 · Two continents, one red?</b><small>Similar colour, same minerals?</small>','<b>一 · 两片大陆，同一种红？</b><small>相似的颜色，相同的矿物组成吗？</small>');
  $('themeLat').innerHTML=tr('<b>2 · Equator to high latitudes</b><small>How composition changes across space</small>','<b>二 · 从赤道走向高纬度</b><small>矿物组成如何随空间变化</small>');
  $('themeDepth').innerHTML=tr('<b>3 · The world beneath</b><small>Topsoil vs subsoil</small>','<b>三 · 脚下的另一个世界</b><small>揭开表土，往下看</small>');
@@ -2411,7 +2445,14 @@ function notes(){
  '<div class="en">FIELD NOTES　/　EARTH IN COLOR</div><h2>A world in a stone</h2><p class="paper-note">Use <b>Explore</b> to visit the Sahel. Follow the ochre south into folds of jade and gold. Drag <b>Turn light</b> slowly and watch the broken faces catch the light. Select land, then select the round detail to move closer.</p><h3>Two reds, two sources</h3><p>Open <b>Collect</b> and choose <b>Two reds</b>. Revisit the Amazon and inland Australia by choosing their chips. One uses soil estimates, the other an EMIT colour scale. Or collect up to five places on land and trace a path from the first to the last. Chips stay in this page until you reload. Make a card to save them.</p><p>Focus the map and use arrow keys to move the collection lens, Enter to collect and Shift with arrows to pan when zoomed in.</p><h3>Reading the textures</h3><p>The pigment carrying most weight in each colour blend sets the brush motif. Mica and chlorite inspire rippling sheets, calcite and dolomite inspire oblique facets, and iron oxides inspire grains of rust. The brush cue indicates a design choice. It cannot identify the most abundant mineral. The grains, gold seams, orientations and reflections are artistic marks. The satellite did not observe them.</p><p>Choose <b>Compare colours</b> and drag the divider. Both sides use the same interpretive mineral colours. The right side adds terrain shading, texture and reflected light. Moving the light only changes the shading. Select a swatch to see one mineral on plain relief. Select it again to return to the painted map.</p><h3>Minerals in clay</h3><p>Each soil estimate describes a share of the clay fraction of topsoil. Ito and Wagai grouped published samples by soil order and applied those estimates to a global soil map. Distant places can therefore have identical values. They tell us little about the underlying bedrock or the size of a mineral deposit.</p><h3>Minerals in reflected light</h3><p>NASA’s EMIT imaging spectrometer on the International Space Station targets dust sources in dry regions between about 52° N and 52° S. We aligned ten published overview maps to the coasts and read their individual colour scales on a 0.5° grid. We retained 9,325 cells with ten readable channels. These are approximate readings from the published graphic. The original NetCDF abundance values were unavailable for this edition. Compare light and dark within one mineral only.</p><h3>Reading the transect</h3><p><b>Find change</b> compares points roughly 100 km apart, or the full length of shorter routes, on uninterrupted stretches of modelled soil. It selects up to three non-overlapping intervals with the largest change in a single estimated clay share. Values read from A towards B. Abrupt shifts may reflect soil map boundaries.</p><p>Choose a route or mark two points to sample a great-circle path. The upper ribbon shows the estimated share of each of eight mineral groups in the clay fraction. Grey fills the remainder. Copper marks in the lower strip indicate readable EMIT coverage. Hatching marks missing data and blue indicates water. The strip follows the surface, so its height does not indicate geological depth. Drag the marker or focus the strip and use the arrow keys.</p><h3>How the paint works</h3><p>Each mineral has its own display range. Stronger signals carry more weight in the mixture. Estimated clay mineral mass modulates the soil wash. The spectral overlay fades inside its coverage boundary. Pigments are interpretive. Relief, contour lines and grain add texture. Grey relief marks gaps. Satellite view shows the full coverage. Samples refer to the grid cell at the map pixel centre. The painted colours interpolate neighbouring valid EMIT tones.</p><p>Click land to sample. Hold Space over the map for relief and press Esc to leave a tool. Explore opens the composite. The brush reveals the selected layer. Save exports the world with your brushstrokes, omitting the divider and captions.</p>';
  const deeper=tr('<h3>What changes with depth?</h3><p>Open Beneath the surface and slide the divider over one location. Topsoil is on the left, subsoil on the right. After you select a mineral, it stays selected as you move between examples. Each colour scale covers both layers for that mineral. Values are estimated shares of the clay fraction, rounded to 0.4 percentage points. Choose Difference to see a lower subsoil share in blue and a higher share in red. Cream marks zero. Grey hatching indicates missing data. The 5′ model groups observations by soil class, so equal values do not establish identical profiles. The study uses 0–30 cm or the A horizon for topsoil and below 30 cm or the B horizon for subsoil, excluding samples deeper than 2 m and the C horizon. These two layers do not describe a continuous core.</p><p>In the artwork each of eight clay groups has its own colour scale. A pigment’s mixing weight depends on its scaled value cubed after adjustment. Open a swatch on land to see how composition and paint differ. The satellite layer uses a separate scale for each mineral. Its high values can saturate.</p>','<h3>揭开表土，往下看</h3><p>分界线左侧为表土，右侧为底土。把分界线拖过同一片陆地，看看颜色如何变化。选择一种矿物后，切换样地仍会保留这一选择。每次只比较一种矿物，两层共用同一色标。点「看全球差值」，蓝色为底土较低，红色为底土较高，米色代表两层估算相同。灰色斜纹表示缺测。数值为各层黏粒中的估算占比，按 0.4 个百分点取整。相同估值可能来自相同的土壤分类。</p><p>研究按 0 至 30 厘米或 A 层定义表土，以 30 厘米以下或 B 层定义底土，排除深于 2 米的样本和 C 层。两个土层的估算无法还原连续岩芯。</p><p>在岩彩合绘中，八组表土矿物分别按自己的色阶换算，调整后取三次方作为混色权重。点陆地对照占比和画面中的颜料用量。卫星公开图对各矿物分别拉伸，色阶高值可能饱和。</p>');
  $('explain').innerHTML=section.replace('</p>','</p>'+deeper)+'<h3>'+tr('Sources and projection','数据与投影')+'</h3><p class="foot">Equal Earth · WGS 84 · <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/" target="_blank" rel="noopener">Natural Earth Physical Labels</a> · '+tr('Selected physical labels appear when zoomed in. North up. Local horizontal scale at the map centre when zoomed.','北向上。放大时比例尺按地图中心的水平距离估算。')+'</p><p class="foot">Ito, A. &amp; Wagai, R. (2016). <a href="https://doi.org/10.1594/PANGAEA.868929">Global map of clay minerals in terrestrial soils</a>. PANGAEA · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · '+tr('5′ topsoil grids, reprojected, quantised and recoloured.','5′ 表土格网，已重投影、量化并着色。')+' <a href="https://www.nature.com/articles/sdata2017103">'+tr('Methods','数据论文')+'</a>.</p><p class="foot">NASA / JPL · <a href="https://doi.org/10.5067/EMIT/EMITL3ASA.002">EMIT L3 ASA V002</a> · <a href="https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-public/EMITL3ASA.002/EMIT_L3_ASA_002/EMIT_L3_ASA_002.png">'+tr('Source graphic','原始分图')+'</a> · <a href="https://lpdaac.usgs.gov/documents/2262/EMITL3ASA_User_Guide_V2.pdf">'+tr('User guide','产品指南')+'</a>.</p><p class="foot"><a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · USGS, SRTM, GMTED2010, ETOPO1 · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">'+tr('Terrain credits','地形署名')+'</a>. <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/">Natural Earth</a> · 1∶50,000,000.</p>';
- for(const a of $('explain').querySelectorAll('a')){a.target='_blank';a.rel='noopener noreferrer'}
+ const ex=$('explain'),heads=[...ex.querySelectorAll('h3')];
+ heads.forEach((h,i)=>h.id='note-'+i);
+ const sum=document.createElement('div');sum.className='noteSummary';
+ sum.textContent=tr('This map colours Earth by mineral composition, not by surface landscape. Soil values are modelled shares of the clay fraction; EMIT tones are relative scales from published maps — neither measures ore or reserves. Pick a theme, or select any land to read its local palette.','这幅地图按矿物组成给地球上色，而不是按地表景观。表土数值是黏粒组成的模型估算，卫星色阶是公开分图的相对刻度，两者都不表示矿床或储量。选一个主题，或点任意陆地读当地色签。');
+ const toc=document.createElement('div');toc.className='noteToc';
+ heads.forEach((h,i)=>{const b=document.createElement('button');b.type='button';b.textContent=h.textContent;b.onclick=()=>h.scrollIntoView({behavior:'smooth',block:'start'});toc.append(b)});
+ const h2=ex.querySelector('h2');if(h2){h2.after(toc);h2.after(sum)}
+ for(const a of ex.querySelectorAll('a')){a.target='_blank';a.rel='noopener noreferrer'}
 }
 
 let tracing=false,drawing=false,pendingA=null,route=null,routeNo=0,at=.635,routeDrag=false,cachedRoute=null,pathError='',curveSel=-1;
@@ -2693,7 +2734,7 @@ function inspect(u,v){
  let x=Math.floor((1+u)*2048),y=Math.floor((AR+v)*2048);
  if(x<0||x>=ww||y<0||y>=hh)return;let vi=index(ww*y+x);if(vi<0)return;
  loc=[u,v];specimen(vi);let w=spectrumIndex(ww*y+x),hasE=w>=0&&em[w]>0,hasS=!!soil[vi+8*nland];
- $('coord').textContent=coord(...ll,1);$('sample').hidden=false;$('sample').classList.toggle('right',X+K*u<W*.5);
+ $('coord').textContent=coord(...ll,1);if(!$('redQuest').hidden){redQuestOff=true;$('redQuest').hidden=true}$('sample').hidden=false;$('sample').classList.toggle('right',X+K*u<W*.5);
  const holder=$('records');holder.replaceChildren();
  for(let a=1;a<=2;a++){
   let div=document.createElement('div');div.className='break';holder.append(div);
@@ -3345,6 +3386,14 @@ function refreshPatch(x=0,y=0,w=ww,h=hh){
  let g=paintCtx;g.save();g.beginPath();g.rect(x,y,w,h);g.clip();
  g.clearRect(x,y,w,h);g.drawImage(mask,0,0);g.globalCompositeOperation='source-in';g.drawImage(art,0,0);g.restore();queue()
 }
+// Brush patches are merged into one refresh per animation frame (same pixels,
+// no clarity loss); the mask itself still records every stamp immediately.
+let patchRect=null,patchQueued=false;
+function queuePatch(x,y,w,h){
+ if(patchRect){const x2=Math.max(patchRect[0]+patchRect[2],x+w),y2=Math.max(patchRect[1]+patchRect[3],y+h);patchRect[0]=Math.min(patchRect[0],x);patchRect[1]=Math.min(patchRect[1],y);patchRect[2]=x2-patchRect[0];patchRect[3]=y2-patchRect[1]}
+ else patchRect=[x,y,w,h];
+ if(!patchQueued){patchQueued=true;requestAnimationFrame(()=>{patchQueued=false;const r=patchRect;patchRect=null;if(r&&paintCtx)refreshPatch(r[0],r[1],r[2],r[3])})}
+}
 function updatePaint(){
  let g=art.getContext('2d');g.clearRect(0,0,ww,hh);for(let im of litLayers())g.drawImage(im,0,0);refreshPatch()
 }
@@ -3357,7 +3406,7 @@ function paintMode(on){
 function mark(x,y,a,b,r,refresh=true){
  let n=Math.max(1,Math.ceil(Math.hypot(x-a,y-b)/Math.max(1,r*.21)));
  for(let i=1;i<=n;i++){let xx=a+(x-a)*i/n,yy=b+(y-b)*i/n;maskCtx.drawImage(brush,xx-r,yy-r,r*2,r*2)}
- if(refresh)refreshPatch(Math.floor(Math.min(a,x)-r-2),Math.floor(Math.min(y,b)-r-2),Math.ceil(2*r+Math.abs(a-x)+5),Math.ceil(2*r+Math.abs(b-y)+5))
+ if(refresh)queuePatch(Math.floor(Math.min(a,x)-r-2),Math.floor(Math.min(y,b)-r-2),Math.ceil(2*r+Math.abs(a-x)+5),Math.ceil(2*r+Math.abs(b-y)+5))
 }
 function inkStroke(x,y,first=false){
  const xx=((x-X)/K+1)*2048,yy=((y-Y)/K+AR)*2048,r=+$('size').value*1024/K;
@@ -3439,7 +3488,7 @@ cv.onpointerleave=()=>{hideFinder();ring(0,0,false)};
 window.addEventListener('keydown',e=>{
  if(body.classList.contains('cosmos')||!ready||$('book').open||$('folio').open||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==='Escape'){
-  if(depthOn)exitDepth();else if(clean)pure(false);else if(splitOn)noSplit();else if(!$('stops').hidden)closePlaces();else if(loc)closeSample();else if(tour>=0)abandon();else if(drawing){drawing=false;pendingA=null;routePrompt();queue()}else if(collecting)gather(false);else if(tracing)switchTrace(false);else if(painting)paintMode(false);else if(j>=0)choose(0,-1);else fly(0,0,1);
+  if(depthOn)exitDepth();else if(clean)pure(false);else if(splitOn)noSplit();else if(!$('stops').hidden)closePlaces();else if(loc)closeSample();else if(!$('redQuest').hidden){redQuestOff=true;interfaceState()}else if(tour>=0)abandon();else if(drawing){drawing=false;pendingA=null;routePrompt();queue()}else if(collecting)gather(false);else if(tracing)switchTrace(false);else if(painting)paintMode(false);else if(j>=0)choose(0,-1);else fly(0,0,1);
   return
  }
  if(e.target.matches('input,select,summary'))return;
@@ -3877,7 +3926,7 @@ let paired=0,changed=0,holding=false,cover=0,releaseAt=0
 let gl,program,un={},count=0,w,h,dpi,narrow,sphereX,sphereY,radius,
 lon=54,lat=19,z=1,light=45,fold=0,aperture=0,tool=0,openedAt=0,
 locked=false,noChrome=false,ticket=0,last=0,move=null,morph=null,initialized=false,
-site=0,spot=[81,21],pxPicked=0,spinning=true,spinDragging=false,spinResumeAt=0,reliefData,brushSize=.545,
+site=0,spot=[81,21],pxPicked=0,spinning=!matchMedia('(prefers-reduced-motion: reduce)').matches,spinDragging=false,spinResumeAt=0,reliefData,brushSize=.545,
 fallback=false
 const presets=[
  [81,21,'印度中部','Central India',54,19,1],
@@ -4906,28 +4955,31 @@ function halfGrid(grid,n){
  }
  return out
 }
+const summitLoading={};window.__ensureSummit=j=>ensureSummit(j);
+function ensureSummit(j){
+ if(fineHeights[j])return Promise.resolve(fineHeights[j]);
+ if(!summitLoading[j])summitLoading[j]=(async()=>{
+   const grid=await readBuffer('summit'+j);
+   fineHeights[j]=grid;
+   if(j===5){gabonLOD[0]=grid;gabonLOD[1]=halfGrid(grid,1800);gabonLOD[2]=halfGrid(gabonLOD[1],900)}
+   if(onHill()||scWaiting>=0)drawSoon();
+   return grid
+ })().catch(e=>{delete summitLoading[j];throw e});
+ return summitLoading[j]
+}
 async function loadHeights(){
- const summit=async j=>{
-   const grid=await readBuffer('summit'+j)
-   fineHeights[j]=grid
-   if(j===5){
-     gabonLOD[0]=grid
-     gabonLOD[1]=halfGrid(grid,1800)
-     gabonLOD[2]=halfGrid(gabonLOD[1],900)
-   }
-   if(onHill()||scWaiting>=0)drawSoon()
- }
- await summit(0)
- for(const i of [2,1,4,3,0,5]){
-   const data=await readBuffer('world'+i)
-   heightAtlas[i]=data
-   gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D_ARRAY,mountains.worldTex)
-   gl.pixelStorei(gl.UNPACK_ALIGNMENT,1)
-   gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,i,3602,2702,1,gl.RED,gl.UNSIGNED_BYTE,data)
+ // World relief tiles download in parallel (pool of 3); summit grids load on
+ // demand (Everest first, others when their region is approached).
+ const worldTask=i=>async()=>{
+   const data=await readBuffer('world'+i);
+   heightAtlas[i]=data;
+   gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D_ARRAY,mountains.worldTex);
+   gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+   gl.texSubImage3D(gl.TEXTURE_2D_ARRAY,0,0,0,i,3602,2702,1,gl.RED,gl.UNSIGNED_BYTE,data);
    gl.pixelStorei(gl.UNPACK_ALIGNMENT,4)
- }
+ };
+ await Promise.all([ensureSummit(0),loadPool([2,1,4,3,0,5].map(worldTask),3)]);
  readyHeights=true;drawSoon()
- for(let i=1;i<hills.length;i++)await summit(i)
 }
 function bilerp(data,W,H,x,y){
  x=cl(x,0,W-1.00001);y=cl(y,0,H-1.00001)
@@ -5047,7 +5099,7 @@ function renderHill(){
  gl.drawElements(gl.TRIANGLES,grid.count,gl.UNSIGNED_INT,0)
  gl.disable(gl.BLEND);gl.enable(gl.CULL_FACE)
  gl.bindVertexArray(null);gl.useProgram(program)
- if(onHill())drawHUD(v)
+ if(onHill()){const hj=nearest(lon,lat);if(hj>=0&&!fineHeights[hj])ensureSummit(hj).catch(()=>{});drawHUD(v)}
 }
 
 
@@ -5173,7 +5225,7 @@ function mountLabels(){
  $('mLaunch').title=L('从地球连续放大到山脊','Fly from space to the Himalaya')
  label('mTiles','晶体网格','Mineral tiles')
  label('mExit','← 返回地球','← Globe')
- $('mRange').innerHTML=hills.map((p,i)=>'<button data-summit="'+i+'">'+(ch?['珠峰','天山','阿尔卑斯','大峡谷','安第斯','加蓬'][i]:['Everest','Tian Shan','Alps','Canyon','Andes','Gabon'][i])+'</button>').join('')
+ $('mRange').innerHTML=hills.map((p,i)=>'<button data-summit="'+i+'" onpointerenter="window.__ensureSummit&&window.__ensureSummit('+i+').catch(()=>{})">'+(ch?['珠峰','天山','阿尔卑斯','大峡谷','安第斯','加蓬'][i]:['Everest','Tian Shan','Alps','Canyon','Andes','Gabon'][i])+'</button>').join('')
  $('mRange').querySelectorAll('button').forEach((e,i)=>e.onclick=()=>fly(i))
  $('mNorth').title=L('正北朝前','Face north')
  upTurn()
@@ -5191,6 +5243,7 @@ function enabledTiles(enabled){
 }
 function quitPath(){scWaiting=-1;ride=null;zoomDest=0;move=null;inOrbit=false;upTurn()}
 function fly(i,instant=false){
+ ensureSummit(i).catch(()=>{})
  if(sc)scCancel()
  quitPath();enabledTiles(false)
  if(tool)setTool(0)
@@ -5396,7 +5449,7 @@ function scFly(id){
  fly(id);scWaiting=id
 }
 function scBegin(id){
- if(!readyHeights||!fineHeights[id]){scWaiting=id;drawSoon();return}
+ if(!readyHeights||!fineHeights[id]){scWaiting=id;ensureSummit(id).catch(console.error);drawSoon();return}
  quitPath();scWaiting=-1
  const [x,y,angle,D,start]=sections[id]
  const base={lon,lat,aim,z,tiltMax,boost}
@@ -6048,7 +6101,7 @@ function terrainLift(lo,la){
   return (reliefData[i]+reliefData[i+1]+reliefData[i+3072]+reliefData[i+3073])*.25
  }
  const value=mix(mix(mip(ix,iy),mip(ix+1,iy),u-ix),mix(mip(ix,iy+1),mip(ix+1,iy+1),u-ix),v-iy)
- const ht=(value-132)*80,ex=window.__globeRelief||50;return (ht>0?ht*ex:ht*Math.min(ex,5))/6371000
+ const ht=(value-132)*80,ex=window.__globeRelief||30;return (ht>0?ht*ex:ht*Math.min(ex,5))/6371000
 }
 function viewPos([lo,la]){
  const a=(lo-lon)*rad,b=la*rad,c=lat*rad,zz=Math.cos(a)*Math.cos(b),r=radius*z*(1+terrainLift(lo,la))
@@ -6158,7 +6211,7 @@ function render(){
  const dbl=tool===1&&peelAmount()>.001,world=tool===4
  const [fx,fy,fw]=flatBox()
  if(world)gl.uniform2f(un.flatCenter,fx,fy)
- let vals={radPx:radius*z,flatWidth:world?fw:baseSize(),unroll:world?glide:fold,peel:tool===1?1:0,brush:cutRadius(),reveal:peelAmount(),lens:0,azimuth:light*rad,detail:0,pixelRatio:dpi,shell:0,drift:peelGap(),showDiff:world?1:0,sweep:wave,level:threshold*2.5,gemScale:modeTiles&&tool===0?smooth(cl((z-2.05)/2.45)):0,reliefEx:window.__globeRelief||50}
+ let vals={radPx:radius*z,flatWidth:world?fw:baseSize(),unroll:world?glide:fold,peel:tool===1?1:0,brush:cutRadius(),reveal:peelAmount(),lens:0,azimuth:light*rad,detail:0,pixelRatio:dpi,shell:0,drift:peelGap(),showDiff:world?1:0,sweep:wave,level:threshold*2.5,gemScale:modeTiles&&tool===0?smooth(cl((z-2.05)/2.45)):0,reliefEx:window.__globeRelief||30}
  for(let p in vals)gl.uniform1f(un[p],vals[p])
  gl.uniform1i(un.brushCount,dbl?cutTrack.length:0)
  if(dbl&&cutTrack.length)gl.uniform3fv(un.pathPoints,new Float32Array(cutTrack.flat()))
@@ -6258,7 +6311,7 @@ function help(data=false){
  out+='<h3>'+L('沿山脊看土层','Across the mountains')+'</h3><p>'+L('从首页点「剖开勃朗峰」，或在六处精细地形中选择「剖开山体」。每条预设路线以该区山峰或峡谷中的选点为中央，沿大圆取 50 千米。移动取样线，对照附近两层黏粒组成。点下方晶体看八组份额，收起后回到剖面。点「固定对照点」留下 A 点，再拖动取样线到 B 点，对照高差和两层首位组分。剖面按屏幕比例调整垂直倍率。高程为地表模型估算，可能低于真实峰顶。地形前景沿预设路线剖开，后方山脊保留透视效果。','Choose Cut Mont Blanc on the globe or Cut terrain at one of six fine-scale views. Each preset follows a 50 km great-circle transect. Drag across the scene or use the ruler, then select the crystal to inspect all eight groups. Pin point A and drag to B to compare elevations and leading minerals. Relief is exaggerated. Model elevations may differ from measured heights.')+'</p><p>'+L('金线描出地表，上下色带各自编码表土和底土首位矿物。无估算或首位并列以斜纹标出。带宽为示意，深色切面只作背景，不能推断地层、矿脉和真实厚度。沿线 1201 点等距取样，按相邻点中点近似估算长度。土壤图格远粗于地形，重复值很常见。两层差异不表示高程决定了矿物组成。','Gold traces the ground. Bands encode dominant clay groups, with hatching for missing estimates or ties. The dark face and band thickness are symbolic. Lengths use 1,201 equally spaced samples. Soil cells are much coarser than the terrain. Do not infer stratigraphy or causality.')+'</p>'
  out+='<h3>'+L('飞入地形','Terrain flight')+'</h3><p>'+L('山坡颜色表示所选土层中占比最高的黏粒组分，浓淡还受光照、坡度和积雪影响。点选山体移动准星，读取所在土壤图格的估算占比。数据缺失或首位并列时保留原地貌。此图不表示矿床或储量。在旋转模式中滚轮放大，或点「飞越珠峰」。拖动平移，右键拖动环视，点地形重设中心。底部可飞往六处精细区域。右下角「增强」与自动起伏倍率相乘，左侧显示实际倍率。高程读数为中心估算值，比例尺表示中心处的横向距离。','Slope hue shows the leading clay group. Light, slope and snow affect intensity. Select terrain to read the cell estimates. Missing or tied cells retain their terrain colours. These estimates do not indicate deposits or reserves. Zoom on the globe or use Fly to Everest. Drag to pan, right-drag to orbit, and select terrain to recenter. Use the bottom bar for six regional views. Gain multiplies automatic relief. The crosshair shows the estimated centre elevation. The horizontal scale applies at the centre.')+'</p><p>'+L('全球近景将 ETOPO 2022 重采样到 10800 × 5400。五处山地与峡谷、加蓬赤道附近使用 Copernicus GLO-90 地表模型，加蓬区域重采样至约 247 米。缓丘会自动增强起伏，显示倍率不影响高程读数。各区域边缘与全球高程渐变衔接。雪线、地表颜色和岩层纹理按高程、坡度和光照示意。高程与土壤矿物估算分辨率不同，切勿据此辨认实际雪盖、植被或岩性。','Global terrain uses a 10800 × 5400 ETOPO 2022 grid. Six windows blend in Copernicus GLO-90 surface elevations. Gabon is resampled to about 247 m. Gentle terrain gets additional vertical exaggeration without changing the elevation readings. Snow, ground colour and texturing are illustrations informed by elevation, slope and lighting. The clay estimates have a different resolution.')+'</p><p><a href="https://registry.opendata.aws/copernicus-dem/" target="_blank" rel="noopener">Copernicus DEM</a> · Produced using Copernicus WorldDEM-90 © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA. All rights reserved.</p>'
  out+='<h3>'+L('晶面与剥层图例','Facets and layers')+'</h3><div class="gSwatches">'+soilNames.map((name,i)=>'<div class="gline"><b><i style="--ore:'+pigments[i]+'"></i>'+name+'</b></div>').join('')+'</div>'
- out+='<p>'+L('矿物图层、海底等深纹和等地球投影沿用《土层之间》。球体远景中陆地起伏默认夸张 50 倍（右下角滑杆可调，1× 为真实比例），进入地形后按视距动态调整。地形采用 ','Mineral layers, ocean shading and Equal Earth geometry come from the original atlas. The distant globe exaggerates land relief 50× by default (slider at lower right; 1× is true scale). Terrain mode adapts this to the view. Terrain from ')+'<a target="_blank" rel="noopener" href="https://doi.org/10.25921/fd45-gt74">NOAA NCEI · ETOPO 2022</a>'+L('，60″ 地表高程按网格平均值重采样至 3072 × 1536。',' (60″, averaged to 3072 × 1536).')+'</p><button class="gaction" id="gMore">'+L('原图图例与全部来源 ↗','Full sources and legend ↗')+'</button>'
+ out+='<p>'+L('矿物图层、海底等深纹和等地球投影沿用《土层之间》。球体远景中陆地起伏默认夸张 30 倍（右下角滑杆可调，1× 为真实比例），进入地形后按视距动态调整。地形采用 ','Mineral layers, ocean shading and Equal Earth geometry come from the original atlas. The distant globe exaggerates land relief 30× by default (slider at lower right; 1× is true scale). Terrain mode adapts this to the view. Terrain from ')+'<a target="_blank" rel="noopener" href="https://doi.org/10.25921/fd45-gt74">NOAA NCEI · ETOPO 2022</a>'+L('，60″ 地表高程按网格平均值重采样至 3072 × 1536。',' (60″, averaged to 3072 × 1536).')+'</p><button class="gaction" id="gMore">'+L('原图图例与全部来源 ↗','Full sources and legend ↗')+'</button>'
  }
  $('gPages').innerHTML=out
  if($('gMore'))$('gMore').onclick=()=>{$('gemBook').close();notes();$('book').showModal()}
@@ -6272,16 +6325,16 @@ function labels(){
  screen.setAttribute('aria-label',L('拖动旋转，点击地球上的陆地取样','Drag to rotate and select land to sample'))
  root.classList.toggle('english',!ch)
  setTxt('gBrand',L('大地有色','EARTH IN COLOR'))
- setTxt('gLang',L('EN','中'))
+ setTxt('gLang',L('EN','中文'))
  $('gIntroTitle').innerHTML=ch?'<h2>大地有色</h2><div>Earth in Color</div>':'<h2>Earth in<br>Color</h2><div>大地有色</div>'
- for(let [id,a,b] of [['gGuide','读图','Guide'],['gCapture','存画','Save'],['gPeel','双层剥离','Peel'],['gLens','读晶体','Crystal'],['gOpen','全球换色','Reveal'],['gTrail','矿物长卷','Ribbon'],['gFlat','2D','2D'],['gArchive','标本盒','Collection']]){
+ for(let [id,a,b] of [['gGuide','读图','Guide'],['gCapture','存画','Save'],['gPeel','双层剥离','Peel'],['gLens','读晶体','Crystal'],['gOpen','全球换色','Reveal'],['gTrail','矿物长卷','Ribbon'],['gArchive','标本盒','Collection']]){
   $(id).querySelector('span').textContent=L(a,b)
   $(id).title=L(a,b);$(id).setAttribute('aria-label',L(a,b))
  }
  for(let [id,a,b] of [['gHome','复位视角','Reset'],['gPlus','放大','Zoom in'],['gMinus','缩小','Zoom out'],['gFocus','净览','Hide controls'],['gSun','转动光线','Turn light'],['gNext','下一处','Next site'],['gPrev','上一处','Previous site'],['gClose','关闭','Close'],['gAngle','光照角度','Light angle'],['foldUp','切换到3D地球','Switch to 3D globe'],['gFlat','切换到2D平面图','Switch to 2D map'],['gLang','English','中文']]){
   $(id).title=L(a,b);$(id).setAttribute('aria-label',L(a,b))
  }
- $('foldUp').textContent='3D'
+ $('foldUp').textContent='3D';$('gFlat').querySelector('span').textContent='2D';$('gFlat').querySelector('small').textContent=L('平面图册','Flat atlas')
  setTxt('gReturn',L('退出净览','Show controls'))
  document.title=L('大地有色','Earth in Color')
  $('gFs').title=L('全屏','Fullscreen');$('gFs').setAttribute('aria-label',L('全屏','Fullscreen'))
@@ -6676,7 +6729,17 @@ function mineTip(m,cx,cy){
  el.style.display='block';
  el.style.left=Math.min(innerWidth-270,cx+14)+'px';el.style.top=Math.max(8,cy-10)+'px';
 }
-let mineDown=null;
+let mineDown=null,mineHoverAt=0;
+cv.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||!minesOn||!minesData||points.size)return;
+ const now=performance.now();if(now-mineHoverAt<50)return;mineHoverAt=now;
+ const rect=cv.getBoundingClientRect(),mx=e.clientX-rect.left,my=e.clientY-rect.top;
+ let best=null,bd=13;
+ for(const m of minesData){if(minesFilter&&m.code!==minesFilter)continue;const x=X+K*m.u,y=Y+K*m.v,d=Math.hypot(x-mx,y-my);if(d<bd){bd=d;best=m}}
+ cv.style.cursor=best?'pointer':'';
+ if(best)mineTip(best,e.clientX,e.clientY);else if(!minesSel)mineTip(null)
+});
+cv.addEventListener('pointerleave',()=>{if(!minesSel)mineTip(null)});
 cv.addEventListener('pointerdown',e=>{mineDown=[e.clientX,e.clientY]});
 cv.addEventListener('pointerup',e=>{
  if(!minesOn||!minesData||!mineDown)return;
@@ -6720,9 +6783,9 @@ gemScreen.addEventListener('pointerup',e=>{
 
 // --- Globe relief exaggeration slider ---
 // Land displacement on the globe uses ETOPO 2022 elevations at true scale
-// times this factor (default 50x, 1x = true scale). The 2D map no longer
+// times this factor (default 30x, 1x = true scale). The 2D map no longer
 // carries a separate 3D-terrain entry button.
-window.__globeRelief=50;
+window.__globeRelief=30;
 function reliefWords(){
  const ex=window.__globeRelief;
  document.getElementById('gReliefWord').textContent=ch?'地形起伏':'Relief';
@@ -6752,7 +6815,7 @@ function syncToggleSlot(){
   const gf=document.getElementById('gFlat');
   gf.style.right=right+'px';gf.style.bottom=bottom+'px';gf.style.width=r.width+'px';
   const gs=document.getElementById('gSide'),pw=document.getElementById('gPlus').offsetWidth||38;
-  gs.style.bottom=(bottom+39)+'px';gs.style.right=(right+(r.width-pw)/2)+'px';
+  gs.style.bottom=(bottom+49)+'px';gs.style.right=(right+(r.width-pw)/2)+'px';
   const gl=document.getElementById('gLighting');
   const gr=document.getElementById('gRelief');
   if(innerWidth>750){gl.style.right=(right+r.width+14)+'px';gl.style.bottom=bottom+'px';gl.style.left='auto';gl.style.top='auto';gr.style.right=(right+r.width+14)+'px';gr.style.bottom=(bottom+52)+'px';gr.style.left='auto';gr.style.top='auto'}
