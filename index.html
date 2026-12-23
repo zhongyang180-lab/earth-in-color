@@ -1287,7 +1287,35 @@ header[inert],footer[inert]{opacity:.58;pointer-events:none}body:has(main[aria-b
 #mixProof summary{cursor:pointer;color:#893418;font-size:12.5px}
 #gemWorld #redLaunch{font-size:13px;color:#ffdea4;border:1px solid #e8c58e7d;border-radius:24px;padding:6px 15px;background:#0c1922ba;white-space:nowrap;cursor:pointer}
 #gemWorld #redLaunch:hover{color:#07101e;background:#f3cd8a}
-@media(max-width:750px){#redQuest{top:13%;left:4vw;padding:12px 14px}#redQuest p{font-size:16px}#redCompare{bottom:24%;padding:12px 14px}#redCompare .rcGrid{grid-template-columns:1fr}#redCompare .rcCard+.rcCard{border-left:0;border-top:1px solid var(--sep,#d8c9a3);padding:10px 0 2px}}
+@media(max-width:750px){
+ #redQuest{top:6px;left:3vw;right:3vw;max-width:none;padding:10px 12px}
+ #redQuest p{font-size:15px;margin:3px 0 2px}
+ #redQuest span{font-size:11.5px;line-height:1.45}
+ #redQuest .rqBtns{margin-top:8px}
+ #redQuestStart{padding:6px 14px;font-size:12px}
+ #redCompare{top:6px;bottom:auto;width:94vw;max-height:calc(100% - 54px);padding:10px 12px 9px;overflow:auto}
+ #redCompare h3{font-size:15px;margin:0 24px 2px 0}
+ #redCompare .rcQ{font-size:11.5px;line-height:1.45;margin:0 0 6px}
+ #redCompare .rcGrid{grid-template-columns:1fr 1fr}
+ #redCompare .rcCard{padding:0 8px 0 0;min-width:0}
+ #redCompare .rcCard+.rcCard{border-left:1px solid var(--sep,#d8c9a3);border-top:0;padding:0 0 0 8px}
+ #redCompare .rcCard b{font-size:13px}
+ #redCompare .rcCard dl{margin:4px 0 0;font-size:11.5px;line-height:1.4}
+ #redCompare .rcCard dt{font-size:10px;letter-spacing:0;margin-top:5px}
+ #redCompare .rcCard dd{overflow-wrap:anywhere}
+ #redCompare .rcFoot{margin-top:8px;padding-top:7px;font-size:11.5px;line-height:1.5}
+ #redSame{padding:6px 13px;font-size:12px;margin-top:6px}
+ #redCompareClose{top:4px;right:8px;font-size:20px}
+ body:has(#redCompare:not([hidden])) #mineLegend,body:has(#redQuest:not([hidden])) #mineLegend,body:has(#redCompare:not([hidden])) #light,body:has(#redQuest:not([hidden])) #light{display:none!important}
+ #mineLegend{top:122px!important;bottom:auto!important;left:8px!important;max-width:46vw!important}
+ .mapbuttons{gap:4px;bottom:46px}
+ .mapbuttons .petal{width:30px;height:30px}
+ #mineToggle{height:30px;padding:0 7px;font-size:11px!important}
+ #foldUp{width:48px;height:30px}
+ #places{bottom:2px;left:3vw}
+ #travel{font-size:12px;padding:4px 2px 5px}
+}
+@media(max-width:380px){#redCompare .rcQ{display:none}#redCompare{padding:9px 10px 8px}}
 </style></head>
 <body data-src="0" class="cosmos">
 <header inert>
