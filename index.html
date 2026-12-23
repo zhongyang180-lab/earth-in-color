@@ -1433,6 +1433,37 @@ body:not(.ready) :is(#light,#places,.mapbuttons,#caption,#redQuest){opacity:0!im
 #gemWorld #gSide #gMoreBtn{font:600 12.5px var(--sans)}
 
 @media(max-width:750px){#gemWorld #gSide .gMode,#gemWorld #gSide #gMoreBtn{min-width:70px;font-size:10.5px;padding:0 7px}#gemWorld #mStart{bottom:30.5%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}#gemWorld #mStart::-webkit-scrollbar{display:none}#gemWorld #mStart button{flex:0 0 auto}}
+
+/* Mobile fold-all 2026-12-23: everything collapsed by default, expand on demand */
+#gModeFold,#gThemeFold,#gToolsFold,#legendFold{display:none}
+@media(max-width:750px){
+ #gModeFold,#gThemeFold,#gToolsFold{display:flex;align-items:center;gap:5px;position:fixed;z-index:62;border:1px solid #e7b97888;border-radius:17px;padding:6px 12px;color:#ffe4b2;background:#08151dbb;backdrop-filter:blur(8px);font:600 12px var(--sans);cursor:pointer}
+ #gModeFold{right:3vw;top:36%}
+ #gModeFold i{width:7px;height:7px;border-radius:50%;background:#e7b978;display:none}
+ #gModeFold.has-mode i{display:block}
+ #gModeFold small{font-size:10px;color:#e7b978}
+ #gemWorld:not(.side-open) #gSide{display:none!important}
+ #gemWorld.side-open #gSide{background:#050f18c9;border:1px solid #e9d49a33;border-radius:20px;padding:8px 6px;backdrop-filter:blur(10px)}
+ #gThemeFold{left:3vw;top:52%}
+ #gemWorld:not(.theme-open) #mStart{display:none!important}
+ #gemWorld.theme-open #mStart{bottom:30.5%}
+ #gToolsFold{position:static;padding:4px 10px}
+ #gemWorld:not(.tools-open) .gtools :is(#gArchive,#gGuide,#gCapture,#gFocus,#gMines){display:none!important}
+ #gemWorld #gStudy{padding-right:72px;box-sizing:border-box}
+ #gemWorld #gFlat{bottom:118px}
+ #legendFold{display:block;margin:4px auto 2px;border:1px solid #ad8d56;background:#fff8e8;color:#5c341f;border-radius:999px;padding:5px 16px;font:600 12px var(--sans);cursor:pointer}
+ body:not(.legend-open) .choices{display:none!important}
+}
+
+/* fold fix: desktop hide fold buttons, avoid overlaps */
+#gemWorld #gModeFold,#gemWorld #gThemeFold,#gemWorld #gToolsFold,#legendFold{display:none!important}
+@media(max-width:750px){
+ #gemWorld #gModeFold,#gemWorld #gThemeFold,#gemWorld #gToolsFold{display:flex!important}
+ #legendFold{display:block!important}
+ #gModeFold{top:44%}
+ #gemWorld.theme-open #mStart{left:4vw;transform:none;width:92vw;max-width:92vw;box-sizing:border-box;padding-right:14px}
+ body:has(#sample:not([hidden])) .mapbuttons{top:22%}
+}
 </style></head>
 <body data-src="0" class="cosmos">
 <header inert>
@@ -1485,7 +1516,7 @@ body:not(.ready) :is(#light,#places,.mapbuttons,#caption,#redQuest){opacity:0!im
   <div id="rack"></div>
   <div id="pickActions"><button id="linkPlaces"></button><button id="seeCard"></button><button id="shelfBack"></button></div>
  </div>
- <div id="proof" aria-live="polite"></div></section><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
+ <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
 <div class="guide" aria-live="polite" id="guide"><span id="hintText"></span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H2V17H8M12 3H18V17H12M10 1V19M12 8 17 3M12 12 17 7M12 16 17 11"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
@@ -1539,7 +1570,7 @@ body:not(.ready) :is(#light,#places,.mapbuttons,#caption,#redQuest){opacity:0!im
  <div class="gbrand"><svg viewBox="0 0 50 52" aria-hidden="true"><path d="M25 1 47 13V39L25 51 3 39V13ZM3 13 25 26 47 13M25 26V51M14 7 36 20V45M14 45V20L36 7M3 39 14 33M36 33 47 39"/></svg><span id="gBrand">大地有色</span><i></i><em>MINERAL ATLAS</em></div>
  <div class="gtools">
 <button id="gArchive"><svg viewBox="0 0 24 24"><path d="M3 6H21V21H3ZM2 2H22V6H2ZM9 10H15"/></svg><span></span><b id="gCount">0</b></button>
-<button id="gFlat" title="切换到2D平面图" aria-label="切换到2D平面图"><span>2D</span><small>平面图册</small></button><button id="gGuide"><svg viewBox="0 0 24 24"><path d="M12 6Q6 2 2 5V20Q7 17 12 21Q17 17 22 20V5Q17 2 12 6V21"/></svg><span>读图</span></button><button id="gCapture"><svg viewBox="0 0 24 24"><path d="M3 7H7L9 4H15L17 7H21V20H3Z"/><circle cx="12" cy="13" r="4"/></svg><span>存画</span></button><button id="gFocus"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button><button id="gMines" type="button" aria-pressed="false" title="矿区图层 Mines" aria-label="矿区图层 Mines">⛏<span>矿区</span></button><button id="gLang">EN</button></div>
+<button id="gFlat" title="切换到2D平面图" aria-label="切换到2D平面图"><span>2D</span><small>平面图册</small></button><button id="gGuide"><svg viewBox="0 0 24 24"><path d="M12 6Q6 2 2 5V20Q7 17 12 21Q17 17 22 20V5Q17 2 12 6V21"/></svg><span>读图</span></button><button id="gCapture"><svg viewBox="0 0 24 24"><path d="M3 7H7L9 4H15L17 7H21V20H3Z"/><circle cx="12" cy="13" r="4"/></svg><span>存画</span></button><button id="gFocus"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button><button id="gMines" type="button" aria-pressed="false" title="矿区图层 Mines" aria-label="矿区图层 Mines">⛏<span>矿区</span></button><button id="gToolsFold" type="button" aria-expanded="false"><span>工具</span></button><button id="gLang">EN</button></div>
 </div>
 <div id="gemIntro">
 <div id="gIntroTitle"><h2>大地有色</h2><div>Earth in Color</div></div>
@@ -1558,7 +1589,7 @@ body:not(.ready) :is(#light,#places,.mapbuttons,#caption,#redQuest){opacity:0!im
 <div id="gScroll" hidden><div id="rHead"></div><canvas id="rStrip"></canvas><div id="rCaption"></div></div>
 
 <div id="gInspect" hidden><div id="iTitle"></div><canvas id="iStone" tabindex="0"></canvas><div id="iChips"></div><div id="iRead"></div><div id="iActions"></div></div>
-<div id="gSide"><button id="gPeel" class="gMode" type="button" title="双层剥离" aria-label="双层剥离"><svg viewBox="0 0 28 28"><path d="M2 9 14 3 26 9 14 15Z M2 14 14 20 26 14 M2 19 14 25 26 19"/></svg><span></span></button><button id="gLens" class="gMode" type="button" title="读晶体" aria-label="读晶体"><svg viewBox="0 0 28 28"><circle cx="12" cy="12" r="8.5"/><path d="M18 18 25 25 M12 7 16 10 15 16 9 16 8 10Z"/></svg><span></span></button><button id="gTrail" class="gMode" type="button" title="矿物长卷" aria-label="矿物长卷"><svg viewBox="0 0 28 28"><path d="M3 9Q8 3 14 8T25 7V20Q20 26 14 21T3 22ZM3 15Q8 9 14 14T25 13"/></svg><span></span></button><button id="gOpen" class="gMode" type="button" title="全球换色" aria-label="全球换色"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><path d="M4 14H24M7 7Q14 19 21 7M7 21Q14 9 21 21"/></svg><span></span></button><button id="gMoreBtn" type="button" aria-expanded="false"><span>更多</span></button><button id="gPlus">+</button><button id="gMinus">−</button><button id="gHome"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="8"/><circle cx="13" cy="13" r="2"/><path d="M13 1V7M13 19V25M1 13H7M19 13H25"/></svg></button><button id="gSpinToggle" type="button" aria-pressed="false" title="暂停自转" aria-label="暂停自转"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button id="gFs" type="button" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+<button id="gModeFold" type="button" aria-expanded="false"><i></i><span>模式</span><small></small></button><button id="gThemeFold" type="button" aria-expanded="false"><span>主题探索</span></button><div id="gSide"><button id="gPeel" class="gMode" type="button" title="双层剥离" aria-label="双层剥离"><svg viewBox="0 0 28 28"><path d="M2 9 14 3 26 9 14 15Z M2 14 14 20 26 14 M2 19 14 25 26 19"/></svg><span></span></button><button id="gLens" class="gMode" type="button" title="读晶体" aria-label="读晶体"><svg viewBox="0 0 28 28"><circle cx="12" cy="12" r="8.5"/><path d="M18 18 25 25 M12 7 16 10 15 16 9 16 8 10Z"/></svg><span></span></button><button id="gTrail" class="gMode" type="button" title="矿物长卷" aria-label="矿物长卷"><svg viewBox="0 0 28 28"><path d="M3 9Q8 3 14 8T25 7V20Q20 26 14 21T3 22ZM3 15Q8 9 14 14T25 13"/></svg><span></span></button><button id="gOpen" class="gMode" type="button" title="全球换色" aria-label="全球换色"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><path d="M4 14H24M7 7Q14 19 21 7M7 21Q14 9 21 21"/></svg><span></span></button><button id="gMoreBtn" type="button" aria-expanded="false"><span>更多</span></button><button id="gPlus">+</button><button id="gMinus">−</button><button id="gHome"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="8"/><circle cx="13" cy="13" r="2"/><path d="M13 1V7M13 19V25M1 13H7M19 13H25"/></svg></button><button id="gSpinToggle" type="button" aria-pressed="false" title="暂停自转" aria-label="暂停自转"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button id="gFs" type="button" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <button id="gTune" type="button" aria-expanded="false">地形与光照</button><div id="gRelief"><label id="gReliefWord" for="gReliefRange">地形起伏</label><input id="gReliefRange" type="range" min="1" max="80" step="1" value="30" aria-label="地形起伏夸张倍数"><b id="gReliefVal">30×</b><button id="gReliefTrue" type="button" title="真实比例">1×</button><small id="gReliefWhy"></small></div>
 <div id="gLighting"><button id="gSun"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="5.3"/><path d="M14 1V6M14 22V27M1 14H6M22 14H27M4.8 4.8L8.4 8.4M19.6 19.6L23.2 23.2M4.8 23.2L8.4 19.6M19.6 8.4L23.2 4.8"/></svg></button><div><label for="gAngle" id="gLightWord"></label><input id="gAngle" type="range" min="0" max="360" value="45"></div></div>
 <div id="gRadius" hidden><label id="gWidth" for="gSize"></label><input type="range" id="gSize" min="250" max="1150" value="545"><label id="gTall" for="gDepth"></label><input type="range" id="gDepth" min="0" max="100" value="75"><button id="gSweep"></button><button id="gHold" type="button"></button></div>
@@ -1810,7 +1841,7 @@ function printPlate(draw,choice={mode:0,who:0,j:-1}){
 const $=id=>document.getElementById(id),cv=$('land'),ctx=cv.getContext('2d',{desynchronized:true,willReadFrequently:false}),body=document.body,views=[...document.querySelectorAll('nav [data-view]')];
 const palettes=[null,[soilNames,soilColors],[emitNames,emitColors]],tiny=['','表土矿物','卫星矿物图'];
 let W,H,K,X,Y,ratio,zoom=1,mx=0,my=0,queued=false,ready=false,anim=0,peek=false,clean=false,images,em,soil,terrain,landmask;
-let mode=0,who=0,j=-1,mono=null,lastKey='',loc=null,painting=false,lastSoilComp=null,sampleMotif=null,digComp=null,leadSoilComp=null,redQuestOff=false,mask=null,maskCtx=null,strokes=[],brush=null,art=null,defTint,paintCanvas,paintCtx;
+let mode=0,who=0,j=-1,mono=null,lastKey='',loc=null,painting=false,lastSoilComp=null,sampleMotif=null,digComp=null,leadSoilComp=null,redQuestOff=matchMedia("(max-width:750px)").matches,mask=null,maskCtx=null,strokes=[],brush=null,art=null,defTint,paintCanvas,paintCtx;
 let indexPrefix=new Uint32Array(hh+1);
 const bits=new Uint8Array(256);for(let i=1;i<256;i++)bits[i]=bits[i>>1]+(i&1);
 body.style.backgroundImage='url('+grainTile.toDataURL()+')';
@@ -7096,4 +7127,23 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 -->
+
+<script>
+(function(){var gw=document.getElementById('gemWorld');if(!gw)return;
+function en(){return gw.classList.contains('english')}
+function label(){var m=document.querySelector('#gSide .gMode[aria-pressed="true"] span');
+ var mf=document.getElementById('gModeFold');mf.querySelector('span').textContent=(gw.classList.contains('side-open')?(en()?'Collapse':'收起'):(en()?'Modes':'模式'));
+ mf.querySelector('small').textContent=m?m.textContent:'';mf.classList.toggle('has-mode',!!m);
+ document.getElementById('gThemeFold').querySelector('span').textContent=gw.classList.contains('theme-open')?(en()?'Collapse':'收起'):(en()?'Themes':'主题探索');
+ document.getElementById('gToolsFold').querySelector('span').textContent=gw.classList.contains('tools-open')?(en()?'Collapse':'收起'):(en()?'Tools':'工具');
+ var lf=document.getElementById('legendFold');if(lf)lf.textContent=(document.body.classList.contains('legend-open')?(en()?'Mineral legend ▾':'矿物图例 ▾'):(en()?'Mineral legend ▸':'矿物图例 ▸'));}
+function tog(cls,btn){var on=gw.classList.toggle(cls);btn.setAttribute('aria-expanded',String(on));label()}
+document.getElementById('gModeFold').onclick=function(){tog('side-open',this)};
+document.getElementById('gThemeFold').onclick=function(){tog('theme-open',this)};
+document.getElementById('gToolsFold').onclick=function(){tog('tools-open',this)};
+var lf=document.getElementById('legendFold');if(lf)lf.onclick=function(){var on=document.body.classList.toggle('legend-open');this.setAttribute('aria-expanded',String(on));label()};
+new MutationObserver(label).observe(gw,{attributes:true,attributeFilter:['class']});
+new MutationObserver(label).observe(document.getElementById('gSide'),{attributes:true,subtree:true,attributeFilter:['aria-pressed']});
+label();setInterval(label,1500);})();
+</script>
 </body></html>
