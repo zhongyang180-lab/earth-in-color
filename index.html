@@ -1392,6 +1392,25 @@ body:not(.ready) :is(#light,#places,.mapbuttons,#caption,#redQuest){opacity:0!im
 .noteToc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
 .noteToc button{border:1px solid var(--sep);border-radius:999px;padding:3px 11px;font-size:12px;background:#fff8e8;color:#5c341f}
 .noteToc button:hover{background:#f7e8c8}
+/* Mobile 2D layout fix 2026-12-23: quest card compact+closable, controls clear of stone labels */
+#redQuestClose{display:none}
+@media(max-width:750px){
+ #redQuest{top:6px;left:3vw;right:3vw;max-width:none;max-height:48%;overflow:auto;padding:8px 36px 9px 12px;scrollbar-width:thin}
+ #redQuest small{font-size:10px}
+ #redQuest p{font-size:13.5px;line-height:1.35;margin:2px 0}
+ #redQuest span{font-size:10.5px;line-height:1.35}
+ #redQuest .rqBtns{gap:5px;margin-top:6px}
+ #redQuest .rqBtns button{padding:5px 7px;font-size:11.5px;line-height:1.25}
+ #redQuest .rqBtns button b{font-size:12px}
+ #redQuest .rqBtns button small{font-size:9.5px}
+ #redQuestClose{display:block;position:absolute;top:4px;right:6px;width:30px;height:30px;font:22px/1 Arial;color:#7a5c33;background:#fbf4e5;border-radius:50%;z-index:1}
+ .mapbuttons{flex-direction:column;align-items:flex-end;right:3vw;bottom:auto;top:46%;transform:translateY(-50%);gap:5px}
+ .mapbuttons .petal{width:32px;height:32px}
+ #mineToggle{height:32px}
+ #foldUp{width:52px;height:38px}
+ body:has(#redQuest:not([hidden])) .mapbuttons,body:has(#redCompare:not([hidden])) .mapbuttons{display:none!important}
+ #trioRail{width:min(88vw,530px)}
+}
 </style></head>
 <body data-src="0" class="cosmos">
 <header inert>
@@ -1430,7 +1449,7 @@ body:not(.ready) :is(#light,#places,.mapbuttons,#caption,#redQuest){opacity:0!im
 <div class="mapbuttons"><button id="mineToggle" type="button" class="petal" aria-pressed="false" title="矿区图层 Mines" aria-label="矿区图层 Mines" style="font-size:13px">⛏ 矿区</button><button id="foldUp" type="button" class="petal" title="切换到3D地球" aria-label="切换到3D地球">3D</button><button class="petal" id="plus" aria-label="放大" title="放大"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="petal" id="minus" aria-label="缩小" title="缩小"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button><button class="petal" id="home" aria-label="回到世界" title="回到世界"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3 12h18"/></svg></button><button class="petal" id="fsBtn" type="button" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <div id="caption" hidden></div>
 <div id="washBar" class="wash" hidden><label for="size">笔径</label><input type="range" id="size" min="22" max="235" value="112"><button id="undo">撤销</button><button id="clear">重画</button><button id="done">显出全图</button></div><div id="ring" hidden></div>
-<section id="redQuest" hidden aria-label="两种红探索"><small id="rqTag"></small><p id="rqQ"></p><span id="rqSub"></span><div class="rqBtns"><button id="themeRed"></button><button id="themeLat"></button><button id="themeDepth"></button><button id="redQuestSkip"></button></div></section><section id="redCompare" hidden aria-live="polite"><button id="redCompareClose" aria-label="关闭对照">×</button><h3 id="rcTitle"></h3><p class="rcQ" id="rcQ"></p><div class="rcGrid" id="rcGrid"></div><div class="rcFoot" id="rcFoot"></div><button id="redSame"></button><button id="redCustom"></button></section><aside id="sample" hidden aria-label="当地矿物色签" aria-live="polite"><button aria-label="收起色签" class="close" id="hideSample">×</button><div class="en">LOCAL PALETTE</div><div id="coord"></div><div id="lens" hidden><button id="zoomHere"><canvas id="slice" width="240" height="240"></canvas></button><div><small id="brushKind"></small><b id="decal"></b><span id="mineral"></span><button id="collectNow"></button></div></div><div id="records"></div><div id="mixProof"></div><p id="pickNote"></p><button id="digHere"></button></aside>
+<section id="redQuest" hidden aria-label="两种红探索"><button id="redQuestClose" type="button" aria-label="关闭主题卡 Close">×</button><small id="rqTag"></small><p id="rqQ"></p><span id="rqSub"></span><div class="rqBtns"><button id="themeRed"></button><button id="themeLat"></button><button id="themeDepth"></button><button id="redQuestSkip"></button></div></section><section id="redCompare" hidden aria-live="polite"><button id="redCompareClose" aria-label="关闭对照">×</button><h3 id="rcTitle"></h3><p class="rcQ" id="rcQ"></p><div class="rcGrid" id="rcGrid"></div><div class="rcFoot" id="rcFoot"></div><button id="redSame"></button><button id="redCustom"></button></section><aside id="sample" hidden aria-label="当地矿物色签" aria-live="polite"><button aria-label="收起色签" class="close" id="hideSample">×</button><div class="en">LOCAL PALETTE</div><div id="coord"></div><div id="lens" hidden><button id="zoomHere"><canvas id="slice" width="240" height="240"></canvas></button><div><small id="brushKind"></small><b id="decal"></b><span id="mineral"></span><button id="collectNow"></button></div></div><div id="records"></div><div id="mixProof"></div><p id="pickNote"></p><button id="digHere"></button></aside>
 <button id="leave" class="petal" title="退出净览" aria-label="退出净览" hidden><svg viewBox="0 0 24 24"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg></button>
 </main>
 <footer inert><section id="horizon" hidden aria-label="Soil horizons">
@@ -3891,6 +3910,7 @@ $('themeRed').onclick=()=>runTheme(1);
 $('themeLat').onclick=()=>runTheme(2);
 $('themeDepth').onclick=()=>runTheme(3);
 $('redQuestSkip').onclick=()=>runTheme(0);
+$('redQuestClose').onclick=()=>{redQuestOff=true;$('redQuest').hidden=true;interfaceState()};
 $('themeHub').onclick=()=>{redQuestOff=false;interfaceState()};
 
 $('seeCard').onclick=async()=>{
