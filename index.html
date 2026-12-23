@@ -1259,6 +1259,35 @@ header[inert],footer[inert]{opacity:.58;pointer-events:none}body:has(main[aria-b
  #gemWorld #gSide #gPlus{margin-top:0}
  #gemWorld #gSide #gPlus:before{display:none}
 }
+
+/* Two-reds guided exploration (upload.md P0/P1) */
+#redQuest{position:absolute;left:3vw;top:15%;z-index:35;max-width:min(340px,86vw);background:#fbf4e5f2;border:1px solid #ad8d56;box-shadow:0 8px 38px #071c293d;padding:16px 18px 14px}
+#redQuest[hidden]{display:none}
+#redQuest small{letter-spacing:.18em;color:#8a5a24;font-size:11px}
+#redQuest p{font:600 19px/1.45 var(--ser);color:#173344;margin:6px 0 4px}
+#redQuest span{font-size:12.5px;line-height:1.6;color:#5c4a2e;display:block}
+#redQuest .rqBtns{display:flex;gap:10px;margin-top:12px;align-items:center}
+#redQuestStart{background:#a94127;color:#fff6e3;border:0;border-radius:999px;padding:8px 18px;font-size:13px;cursor:pointer}
+#redQuestSkip{background:none;border:0;color:#7a5c33;font-size:12.5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#redCompare{position:absolute;left:50%;transform:translateX(-50%);bottom:19%;z-index:36;width:min(680px,94vw);max-height:62%;overflow:auto;background:#fbf4e5f7;border:1px solid #ad8d56;box-shadow:0 10px 44px #071c294d;padding:16px 20px 14px}
+#redCompare[hidden]{display:none}
+#redCompare h3{font:600 18px var(--ser);color:#173344;margin:0 28px 4px 0}
+#redCompare .rcQ{font-size:13px;color:#5c4a2e;line-height:1.6;margin:0 0 10px}
+#redCompare .rcGrid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+#redCompare .rcCard{padding:2px 16px 2px 0}
+#redCompare .rcCard+.rcCard{border-left:1px solid var(--sep,#d8c9a3);padding:2px 0 2px 16px}
+#redCompare .rcCard b{font:600 15px var(--ser);color:#873c22}
+#redCompare .rcCard dl{margin:8px 0 0;font-size:12.5px;line-height:1.55}
+#redCompare .rcCard dt{color:#8a5a24;font-size:11px;letter-spacing:.08em;margin-top:7px}
+#redCompare .rcCard dd{margin:0;color:#2c3e4a}
+#redCompare .rcFoot{border-top:1px solid var(--sep,#d8c9a3);margin-top:12px;padding-top:10px;font-size:13px;line-height:1.65;color:#2c3e4a}
+#redSame{background:#a94127;color:#fff6e3;border:0;border-radius:999px;padding:7px 16px;font-size:13px;cursor:pointer;margin-top:8px}
+#redCompareClose{position:absolute;top:8px;right:12px;background:none;border:0;font-size:22px;cursor:pointer;color:#7a5c33}
+#mixProof details{margin-top:4px}
+#mixProof summary{cursor:pointer;color:#893418;font-size:12.5px}
+#gemWorld #redLaunch{font-size:13px;color:#ffdea4;border:1px solid #e8c58e7d;border-radius:24px;padding:6px 15px;background:#0c1922ba;white-space:nowrap;cursor:pointer}
+#gemWorld #redLaunch:hover{color:#07101e;background:#f3cd8a}
+@media(max-width:750px){#redQuest{top:13%;left:4vw;padding:12px 14px}#redQuest p{font-size:16px}#redCompare{bottom:24%;padding:12px 14px}#redCompare .rcGrid{grid-template-columns:1fr}#redCompare .rcCard+.rcCard{border-left:0;border-top:1px solid var(--sep,#d8c9a3);padding:10px 0 2px}}
 </style></head>
 <body data-src="0" class="cosmos">
 <header inert>
@@ -1266,7 +1295,7 @@ header[inert],footer[inert]{opacity:.58;pointer-events:none}body:has(main[aria-b
 <svg class="seal" viewBox="0 0 38 46" aria-hidden="true"><path d="M3 1 35 2 36 44 2 45Z" fill="#a94127"/><g fill="none" stroke="#f8e7c6"><path d="M5.5 5 32.4 5.2 33 41 5.3 41Z" stroke-width="1.3"/><path d="M9 29V16L19 9 29 16V30L18 37Z M9 17 19 23 29 16M19 23 18 37M14 13 24 19V33M13 32 14 20 24 13" stroke-width="1.4"/></g></svg>
 <div><h1>大地有色</h1><div class="en">从矿物组成重新看地球</div></div>
 </div>
-<nav aria-label="颜料来源"><button data-view="0" aria-pressed="true">合绘</button><button data-view="1" aria-pressed="false">表土矿物</button><button data-view="2" aria-pressed="false">卫星光谱</button><button id="strata" aria-pressed="false">揭开表土</button></nav>
+<nav aria-label="颜料来源"><button data-view="0" aria-pressed="true">合绘</button><button data-view="1" aria-pressed="false">表土矿物</button><button data-view="2" aria-pressed="false">卫星矿物图</button><button id="strata" aria-pressed="false">揭开表土</button></nav>
 <div class="menu">
 <button id="collect" class="action" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m15.4 15.4 6.35 6.35M6 10 8 6.8 12.8 6.8 14 10 10 14ZM8 7l2 7 2-7"/></svg><span>采集岩彩</span><small id="collectBadge"></small></button>
 <button class="action" id="trace" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="4" cy="17" r="2.5"/><circle cx="20" cy="6" r="2.5"/><path d="M6 16Q11 8 18 7M5 8H2M22 16h-5M20 19h-7"/></svg><span>沿线读图</span></button>
@@ -1297,7 +1326,7 @@ header[inert],footer[inert]{opacity:.58;pointer-events:none}body:has(main[aria-b
 <div class="mapbuttons"><button id="mineToggle" type="button" class="petal" aria-pressed="true" title="矿区图层 Mines" aria-label="矿区图层 Mines" style="font-size:13px">⛏ 矿区</button><button id="foldUp" type="button" class="petal" title="切换到3D地球" aria-label="切换到3D地球">3D</button><button class="petal" id="plus" aria-label="放大" title="放大"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="petal" id="minus" aria-label="缩小" title="缩小"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button><button class="petal" id="home" aria-label="回到世界" title="回到世界"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3 12h18"/></svg></button><button class="petal" id="fsBtn" type="button" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <div id="caption" hidden></div>
 <div id="washBar" class="wash" hidden><label for="size">笔径</label><input type="range" id="size" min="22" max="235" value="112"><button id="undo">撤销</button><button id="clear">重画</button><button id="done">显出全图</button></div><div id="ring" hidden></div>
-<aside id="sample" hidden aria-label="当地矿物色签" aria-live="polite"><button aria-label="收起色签" class="close" id="hideSample">×</button><div class="en">LOCAL PALETTE</div><div id="coord"></div><div id="lens" hidden><button id="zoomHere"><canvas id="slice" width="240" height="240"></canvas></button><div><small id="brushKind"></small><b id="decal"></b><span id="mineral"></span><button id="collectNow"></button></div></div><div id="records"></div><div id="mixProof"></div><p id="pickNote"></p><button id="digHere"></button></aside>
+<section id="redQuest" hidden aria-label="两种红探索"><small id="rqTag"></small><p id="rqQ"></p><span id="rqSub"></span><div class="rqBtns"><button id="redQuestStart"></button><button id="redQuestSkip"></button></div></section><section id="redCompare" hidden aria-live="polite"><button id="redCompareClose" aria-label="关闭对照">×</button><h3 id="rcTitle"></h3><p class="rcQ" id="rcQ"></p><div class="rcGrid" id="rcGrid"></div><div class="rcFoot" id="rcFoot"></div><button id="redSame"></button></section><aside id="sample" hidden aria-label="当地矿物色签" aria-live="polite"><button aria-label="收起色签" class="close" id="hideSample">×</button><div class="en">LOCAL PALETTE</div><div id="coord"></div><div id="lens" hidden><button id="zoomHere"><canvas id="slice" width="240" height="240"></canvas></button><div><small id="brushKind"></small><b id="decal"></b><span id="mineral"></span><button id="collectNow"></button></div></div><div id="records"></div><div id="mixProof"></div><p id="pickNote"></p><button id="digHere"></button></aside>
 <button id="leave" class="petal" title="退出净览" aria-label="退出净览" hidden><svg viewBox="0 0 24 24"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg></button>
 </main>
 <footer inert><section id="horizon" hidden aria-label="Soil horizons">
@@ -1312,7 +1341,7 @@ header[inert],footer[inert]{opacity:.58;pointer-events:none}body:has(main[aria-b
   <div id="pickActions"><button id="linkPlaces"></button><button id="seeCard"></button><button id="shelfBack"></button></div>
  </div>
  <div id="proof" aria-live="polite"></div></section><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
-<section class="set" id="eSet"><h3>卫星光谱 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
+<section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
 <div class="guide" aria-live="polite" id="guide"><span id="hintText"></span>
 <button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H2V17H8M12 3H18V17H12M10 1V19M12 8 17 3M12 12 17 7M12 16 17 11"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
@@ -1375,7 +1404,7 @@ header[inert],footer[inert]{opacity:.58;pointer-events:none}body:has(main[aria-b
 <div id="gPlace"></div><div id="gCoords"></div>
 <div id="gStone"><button id="gMini"><canvas id="gCut"></canvas></button><button id="gEvidence" aria-haspopup="dialog"></button></div>
 <div id="gActs"><button id="gGuess"></button><button id="gCollect"></button></div>
-<div id="mStart"><button id="sLaunch"></button>
+<div id="mStart"><button id="redLaunch" type="button"></button><button id="sLaunch"></button>
 <button id="mLaunch" type="button"><svg viewBox="0 0 28 28"><path d="M2 22 13 4l7 11 3-5 4 12ZM9 11l4 2 2-2 3 3"/></svg><span>飞越珠峰</span><em>↗</em></button>
 <button id="mTiles" aria-pressed="false">晶体网格</button></div>
 </div>
@@ -1584,7 +1613,7 @@ function printPlate(draw,choice={mode:0,who:0,j:-1}){
   g.lineWidth=off===44?3:1.5;g.strokeStyle='#b59661';g.strokeRect(off,off,W-2*off,H-2*off)
  }
  for(let x of [82,W-82])for(let y of [82,H-82])star(x,y,10);
- const title=choice.depth?soilNames[choice.component]:choice.j>=0?(choice.who===1?soilNames:emitNames)[choice.j]:tr(['Earth in Pigment','Minerals in Clay','Surface Spectra'],['大 地 有 色','表 土 之 色','光 谱 之 色'])[choice.mode];
+ const title=choice.depth?soilNames[choice.component]:choice.j>=0?(choice.who===1?soilNames:emitNames)[choice.j]:tr(['Earth in Color','Minerals in Clay','Surface Spectra'],['大 地 有 色','表 土 之 色','光 谱 之 色'])[choice.mode];
  const subtitle=choice.depth?(choice.delta?'S U B S O I L    −    T O P S O I L':'T O P S O I L    /    S U B S O I L'):choice.j>=0?(choice.who===1?'T O P S O I L    /    M I N E R A L S':'E M I T    /    S P E C T R A'):['E A R T H    I N    P I G M E N T','T O P S O I L     /     M O D E L','E M I T     /     S P E C T R A'][choice.mode];
  text(title,cx,145,title.length>15?75:93,ser,ink,'center',700);
  text(subtitle,cx,234,26,latin,'#866035');
@@ -1626,7 +1655,7 @@ function printPlate(draw,choice={mode:0,who:0,j:-1}){
   text(tr('Darker to lighter tones indicate increasing values within this mineral. Bare relief indicates missing data.','同一矿物由暗到亮显色。未覆盖的陆地保留浅色地形。'),cx,2565,29,ser,'#574e40')
  }else{
   if(choice.mode!==2)legend(1,choice.mode?720:195,choice.mode?W-720:2062,soilColors,soilNames,tr('Topsoil','表 土 矿 物'),tr('5′ clay model · Grey relief marks gaps · Textures are artistic','5′ 表土黏粒组成估算   ·   灰白地形表示缺测   ·   晶纹为艺术表现'));
-  if(choice.mode!==1)legend(2,choice.mode?550:2155,choice.mode?W-550:W-195,emitColors,emitNames,tr('Satellite','卫 星 光 谱'),tr('0.5° EMIT overview maps · Separate scales · Textures are artistic','0.5° EMIT 公开图相对色阶   ·   每种矿物独立显色   ·   晶纹为艺术表现'));
+  if(choice.mode!==1)legend(2,choice.mode?550:2155,choice.mode?W-550:W-195,emitColors,emitNames,tr('EMIT minerals','卫 星 矿 物 图'),tr('0.5° EMIT overview maps · Separate scales · Textures are artistic','0.5° EMIT 公开图相对色阶   ·   每种矿物独立显色   ·   晶纹为艺术表现'));
  }
  text(choice.depth?sourceLine.replace('NASA EMIT L3 ASA V002     /     ',''):sourceLine,cx,H-92,28,latin,'#725d40');
  return el
@@ -1634,9 +1663,9 @@ function printPlate(draw,choice={mode:0,who:0,j:-1}){
 
 
 const $=id=>document.getElementById(id),cv=$('land'),ctx=cv.getContext('2d',{desynchronized:true,willReadFrequently:false}),body=document.body,views=[...document.querySelectorAll('nav [data-view]')];
-const palettes=[null,[soilNames,soilColors],[emitNames,emitColors]],tiny=['','表土矿物','卫星光谱'];
+const palettes=[null,[soilNames,soilColors],[emitNames,emitColors]],tiny=['','表土矿物','卫星矿物图'];
 let W,H,K,X,Y,ratio,zoom=1,mx=0,my=0,queued=false,ready=false,anim=0,peek=false,clean=false,images,em,soil,terrain,landmask;
-let mode=0,who=0,j=-1,mono=null,lastKey='',loc=null,painting=false,mask=null,maskCtx=null,strokes=[],brush=null,art=null,defTint,paintCanvas,paintCtx;
+let mode=0,who=0,j=-1,mono=null,lastKey='',loc=null,painting=false,lastSoilComp=null,sampleMotif=null,digComp=null,leadSoilComp=null,redQuestOff=false,mask=null,maskCtx=null,strokes=[],brush=null,art=null,defTint,paintCanvas,paintCtx;
 let indexPrefix=new Uint32Array(hh+1);
 const bits=new Uint8Array(256);for(let i=1;i<256;i++)bits[i]=bits[i>>1]+(i&1);
 body.style.backgroundImage='url('+grainTile.toDataURL()+')';
@@ -2186,7 +2215,7 @@ function atlasText(){
  $('nxt').setAttribute('aria-label',tr('Next place','下一处'));
  $('spotExit').setAttribute('aria-label',tr('Dismiss caption','收起题注'));
  $('siteName').title=tr('Inspect the centre','查看此处的取色依据');
- $('epithet').innerHTML=tr('MINERALS IN SOIL AND LIGHT','土壤与光谱里的世界')+'<small>'+tr('A study in colour and texture','EARTH IN PIGMENT')+'</small>';
+ $('epithet').innerHTML=tr('MINERALS IN SOIL AND LIGHT','土壤与光谱里的世界')+'<small>'+tr('A study in colour and texture','EARTH IN COLOR')+'</small>';
  $('swatchInstruction').textContent=tr('Select a detail','轻触石片，走近看');
  drawChips();showCaption()
 }
@@ -2242,14 +2271,14 @@ function translatePage(){
  document.documentElement.lang=ch?'zh-CN':'en';
  document.title=tr('Earth in Color · Seeing Earth Through Its Minerals','大地有色 · 从矿物组成重新看地球');
  document.querySelector('h1').textContent=tr('Earth in Color','大地有色');
- document.querySelector('header .en').textContent=tr('SEEING EARTH THROUGH ITS MINERALS','从矿物组成重新看地球');
+ document.querySelector('header .en').textContent=tr('EXPLORE THE MINERALS BEHIND THE COLORS OF THE MAP','从矿物组成重新看地球');
  document.querySelector('nav').setAttribute('aria-label',tr('Map layers','颜料来源'));
  const set=(id,s)=>{$(id).textContent=s},label=(id,s)=>{$(id).title=s;$(id).setAttribute('aria-label',s)};
  soilNames.splice(0,8,...(ch?soilCN:soilEN));emitNames.splice(0,10,...(ch?emCN:emEN));
- tiny[1]=tr('Topsoil','表土矿物');tiny[2]=tr('EMIT','卫星光谱');
- views.forEach((b,k)=>b.textContent=tr(['Composite','Topsoil','Satellite'][k],['合绘','表土矿物','卫星光谱'][k]));
+ tiny[1]=tr('Topsoil','表土矿物');tiny[2]=tr('EMIT minerals','卫星矿物图');
+ views.forEach((b,k)=>b.textContent=tr(['Composite','Topsoil','EMIT minerals'][k],['合绘','表土矿物','卫星矿物图'][k]));
  $('sSet').querySelector('h3').innerHTML=tr('Topsoil <small>5′ · Modelled clay composition</small>','表土矿物 <small>5′ · 黏粒组成估算</small>');
- $('eSet').querySelector('h3').innerHTML=tr('Satellite <small>0.5° · Relative tones from NASA EMIT maps</small>','卫星光谱 <small>0.5° · NASA EMIT 公开图相对色阶</small>');
+ $('eSet').querySelector('h3').innerHTML=tr('EMIT minerals <small>0.5° · Relative tones from published maps</small>','卫星矿物图 <small>0.5° · EMIT 公开分图 · 相对色阶</small>');
  for(let [id,en,zh] of [['turn','Turn the light by 45°','将光线旋转 45°'],['angle','Angle of the artistic light','艺术光效角度'],['read','How to read the map and sources','读图与数据来源'],['save','Save a print of the whole map','保存高清画幅'],['pure','Hide controls','净览'],['leave','Show controls','退出净览'],['hideSample','Close sample','收起色签'],['close','Close notes','关闭读图说明'],['plus','Zoom in','放大'],['minus','Zoom out','缩小'],['home','World view','回到世界'],['size','Brush size','笔径'],['strip','Sample position on transect','沿线取样位置'],['land','A world map of minerals. Zoom with the wheel or plus and minus keys. Select land to read.','世界矿物绘卷。按加减键缩放。点陆地解色。'],['routeSelect','Choose a transect','选择路线']]){label(id,tr(en,zh))}
  set('litTitle',tr('Turn light','转动光线'));
  $('light').setAttribute('aria-label',tr('Artistic lighting','艺术光效'));$('angle').title=tr('Drag to move highlights. Double click to reset.','拖动改变晶面反光，双击还原');
@@ -2264,7 +2293,9 @@ function translatePage(){
  setupDabs();notes();routeLanguage();interfaceState();if(loc)inspect(...loc)
 }
 function interfaceState(){
- $('twoReds').hidden=mode!==0||j>=0||tracing||painting||collecting||collection.length>3;$('twoReds').querySelector('span').textContent=tr('Two reds, two sources?','两片大陆，同一种红？');trayWords();$('light').hidden=painting||tracing||j>=0;body.dataset.src=mode;$('eSet').hidden=mode===1;$('sSet').hidden=mode===2;
+ $('twoReds').hidden=mode!==0||j>=0||tracing||painting||collecting||collection.length>3;
+ const rq=$('redQuest');if(rq){rq.hidden=redQuestOff||mode!==0||j>=0||tracing||painting||collecting||depthOn||clean;$('rqTag').textContent=tr('A GUIDED LOOK · OPTIONAL','一次探索 · 可跳过');$('rqQ').textContent=tr('Similar reds on the map — same minerals?','地图上相似的红色，代表相同的矿物组成吗？');$('rqSub').textContent=tr('Compare an Amazon sample point with an Australian one, then check both with the same ruler.','对照亚马孙与澳大利亚两个样点，再用同一把尺子验证。');$('redQuestStart').textContent=tr('Compare the two reds','对照两种红');$('redQuestSkip').textContent=tr('Skip','跳过')}
+ const rl=$('redLaunch');if(rl)rl.textContent=tr('Two reds? Compare →','两种红，哪里不同？');$('twoReds').querySelector('span').textContent=tr('Two reds, two sources?','两片大陆，同一种红？');trayWords();$('light').hidden=painting||tracing||j>=0;body.dataset.src=mode;$('eSet').hidden=mode===1;$('sSet').hidden=mode===2;
  views.forEach((v,k)=>{v.setAttribute('aria-pressed',mode===k&&j<0)});
  for(let q of document.querySelectorAll('.pick'))q.setAttribute('aria-pressed',who===+q.dataset.a&&j===+q.dataset.b);
  $('places').hidden=j>=0||painting;$('caption').hidden=j<0||painting;
@@ -2299,8 +2330,8 @@ function localScale(){
 
 function notes(){
  const section=ch?
- '<div class="en">大地有色　/　读图</div><h2>一块石头里的世界</h2><p class="paper-note"><strong>核心问题：</strong>如果从矿物组成的视角重新观察地球，我们会发现一个怎样的世界？《大地有色》通过科学数据、矿物岩彩与交互式地图，揭示全球矿物组成的空间差异，帮助公众认识隐藏在熟悉地表景观之下的矿物世界。</p><p class="paper-note">从「局部细看」进入萨赫勒。顺着赭红色向南，找到金色与青绿色的片层。慢慢拖动「转动光线」，看一片亮起，另一片暗下。点地名或陆地，再点圆形色样，就能靠近这些纹路。</p><h3>两地同为红色，来自同一种观测吗？</h3><p>打开「采集岩彩」后点「对照两种红」。点两枚石片分别回到亚马孙与澳大利亚，留意一种取纹来自表土估算，另一种来自卫星分图。也可以自己在陆地上采集一至五枚。选择「沿线读图」可看首尾两枚之间的地表变化。采集只保留在当前页面，刷新前可制作并保存收藏卡。</p><p>放大合绘后会看到部分山脉、沙漠和盆地的名称，选择「净览」可收起地名。用键盘聚焦地图后，方向键移动采集镜，回车采集。放大后按住 Shift 加方向键平移。</p><h3>纹理是怎样画出来的</h3><p>每个位置用混色中权重最高的一组颜料选择笔触。云母和绿泥石画成薄片，方解石和白云石画成斜交的晶面，铁氧化物用细小的锈色颗粒。色签上的纹理名称下方标出取纹来源。它取决于绘图权重，不能据此判断哪种矿物含量最高。金线、晶粒、片层方向与反光均为艺术设计，卫星没有测量这些细节。</p><p>点「底色对照」，拖动中间的分隔线。左侧保留矿物混色与覆盖范围，右侧加上地形、晶纹和模拟反光。两侧都经过艺术配色。转动光线只改变画面的明暗。点下方任一石片，可在简化地形上查看该矿物的空间变化。再点一次即可回到岩彩。</p><h3>表土画底色</h3><p>网格里的数字表示某组矿物占表土黏粒的估算百分比。研究者将文献中的样本按土壤类型汇总，再结合全球土壤图推算。相隔很远的两处因此可能有相同估值。这些数字不能代表矿藏量或地下岩性。</p><h3>卫星叠色</h3><p>国际空间站上的 EMIT 成像光谱仪重点观测南北纬约 52° 之间的干旱扬尘区。这里将 NASA 的十幅公开分图配准，依据各自的图例反读约 0.5° 格网上的相对强弱，保留十项都能读出的 9,325 个格网。未使用原始 NetCDF 丰度值。卫星色阶只能在同一种矿物内部比较。</p><h3>沿线读图</h3><p>点「找变化」会在连续有表土估算的路段中，对照相隔约 100 千米的两个采样点，路线不足时按全程计算。按单一组分估计占比差的绝对值选择最多三段，箭头按 A 至 B 的方向读，点「查看全线」可回到整条路线。土壤图的分区会产生突变，请勿据此判定地质界线。</p><p>选预设路线，或在地图上点两处，按球面最短路径读取地表。上面一带的厚度显示八组矿物在黏粒中的估计比例，灰色为其余部分。下方铜色细带标出有卫星图读数的位置。斜纹代表缺少数据，蓝色代表水域。这是地表沿线变化，不表示地下深度。拖动指针，或选中色带后按方向键逐步移动。</p><h3>配色与地形</h3><p>每幅图在各自范围内拉伸后混色，较强组分更醒目。表土黏粒的估计总质量影响明暗。合绘把光谱颜色局限在可读格网内，向覆盖区边缘渐淡。色相是艺术选择，山脊阴影、海底等深纹和纸面颗粒不表示矿物。灰白地形表示当前图层缺测。单独打开卫星光谱可看清覆盖边缘。取色按地图像素中心读取格网，着色时对相邻有效卫星格网做了插值。</p><p>点陆地可取色，按住空格暂看地形，按 Esc 退出当前工具。「局部细看」会切回合绘。画笔会刷出当前地图的色彩。存画会保存整幅地图与当前笔触，省略对照线和题注。</p>':
- '<div class="en">FIELD NOTES　/　EARTH IN PIGMENT</div><h2>A world in a stone</h2><p class="paper-note">Use <b>Explore</b> to visit the Sahel. Follow the ochre south into folds of jade and gold. Drag <b>Turn light</b> slowly and watch the broken faces catch the light. Select land, then select the round detail to move closer.</p><h3>Two reds, two sources</h3><p>Open <b>Collect</b> and choose <b>Two reds</b>. Revisit the Amazon and inland Australia by choosing their chips. One uses soil estimates, the other an EMIT colour scale. Or collect up to five places on land and trace a path from the first to the last. Chips stay in this page until you reload. Make a card to save them.</p><p>Focus the map and use arrow keys to move the collection lens, Enter to collect and Shift with arrows to pan when zoomed in.</p><h3>Reading the textures</h3><p>The pigment carrying most weight in each colour blend sets the brush motif. Mica and chlorite inspire rippling sheets, calcite and dolomite inspire oblique facets, and iron oxides inspire grains of rust. The brush cue indicates a design choice. It cannot identify the most abundant mineral. The grains, gold seams, orientations and reflections are artistic marks. The satellite did not observe them.</p><p>Choose <b>Compare colours</b> and drag the divider. Both sides use the same interpretive mineral colours. The right side adds terrain shading, texture and reflected light. Moving the light only changes the shading. Select a swatch to see one mineral on plain relief. Select it again to return to the painted map.</p><h3>Minerals in clay</h3><p>Each soil estimate describes a share of the clay fraction of topsoil. Ito and Wagai grouped published samples by soil order and applied those estimates to a global soil map. Distant places can therefore have identical values. They tell us little about the underlying bedrock or the size of a mineral deposit.</p><h3>Minerals in reflected light</h3><p>NASA’s EMIT imaging spectrometer on the International Space Station targets dust sources in dry regions between about 52° N and 52° S. We aligned ten published overview maps to the coasts and read their individual colour scales on a 0.5° grid. We retained 9,325 cells with ten readable channels. These are approximate readings from the published graphic. The original NetCDF abundance values were unavailable for this edition. Compare light and dark within one mineral only.</p><h3>Reading the transect</h3><p><b>Find change</b> compares points roughly 100 km apart, or the full length of shorter routes, on uninterrupted stretches of modelled soil. It selects up to three non-overlapping intervals with the largest change in a single estimated clay share. Values read from A towards B. Abrupt shifts may reflect soil map boundaries.</p><p>Choose a route or mark two points to sample a great-circle path. The upper ribbon shows the estimated share of each of eight mineral groups in the clay fraction. Grey fills the remainder. Copper marks in the lower strip indicate readable EMIT coverage. Hatching marks missing data and blue indicates water. The strip follows the surface, so its height does not indicate geological depth. Drag the marker or focus the strip and use the arrow keys.</p><h3>How the paint works</h3><p>Each mineral has its own display range. Stronger signals carry more weight in the mixture. Estimated clay mineral mass modulates the soil wash. The spectral overlay fades inside its coverage boundary. Pigments are interpretive. Relief, contour lines and grain add texture. Grey relief marks gaps. Satellite view shows the full coverage. Samples refer to the grid cell at the map pixel centre. The painted colours interpolate neighbouring valid EMIT tones.</p><p>Click land to sample. Hold Space over the map for relief and press Esc to leave a tool. Explore opens the composite. The brush reveals the selected layer. Save exports the world with your brushstrokes, omitting the divider and captions.</p>';
+ '<div class="en">大地有色　/　读图</div><h2>一块石头里的世界</h2><p class="paper-note"><strong>核心问题：</strong>如果从矿物组成的视角重新观察地球，我们会发现一个怎样的世界？《大地有色》通过科学数据、矿物岩彩与交互式地图，揭示全球矿物组成的空间差异，帮助公众认识隐藏在熟悉地表景观之下的矿物世界。</p><p class="paper-note">从「局部细看」进入萨赫勒。顺着赭红色向南，找到金色与青绿色的片层。慢慢拖动「转动光线」，看一片亮起，另一片暗下。点地名或陆地，再点圆形色样，就能靠近这些纹路。</p><h3>两地同为红色，来自同一种观测吗？</h3><p>打开「采集岩彩」后点「对照两种红」。点两枚石片分别回到亚马孙与澳大利亚，留意一种取纹来自表土估算，另一种来自卫星分图。也可以自己在陆地上采集一至五枚。选择「沿线读图」可看首尾两枚之间的地表变化。采集只保留在当前页面，刷新前可制作并保存收藏卡。</p><p>放大合绘后会看到部分山脉、沙漠和盆地的名称，选择「净览」可收起地名。用键盘聚焦地图后，方向键移动采集镜，回车采集。放大后按住 Shift 加方向键平移。</p><h3>纹理是怎样画出来的</h3><p>每个位置用混色中权重最高的一组颜料选择笔触。云母和绿泥石画成薄片，方解石和白云石画成斜交的晶面，铁氧化物用细小的锈色颗粒。色签上的纹理名称下方标出取纹来源。它取决于绘图权重，不能据此判断哪种矿物含量最高。金线、晶粒、片层方向与反光均为艺术设计，卫星没有测量这些细节。</p><p>点「底色对照」，拖动中间的分隔线。左侧保留矿物混色与覆盖范围，右侧加上地形、晶纹和模拟反光。两侧都经过艺术配色。转动光线只改变画面的明暗。点下方任一石片，可在简化地形上查看该矿物的空间变化。再点一次即可回到岩彩。</p><h3>表土画底色</h3><p>网格里的数字表示某组矿物占表土黏粒的估算百分比。研究者将文献中的样本按土壤类型汇总，再结合全球土壤图推算。相隔很远的两处因此可能有相同估值。这些数字不能代表矿藏量或地下岩性。</p><h3>卫星叠色</h3><p>国际空间站上的 EMIT 成像光谱仪重点观测南北纬约 52° 之间的干旱扬尘区。这里将 NASA 的十幅公开分图配准，依据各自的图例反读约 0.5° 格网上的相对强弱，保留十项都能读出的 9,325 个格网。未使用原始 NetCDF 丰度值。卫星色阶只能在同一种矿物内部比较。</p><h3>沿线读图</h3><p>点「找变化」会在连续有表土估算的路段中，对照相隔约 100 千米的两个采样点，路线不足时按全程计算。按单一组分估计占比差的绝对值选择最多三段，箭头按 A 至 B 的方向读，点「查看全线」可回到整条路线。土壤图的分区会产生突变，请勿据此判定地质界线。</p><p>选预设路线，或在地图上点两处，按球面最短路径读取地表。上面一带的厚度显示八组矿物在黏粒中的估计比例，灰色为其余部分。下方铜色细带标出有卫星图读数的位置。斜纹代表缺少数据，蓝色代表水域。这是地表沿线变化，不表示地下深度。拖动指针，或选中色带后按方向键逐步移动。</p><h3>配色与地形</h3><p>每幅图在各自范围内拉伸后混色，较强组分更醒目。表土黏粒的估计总质量影响明暗。合绘把光谱颜色局限在可读格网内，向覆盖区边缘渐淡。色相是艺术选择，山脊阴影、海底等深纹和纸面颗粒不表示矿物。灰白地形表示当前图层缺测。单独打开卫星矿物图可看清覆盖边缘。取色按地图像素中心读取格网，着色时对相邻有效卫星格网做了插值。</p><p>点陆地可取色，按住空格暂看地形，按 Esc 退出当前工具。「局部细看」会切回合绘。画笔会刷出当前地图的色彩。存画会保存整幅地图与当前笔触，省略对照线和题注。</p>':
+ '<div class="en">FIELD NOTES　/　EARTH IN COLOR</div><h2>A world in a stone</h2><p class="paper-note">Use <b>Explore</b> to visit the Sahel. Follow the ochre south into folds of jade and gold. Drag <b>Turn light</b> slowly and watch the broken faces catch the light. Select land, then select the round detail to move closer.</p><h3>Two reds, two sources</h3><p>Open <b>Collect</b> and choose <b>Two reds</b>. Revisit the Amazon and inland Australia by choosing their chips. One uses soil estimates, the other an EMIT colour scale. Or collect up to five places on land and trace a path from the first to the last. Chips stay in this page until you reload. Make a card to save them.</p><p>Focus the map and use arrow keys to move the collection lens, Enter to collect and Shift with arrows to pan when zoomed in.</p><h3>Reading the textures</h3><p>The pigment carrying most weight in each colour blend sets the brush motif. Mica and chlorite inspire rippling sheets, calcite and dolomite inspire oblique facets, and iron oxides inspire grains of rust. The brush cue indicates a design choice. It cannot identify the most abundant mineral. The grains, gold seams, orientations and reflections are artistic marks. The satellite did not observe them.</p><p>Choose <b>Compare colours</b> and drag the divider. Both sides use the same interpretive mineral colours. The right side adds terrain shading, texture and reflected light. Moving the light only changes the shading. Select a swatch to see one mineral on plain relief. Select it again to return to the painted map.</p><h3>Minerals in clay</h3><p>Each soil estimate describes a share of the clay fraction of topsoil. Ito and Wagai grouped published samples by soil order and applied those estimates to a global soil map. Distant places can therefore have identical values. They tell us little about the underlying bedrock or the size of a mineral deposit.</p><h3>Minerals in reflected light</h3><p>NASA’s EMIT imaging spectrometer on the International Space Station targets dust sources in dry regions between about 52° N and 52° S. We aligned ten published overview maps to the coasts and read their individual colour scales on a 0.5° grid. We retained 9,325 cells with ten readable channels. These are approximate readings from the published graphic. The original NetCDF abundance values were unavailable for this edition. Compare light and dark within one mineral only.</p><h3>Reading the transect</h3><p><b>Find change</b> compares points roughly 100 km apart, or the full length of shorter routes, on uninterrupted stretches of modelled soil. It selects up to three non-overlapping intervals with the largest change in a single estimated clay share. Values read from A towards B. Abrupt shifts may reflect soil map boundaries.</p><p>Choose a route or mark two points to sample a great-circle path. The upper ribbon shows the estimated share of each of eight mineral groups in the clay fraction. Grey fills the remainder. Copper marks in the lower strip indicate readable EMIT coverage. Hatching marks missing data and blue indicates water. The strip follows the surface, so its height does not indicate geological depth. Drag the marker or focus the strip and use the arrow keys.</p><h3>How the paint works</h3><p>Each mineral has its own display range. Stronger signals carry more weight in the mixture. Estimated clay mineral mass modulates the soil wash. The spectral overlay fades inside its coverage boundary. Pigments are interpretive. Relief, contour lines and grain add texture. Grey relief marks gaps. Satellite view shows the full coverage. Samples refer to the grid cell at the map pixel centre. The painted colours interpolate neighbouring valid EMIT tones.</p><p>Click land to sample. Hold Space over the map for relief and press Esc to leave a tool. Explore opens the composite. The brush reveals the selected layer. Save exports the world with your brushstrokes, omitting the divider and captions.</p>';
  const deeper=tr('<h3>What changes with depth?</h3><p>Open Beneath the surface and slide the divider over one location. Topsoil is on the left, subsoil on the right. After you select a mineral, it stays selected as you move between examples. Each colour scale covers both layers for that mineral. Values are estimated shares of the clay fraction, rounded to 0.4 percentage points. Choose Difference to see a lower subsoil share in blue and a higher share in red. Cream marks zero. Grey hatching indicates missing data. The 5′ model groups observations by soil class, so equal values do not establish identical profiles. The study uses 0–30 cm or the A horizon for topsoil and below 30 cm or the B horizon for subsoil, excluding samples deeper than 2 m and the C horizon. These two layers do not describe a continuous core.</p><p>In the artwork each of eight clay groups has its own colour scale. A pigment’s mixing weight depends on its scaled value cubed after adjustment. Open a swatch on land to see how composition and paint differ. The satellite layer uses a separate scale for each mineral. Its high values can saturate.</p>','<h3>揭开表土，往下看</h3><p>分界线左侧为表土，右侧为底土。把分界线拖过同一片陆地，看看颜色如何变化。选择一种矿物后，切换样地仍会保留这一选择。每次只比较一种矿物，两层共用同一色标。点「看全球差值」，蓝色为底土较低，红色为底土较高，米色代表两层估算相同。灰色斜纹表示缺测。数值为各层黏粒中的估算占比，按 0.4 个百分点取整。相同估值可能来自相同的土壤分类。</p><p>研究按 0 至 30 厘米或 A 层定义表土，以 30 厘米以下或 B 层定义底土，排除深于 2 米的样本和 C 层。两个土层的估算无法还原连续岩芯。</p><p>在岩彩合绘中，八组表土矿物分别按自己的色阶换算，调整后取三次方作为混色权重。点陆地对照占比和画面中的颜料用量。卫星公开图对各矿物分别拉伸，色阶高值可能饱和。</p>');
  $('explain').innerHTML=section.replace('</p>','</p>'+deeper)+'<h3>'+tr('Sources and projection','数据与投影')+'</h3><p class="foot">Equal Earth · WGS 84 · <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/" target="_blank" rel="noopener">Natural Earth Physical Labels</a> · '+tr('Selected physical labels appear when zoomed in. North up. Local horizontal scale at the map centre when zoomed.','北向上。放大时比例尺按地图中心的水平距离估算。')+'</p><p class="foot">Ito, A. &amp; Wagai, R. (2016). <a href="https://doi.org/10.1594/PANGAEA.868929">Global map of clay minerals in terrestrial soils</a>. PANGAEA · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · '+tr('5′ topsoil grids, reprojected, quantised and recoloured.','5′ 表土格网，已重投影、量化并着色。')+' <a href="https://www.nature.com/articles/sdata2017103">'+tr('Methods','数据论文')+'</a>.</p><p class="foot">NASA / JPL · <a href="https://doi.org/10.5067/EMIT/EMITL3ASA.002">EMIT L3 ASA V002</a> · <a href="https://data.lpdaac.earthdatacloud.nasa.gov/lp-prod-public/EMITL3ASA.002/EMIT_L3_ASA_002/EMIT_L3_ASA_002.png">'+tr('Source graphic','原始分图')+'</a> · <a href="https://lpdaac.usgs.gov/documents/2262/EMITL3ASA_User_Guide_V2.pdf">'+tr('User guide','产品指南')+'</a>.</p><p class="foot"><a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> · USGS, SRTM, GMTED2010, ETOPO1 · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">'+tr('Terrain credits','地形署名')+'</a>. <a href="https://www.naturalearthdata.com/downloads/50m-physical-vectors/">Natural Earth</a> · 1∶50,000,000.</p>';
  for(const a of $('explain').querySelectorAll('a')){a.target='_blank';a.rel='noopener noreferrer'}
@@ -2529,7 +2560,7 @@ function specimen(vi){
  const features=gleam[nland*2+vi],overlay=gleam[3*nland+vi];
  let codeS=(features&15)-1,codeE=(features>>4)-1;
  const a=mode===2?2:mode===1?1:(codeE>=0&&(overlay>=128||codeS<0)&&overlay>0?2:1);
- let id=a===2?codeE:codeS;
+ let id=a===2?codeE:codeS;sampleMotif=id>=0?{a,b:id}:null;
  $('lens').hidden=id<0||j>=0;
  if($('lens').hidden)return;
  $('brushKind').textContent=tr('Artist’s motif · detail','艺术纹理 · 局部放大');
@@ -2570,12 +2601,12 @@ function choose(a,b,newMode){
  abandon();
  closeSample();closePlaces();
  if(newMode!=null)mode=newMode;
- if(a===who&&b===j||b<0){who=0;j=-1}else{who=a;j=b; pigmentSingle()}
+ if(a===who&&b===j||b<0){who=0;j=-1}else{who=a;j=b;if(a===1)lastSoilComp=b; pigmentSingle()}
  if(painting)updatePaint();
  interfaceState()
 }
 function inspect(u,v){
- let ll=inverse(u,v);closePlaces();closeSample();
+ let ll=inverse(u,v);closePlaces();closeSample();leadSoilComp=null;
  if(!ll||!ready||clean)return;
  let x=Math.floor((1+u)*2048),y=Math.floor((AR+v)*2048);
  if(x<0||x>=ww||y<0||y>=hh)return;let vi=index(ww*y+x);if(vi<0)return;
@@ -2615,6 +2646,8 @@ function inspect(u,v){
   })
  }
  explainPigment(vi,hasS,hasE);
+ digComp=who===1&&j>=0?j:(sampleMotif&&sampleMotif.a===1?sampleMotif.b:leadSoilComp);if(digComp!=null)lastSoilComp=digComp;
+ $('digHere').textContent=digComp!=null?tr('Compare soil layers here · '+soilNames[digComp]+' →','看这里的表土和底土 · '+soilNames[digComp]+' →'):tr('Compare soil layers here (default: kaolinite) →','看这里的表土和底土（默认高岭石）→');
  $('pickNote').textContent=hasS||hasE?(hasE?tr('Compare EMIT tones only within one mineral.','卫星色阶只适合比较同一种矿物。'):tr('Estimated shares of topsoil clay.','占比按表土黏粒估算。')):tr('Only relief is shown here.','此处只表现地形起伏。');queue()
 }
 
@@ -2626,16 +2659,21 @@ function explainPigment(vi,hasS,hasE){
  if(box.hidden)return;
  const v=soilNames.map((_,k)=>soil[k*nland+vi]),w=v.map((q,k)=>inkWeight(1,q,k));
  const sum=w.reduce((a,b)=>a+b,0);if(!sum){box.hidden=true;return}
- const peak=w.indexOf(Math.max(...w)),first=v.indexOf(Math.max(...v)),amount=v[peak]/2.5,pct=w[peak]*100/sum;
+ const peak=w.indexOf(Math.max(...w)),first=v.indexOf(Math.max(...v)),amount=v[peak]/2.5,pct=w[peak]*100/sum;leadSoilComp=first;
  const title=document.createElement('b');title.textContent=tr(soilNames[peak]+' · soil paint',soilNames[peak]+' · 表土配色');box.append(title);
+ const why=document.createElement('small');
+ why.textContent=tr(soilNames[peak]+' is about '+amount.toFixed(1)+'% of the topsoil clay here. Each group is scaled separately and weighted for painting, so it carries '+pct.toFixed(1)+'% of this colour mix.','这组矿物约占当地表土黏粒的 '+amount.toFixed(1)+'%。绘图时各组分分别调整色阶并加权，因此它在这幅图的混色中占 '+pct.toFixed(1)+'%。');
+ box.append(why);
+ const det=document.createElement('details'),sumEl=document.createElement('summary');
+ sumEl.textContent=tr('How this colour is painted','这抹颜色怎么画出来的');det.append(sumEl);
  for(let [name,n] of [[tr('Clay share','黏粒占比'),amount],[tr('Paint share','颜料权重'),pct]]){
    const row=document.createElement('div');
-   row.innerHTML='<span>'+name+'</span><i><span style="width:'+n+'%;background:'+soilColors[peak]+'"></span></i><em>'+n.toFixed(1)+'%</em>';box.append(row)
+   row.innerHTML='<span>'+name+'</span><i><span style="width:'+n+'%;background:'+soilColors[peak]+'"></span></i><em>'+n.toFixed(1)+'%</em>';det.append(row)
  }
  const note=document.createElement('small');
- note.textContent=first!==peak?tr(soilNames[first]+' leads in the clay. Colour scaling favours '+soilNames[peak].toLowerCase()+'.',soilNames[first]+'占比最高。分色拉伸后，'+soilNames[peak]+'显色最强。'):tr('The leading clay group also leads in the colour mix.','这组矿物在黏粒和颜料中都占首位。');
- if(hasE&&mode===0)note.textContent+=tr(' Before satellite overlay.','此处只计算卫星叠色前的表土底色。');
- box.append(note)
+ note.textContent=first!==peak?tr(soilNames[first]+' leads in the clay. Colour scaling favours '+soilNames[peak].toLowerCase()+'. Texture prominence does not mean highest content.',soilNames[first]+'占比最高。分色拉伸后，'+soilNames[peak]+'显色最强。纹理醒目不代表含量最高。'):tr('The leading clay group also leads in the colour mix.','这组矿物在黏粒和颜料中都占首位。');
+ if(hasE&&mode===0)note.textContent+=tr(' Before the EMIT overlay.','此处只计算卫星叠色前的表土底色。');
+ det.append(note);box.append(det)
 }
 
 // The projected colours are already on the square. Engrave only the fine, illustrative finish.
@@ -2870,7 +2908,7 @@ function depthLabels(){
  flag.textContent=tr('Soil layers','揭开表土');
  flag.title=tr('Compare the same mineral in topsoil and subsoil','对照同一地点表土和底土的矿物占比');
  flag.setAttribute('aria-pressed',String(depthOn));
- $('digHere').textContent=tr('Compare soil layers here →','看这里的表土和底土 →');
+ if(!loc)$('digHere').textContent=tr('Compare soil layers here →','看这里的表土和底土 →');
  if(!depthOn||!depthSample)return;
  views.forEach(el=>el.setAttribute('aria-pressed','false'));
  $('leftName').textContent=tr('Topsoil','表土');$('rightName').textContent=tr('Subsoil','底土');
@@ -2937,13 +2975,13 @@ function depthLabels(){
  $('horizon').setAttribute('aria-label',tr('Soil layers','土层对照'));
  $('land').setAttribute('aria-label',tr('Click on land to read the selected mineral in both soil layers','点陆地读取上下两层的黏粒矿物占比'));
 }
-function enterDepth(point=null,comp=0){
+function enterDepth(point=null,comp=null){
  if(!ready)return;
  if(depthOn){exitDepth();return}
  depthPrior={mode,who,j,zoom,mx,my,divider};
  if(collecting)gather(false);if(tracing)switchTrace(false);if(painting)paintMode(false);
  cancelAnimationFrame(anim);hideFinder();closeSample();closePlaces();abandon();noSplit();peek=false;
- difference=false;manualMineral=!!point;depthOn=true;depthComponent=comp;body.classList.add('strata');
+ difference=false;manualMineral=!!point||comp!=null||lastSoilComp!=null;depthOn=true;depthComponent=comp!=null?comp:(lastSoilComp!=null?lastSoilComp:0);lastSoilComp=depthComponent;body.classList.add('strata');
  $('horizon').hidden=false;mode=1;j=-1;who=0;
  interfaceState();resize();
  if(point){depthRead(point[0],point[1]);divider=MIN(.5+K*(point[0]-mx)/W+(point[0]<mx?.1:-.1),.12,.88)}
@@ -2963,7 +3001,7 @@ $('depthNext').onclick=()=>depthVisit(depthPick+1);
 $('depthPrev').onclick=()=>depthVisit(depthPick-1);
 $('depthBack').onclick=exitDepth;
 $('strata').onclick=()=>enterDepth();
-$('digHere').onclick=()=>{if(loc)enterDepth([...loc],who===1&&j>=0?j:0)};
+$('digHere').onclick=()=>{if(loc)enterDepth([...loc],digComp)};
 
 $('diffBtn').onclick=()=>{difference=!difference;depthLabels();queue()};
 $('markTop').onclick=()=>{difference=false;depthLabels();setDiv(.90)};
@@ -3333,11 +3371,11 @@ $('save').onclick=async()=>{
   if(depthOn){
     depthBuild();
     const pic=strataPrint(depthComponent,difference,divider,depthFields);
-    await outputPicture(pic,(ch?'大地有色_':'Earth-in-Pigment_')+soilNames[depthComponent]+(difference?tr('_difference','_土层差值'):tr('_layers','_土层对照'))+'.png',false);
+    await outputPicture(pic,(ch?'大地有色_':'Earth-in-Color_')+soilNames[depthComponent]+(difference?tr('_difference','_土层差值'):tr('_layers','_土层对照'))+'.png',false);
     return
   }
   let plate=printPlate((g,u)=>rawDraw(g,u,true),{mode,who,j});
-  await outputPicture(plate,!ch?'Earth-in-Pigment'+(j<0?'-'+['Composite','Soil','EMIT'][mode]:'-'+palettes[who][0][j])+(painting?'-Brush':'')+'.png':'大地有色_'+(j<0?['土层之间','表土矿物','卫星光谱'][mode]:tiny[who]+'_'+palettes[who][0][j])+(j<0?'_'+lightAngle+'度':'')+(painting?'_笔触':'')+'.png',false)
+  await outputPicture(plate,!ch?'Earth-in-Color'+(j<0?'-'+['Composite','Soil','EMIT'][mode]:'-'+palettes[who][0][j])+(painting?'-Brush':'')+'.png':'大地有色_'+(j<0?['土层之间','表土矿物','卫星矿物图'][mode]:tiny[who]+'_'+palettes[who][0][j])+(j<0?'_'+lightAngle+'度':'')+(painting?'_笔触':'')+'.png',false)
  }finally{el.disabled=false;el.querySelector('span').textContent=tr('Save','存画')}
 };
 function keepsake(items,angle){
@@ -3367,7 +3405,7 @@ function keepsake(items,angle){
    g.strokeStyle='#b3915a';g.lineWidth=pad===30?2.5:1;g.strokeRect(pad,pad,W-2*pad,H-2*pad)
  }
  for(let x of [62,W-62])for(let y of [62,H-62]){diamond(x,y,10);g.save();g.translate(x,y);g.rotate(pi/2);diamond(0,0,10);g.restore()}
- text(tr('Earth in Pigment','大 地 有 色'),cx,98,70,navy,ser,650);
+ text(tr('Earth in Color','大 地 有 色'),cx,98,70,navy,ser,650);
  text(tr('A    P E R S O N A L    C O L L E C T I O N','E A R T H    I N    P I G M E N T'),cx,155,24,umber,latin);
  for(let s of [-1,1]){line(cx+(ch?340:390)*s,114,cx+792*s,114);diamond(cx+(ch?339:389)*s,114,12)}
  text(tr('Mineral colours','岩 彩 收 藏'),136,96,41,navy,ser,600,'left');
@@ -3588,7 +3626,7 @@ function gather(on){
  collecting=on;interfaceState();resize();
  if(on)sayPick(hintPick())
 }
-function quitCollect(){if(collecting){collecting=false;hideFinder();trayWords()}}
+function quitCollect(){if(collecting){collecting=false;hideFinder();trayWords();const rc=$('redCompare');if(rc)rc.hidden=true}}
 $('collect').onclick=()=>gather(!collecting);
 $('shelfBack').onclick=()=>gather(false);
 $('collectNow').onclick=()=>{if(loc){const [u,v]=loc;gather(true);addPick(u,v)}};
@@ -3659,14 +3697,50 @@ $('roll').onclick=()=>{
     else addPick(...pos)
   }
  }
- fly(0,0,1);sayPick(tr('Select the two reds to visit their sources.','点两枚红色石片，分别回到采集地。'));
+ fly(0,0,1);sayPick(tr('Select the two reds to visit their sources.','点两枚红色石片，分别回到采集地。'));if(redPair())showRedCompare(false);
 };
-$('twoReds').onclick=()=>{if(!ready)return;gather(true);$('roll').click()};
+$('twoReds').onclick=()=>{if(!ready)return;gather(true);$('roll').click();showRedCompare(false)};
+function redSite(lon,lat){
+ const pos=proj(lon,lat),p=pickPigment(...pos);if(!p)return null;
+ const x=Math.floor((pos[0]+1)*2048),y=Math.floor((pos[1]+AR)*2048),w=spectrumIndex(ww*y+x);
+ const hasS=!!soil[p.vi+8*nland],hasE=w>=0&&em[w]>0;
+ return {p,hasS,hasE,iron:hasS?soil[p.vi+7*nland]/2.5:null,
+   hem:hasE?em[w+1+5]:null,hemTone:hasE?shadeWeight(2,em[w+1+5],5):null}
+}
+function showRedCompare(reveal){
+ const A=redSite(-60,-6),B=redSite(134.75,-25.75);if(!A||!B)return;
+ const tone=t=>tr(['Very low','Low','Mid','High','Very high'],['微弱','较弱','中等','较强','强'])[Math.min(4,Math.floor(t*5))];
+ const card=(tag,name,s)=>'<div class="rcCard"><b>'+tag+' · '+name+'</b><dl>'
+  +'<dt>'+tr('Sample point','样点')+'</dt><dd>'+coord(s.p.lon,s.p.lat,2)+'</dd>'
+  +'<dt>'+tr('Texture source','取纹来源')+'</dt><dd>'+sampleName(s.p)+' · '+motif(s.p.a,s.p.b)+'</dd>'
+  +'<dt>'+tr('Topsoil iron oxides (clay estimate)','表土铁氧化物（黏粒估算）')+'</dt><dd>'+(s.iron==null?tr('No estimate — not zero','缺测，不作零处理'):s.iron.toFixed(1)+'%')+'</dd>'
+  +'<dt>'+tr('EMIT hematite (relative tone)','EMIT 赤铁矿（相对色阶）')+'</dt><dd>'+(s.hemTone==null?tr('No readable cell — not zero','无可用读数，不作零处理'):tone(s.hemTone))+'</dd>'
+  +'</dl></div>';
+ $('rcTitle').textContent=tr('Two reds, side by side','两枚红色签，并排看');
+ $('rcQ').textContent=reveal?tr('Same ruler, both points: topsoil iron oxides and EMIT hematite are compared only within their own source. Cross-source values are never subtracted.','同一把尺子量两点：表土铁氧化物与 EMIT 赤铁矿各自同源比较，跨来源不做差值。')
+   :tr('Both chips look red. Do they come from the same observation? Reveal the sources, then verify with one ruler.','这两枚色签都偏红。你觉得它们来自同一种观测吗？先看取纹来源，再用同一把尺子验证。');
+ $('rcGrid').innerHTML=card('A',tr('Amazon sample point','亚马孙样点'),A)+card('B',tr('Australia sample point','澳大利亚样点'),B);
+ let foot='';
+ if(reveal){
+   if(A.iron!=null&&B.iron!=null)foot+=tr('Topsoil iron oxides: Amazon '+A.iron.toFixed(1)+'% vs Australia '+B.iron.toFixed(1)+'% of clay (difference '+Math.abs(A.iron-B.iron).toFixed(1)+' pp). ','表土铁氧化物：亚马孙占黏粒 '+A.iron.toFixed(1)+'%，澳大利亚 '+B.iron.toFixed(1)+'%，相差 '+Math.abs(A.iron-B.iron).toFixed(1)+' 个百分点。');
+   foot+=(A.hemTone==null||B.hemTone==null)?tr('EMIT hematite cannot be compared here: one point has no readable cell. Similar colour alone cannot prove the same mineral mix.','EMIT 赤铁矿在此无法比较：一处没有可用读数。仅凭颜色相似，无法判定矿物组成相同。')
+     :tr('EMIT hematite tones: Amazon '+tone(A.hemTone)+' vs Australia '+tone(B.hemTone)+' (relative, same mineral only).','EMIT 赤铁矿色阶：亚马孙「'+tone(A.hemTone)+'」，澳大利亚「'+tone(B.hemTone)+'」（相对色阶，仅同矿物可比）。');
+   foot+=tr(' A modelled zero does not prove absence. Each grid cell is a local estimate, not a regional average.','模型估算为零不等于不存在。单个网格只代表该处估算，不是全区均值。');
+ }
+ $('rcFoot').textContent=foot;$('rcFoot').hidden=!reveal;
+ $('redSame').hidden=!!reveal;$('redSame').textContent=tr('Compare with the same ruler','用同一把尺子比较');
+ $('redCompare').hidden=false;
+}
+$('redSame').onclick=()=>showRedCompare(true);
+$('redCompareClose').onclick=()=>{$('redCompare').hidden=true};
+$('redQuestSkip').onclick=()=>{redQuestOff=true;$('redQuest').hidden=true};
+$('redQuestStart').onclick=()=>{redQuestOff=true;$('redQuest').hidden=true;$('twoReds').click()};
+
 $('seeCard').onclick=async()=>{
  if(!collection.length||waitingCard)return;
  waitingCard=true;const b=$('seeCard');b.disabled=true;
  try{
-  await outputPicture(keepsake(collection,lightAngle),tr('Earth-in-Pigment-Collection','大地有色_我的岩彩')+'.png',true)
+  await outputPicture(keepsake(collection,lightAngle),tr('Earth-in-Color-Collection','大地有色_我的岩彩')+'.png',true)
  }finally{waitingCard=false;b.disabled=false}
 };
 async function outputPicture(picture,name,card){
@@ -6277,6 +6351,7 @@ function bind(){
  $('gemBook').addEventListener('close',()=>{root.classList.remove('guessing');drawSoon()});$('book').addEventListener('close',drawSoon)
  $('gDepth').oninput=e=>{splitRatio=e.target.value/100;drawSoon()}
  $('gFlat').onclick=()=>spreadOpen(false)
+ const rlBtn=$('redLaunch');if(rlBtn)rlBtn.onclick=()=>{redQuestOff=false;spreadOpen(false)}
  $('gTrail').onclick=()=>setTool(tool===3?0:3)
 
  const touches=new Map()
