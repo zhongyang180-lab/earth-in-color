@@ -1548,6 +1548,14 @@ body:not(.ready) :is(#light,#places,.mapbuttons,#caption,#redQuest){opacity:0!im
  #iDelta{font-size:11px}
  #gemWorld #iActions button{padding:5px 10px;font-size:11.5px}
 }
+/* Mineral fingerprint card drag handle (2026-12-24) */
+#iDrag{display:flex;align-items:center;justify-content:center;gap:9px;height:24px;margin:-5px 38px 1px -2px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;color:#a9bfc9;font-size:11px;letter-spacing:.22em}
+#iDrag i{width:46px;height:6px;border-radius:3px;background:linear-gradient(#e9d49a66,#e9d49a66) 0 0/100% 2px no-repeat,linear-gradient(#e9d49a66,#e9d49a66) 0 4px/100% 2px no-repeat}
+#iDrag:hover{color:#ffe6b7}
+#iDrag:hover i{background:linear-gradient(#ffe6b7,#ffe6b7) 0 0/100% 2px no-repeat,linear-gradient(#ffe6b7,#ffe6b7) 0 4px/100% 2px no-repeat}
+#iTitle{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#gInspect.dragging{user-select:none;-webkit-user-select:none;box-shadow:0 18px 54px #000c}
+#gInspect.dragging #iDrag,#gInspect.dragging #iTitle{cursor:grabbing}
 </style></head>
 <body data-src="0" class="cosmos">
 <header inert>
@@ -1672,7 +1680,7 @@ body:not(.ready) :is(#light,#places,.mapbuttons,#caption,#redQuest){opacity:0!im
 <div id="gWorld" hidden></div>
 <div id="gScroll" hidden><div id="rHead"></div><canvas id="rStrip"></canvas><div id="rCaption"></div></div>
 
-<div id="gInspect" hidden><button id="iClose" type="button" aria-label="关闭矿物指纹 Close fingerprint">×</button><div id="iTitle"></div><div id="iStage"><figure id="iFigA"><canvas id="iStone" tabindex="0"></canvas><figcaption id="iCapA"></figcaption></figure><div id="iMid" hidden></div><figure id="iFigB" hidden><canvas id="iStoneB" tabindex="0"></canvas><figcaption id="iCapB"></figcaption></figure></div><div id="iChips"></div><div id="iRead"></div><div id="iDelta"></div><div id="iActions"></div></div>
+<div id="gInspect" hidden><button id="iClose" type="button" aria-label="关闭矿物指纹 Close fingerprint">×</button><div id="iDrag" aria-label="拖动矿物指纹卡片 Drag fingerprint card" title="拖动卡片 · 双击复位 Drag card · Double-click to reset"><i></i><span id="iDragWord">拖动</span><i></i></div><div id="iTitle"></div><div id="iStage"><figure id="iFigA"><canvas id="iStone" tabindex="0"></canvas><figcaption id="iCapA"></figcaption></figure><div id="iMid" hidden></div><figure id="iFigB" hidden><canvas id="iStoneB" tabindex="0"></canvas><figcaption id="iCapB"></figcaption></figure></div><div id="iChips"></div><div id="iRead"></div><div id="iDelta"></div><div id="iActions"></div></div>
 <button id="gModeFold" type="button" aria-expanded="false"><i></i><span>模式</span><small></small></button><button id="gThemeFold" type="button" aria-expanded="false"><span>主题探索</span></button><div id="gSide"><button id="gPeel" class="gMode" type="button" title="双层剥离" aria-label="双层剥离"><svg viewBox="0 0 28 28"><path d="M2 9 14 3 26 9 14 15Z M2 14 14 20 26 14 M2 19 14 25 26 19"/></svg><span></span></button><button id="gLens" class="gMode" type="button" title="矿物指纹" aria-label="矿物指纹"><svg viewBox="0 0 28 28"><circle cx="12" cy="12" r="8.5"/><path d="M18 18 25 25 M12 7 16 10 15 16 9 16 8 10Z"/></svg><span></span></button><button id="gTrail" class="gMode" type="button" title="矿物长卷" aria-label="矿物长卷"><svg viewBox="0 0 28 28"><path d="M3 9Q8 3 14 8T25 7V20Q20 26 14 21T3 22ZM3 15Q8 9 14 14T25 13"/></svg><span></span></button><button id="gOpen" class="gMode" type="button" title="全球换色" aria-label="全球换色"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><path d="M4 14H24M7 7Q14 19 21 7M7 21Q14 9 21 21"/></svg><span></span></button><button id="gMoreBtn" type="button" aria-expanded="false"><span>更多</span></button><button id="gPlus">+</button><button id="gMinus">−</button><button id="gHome"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="8"/><circle cx="13" cy="13" r="2"/><path d="M13 1V7M13 19V25M1 13H7M19 13H25"/></svg></button><button id="gSpinToggle" type="button" aria-pressed="false" title="暂停自转" aria-label="暂停自转"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button id="gFs" type="button" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <button id="gTune" type="button" aria-expanded="false">地形与光照</button><div id="gRelief"><label id="gReliefWord" for="gReliefRange">地形起伏</label><input id="gReliefRange" type="range" min="1" max="80" step="1" value="30" aria-label="地形起伏夸张倍数"><b id="gReliefVal">30×</b><button id="gReliefTrue" type="button" title="真实比例">1×</button><small id="gReliefWhy"></small></div>
 <div id="gLighting"><button id="gSun"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="5.3"/><path d="M14 1V6M14 22V27M1 14H6M22 14H27M4.8 4.8L8.4 8.4M19.6 19.6L23.2 23.2M4.8 23.2L8.4 19.6M19.6 8.4L23.2 4.8"/></svg></button><div><label for="gAngle" id="gLightWord"></label><input id="gAngle" type="range" min="0" max="360" value="45"></div></div>
@@ -4275,6 +4283,7 @@ function fpRender(){
  const other=fpOther();if(fpPair&&!other)fpPair=null
  const cmp=!!other
  $('gInspect').classList.toggle('comparing',cmp)
+ if($('gInspect').style.left&&innerWidth>750)$('gInspect').style.width=(cmp?Math.min(552,innerWidth*.47):Math.min(384,innerWidth*.37))+'px'
  $('iFigB').hidden=!cmp;$('iMid').hidden=!cmp
  $('iCapA').innerHTML=cmp?fpCaption(pxPicked,spot):''
  if(cmp){
@@ -4292,6 +4301,10 @@ function fpRender(){
  if(cmp)$('iFly').onclick=()=>{const o=fpOther();if(!o)return;if(!fpReturn)fpReturn={lon,lat,z,spot:[...spot],site};site=-1;spot=[...o.ll];pointCamera(spot[0],spot[1],Math.max(z,1.16),1100);report();drawSoon()}
  if(away)$('iReturn').onclick=()=>{const r=fpReturn;if(!r)return;spot=[...r.spot];site=r.site;pointCamera(r.lon,r.lat,r.z,1100);report();drawSoon()}
  $('iBack').onclick=()=>setTool(0);$('iMore').onclick=()=>help(true)
+ setTxt('iDragWord',L('拖动','Drag'))
+ $('iDrag').title=L('拖动卡片 · 双击复位','Drag card · Double-click to reset')
+ $('iDrag').setAttribute('aria-label',L('拖动矿物指纹卡片','Drag fingerprint card'))
+ fpClampCard()
 }
 function fpCellLL(k){
  if(!cellPixel){cellPixel=new Int32Array(nland);let vi=0;for(let i=0;i<N;i++)if(landmask[i>>3]&(1<<(i&7)))cellPixel[vi++]=i}
@@ -4320,6 +4333,43 @@ function fpSearch(kind){
   report();drawSoon()
  },30)
 }
+function fpResetCard(){const p=$('gInspect');p.style.left=p.style.top=p.style.right=p.style.bottom=p.style.width='';p.classList.remove('dragging')}
+function fpClampCard(){
+ const p=$('gInspect');if(!p.style.left)return
+ const r=p.getBoundingClientRect(),m=8
+ const x=Math.min(Math.max(m,parseFloat(p.style.left)||m),Math.max(m,innerWidth-r.width-m))
+ const y=Math.min(Math.max(m,parseFloat(p.style.top)||m),Math.max(m,innerHeight-r.height-m))
+ p.style.left=x+'px';p.style.top=y+'px'
+}
+function setupCardDrag(){
+ const p=$('gInspect');let drag=null
+ const start=e=>{
+  if(e.button!==undefined&&e.button!==0)return
+  const r=p.getBoundingClientRect()
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top}
+  p.style.width=r.width+'px';p.style.left=r.left+'px';p.style.top=r.top+'px';p.style.right='auto';p.style.bottom='auto'
+  p.classList.add('dragging')
+  try{e.currentTarget.setPointerCapture(e.pointerId)}catch(err){}
+  e.preventDefault()
+ }
+ const move=e=>{
+  if(!drag||e.pointerId!==drag.id)return
+  p.style.left=(drag.left+e.clientX-drag.x)+'px';p.style.top=(drag.top+e.clientY-drag.y)+'px'
+  fpClampCard();e.preventDefault()
+ }
+ const end=e=>{
+  if(!drag||e.pointerId!==drag.id)return
+  drag=null;p.classList.remove('dragging');fpClampCard()
+ }
+ for(const el of [$('iDrag'),$('iTitle')]){
+  el.addEventListener('pointerdown',start)
+  el.addEventListener('pointermove',move)
+  el.addEventListener('pointerup',end)
+  el.addEventListener('pointercancel',end)
+ }
+ $('iDrag').addEventListener('dblclick',fpResetCard)
+ addEventListener('resize',fpClampCard)
+}
 function setupJewel(){
  const stone=$('iStone')
  stone.onpointerdown=e=>{stone.setPointerCapture(e.pointerId);hand={x:e.clientX,theta:twist,moved:false}}
@@ -4335,6 +4385,7 @@ function setupJewel(){
  const stoneB=$('iStoneB')
  stoneB.onpointermove=e=>{if(e.pointerType==='mouse'&&!gemLock)hitCut(e,stoneB,hitFacesB)}
  stoneB.onpointerup=e=>{gemLock=false;hitCut(e,stoneB,hitFacesB);gemLock=true}
+ setupCardDrag()
 }
 
 
@@ -6674,7 +6725,7 @@ function setTool(i){
    fpHome=null;fpReturn=null
  }
  if(tool===4){playing=false;lon=waveLon;lat=waveLat;z=waveZ;glide=0;wave=0}
- if(i===2&&tool!==2){fpHome={lon,lat,z,spot:[...spot],site};fpReturn=null;fpPair=null}
+ if(i===2&&tool!==2){fpHome={lon,lat,z,spot:[...spot],site};fpReturn=null;fpPair=null;fpResetCard()}
  if(i===4){waveLon=wrap(lon);waveLat=lat;waveZ=Math.min(z,1.2);progress=0}
  if(i===2)root.classList.remove('side-open','theme-open','tools-open')
  stopGlide();tool=i;aperture=i===2?1:0;holding=false;releaseAt=cover=0;openedAt=performance.now()
