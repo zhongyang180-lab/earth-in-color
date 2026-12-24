@@ -1850,6 +1850,23 @@ body.play-open #gemWorld :is(#gStudy,#gDeepen,#gModeKey,#mStart,#gThemeFold){dis
  .playBtns button{height:34px}
 }
 
+
+/* desktopfix 2026-12-25: occlusion/bottom/theme-default, desktop only */
+@media(min-width:751px){
+ footer{padding-bottom:calc(16px + var(--sab,0px))}
+ #guide{padding-bottom:4px}
+ #shelf{padding-bottom:10px}
+ #redQuest{max-height:calc(100dvh - 190px);overflow:auto;padding-right:42px}
+ #redQuestClose{display:block!important;position:absolute;top:6px;right:8px;width:32px;height:32px;font:22px/1 Arial;color:#7a5c33;background:#fbf4e5;border:1px solid #ad8d5655;border-radius:50%;z-index:2;cursor:pointer}
+ #aBack{top:calc(4.2vh + 54px)!important}
+ #gPlace{word-break:keep-all;overflow-wrap:normal}
+ #gCoords{word-break:keep-all}
+ #gemWorld .gtools button span{display:inline!important}
+ #gFocus span{display:inline!important}
+ body.play-open #gemWorld :is(#gActs,#gStone,#gBar,#gPlace,#gCoords){display:none!important}
+ #playPanel{bottom:calc(3% + 46px + var(--sab,0px));max-height:calc(100dvh - 150px)}
+ #modeToast{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:260;background:rgba(8,21,29,.92);color:#ffe4b2;border:1px solid #e9d49a66;border-radius:999px;padding:8px 20px;font:600 13px var(--sans);letter-spacing:.06em;pointer-events:none;box-shadow:0 8px 28px #0007}
+}
 </style></head>
 <body data-src="0" class="cosmos">
 <header inert>
@@ -1956,7 +1973,7 @@ body.play-open #gemWorld :is(#gStudy,#gDeepen,#gModeKey,#mStart,#gThemeFold){dis
  <div class="gbrand"><svg viewBox="0 0 50 52" aria-hidden="true"><path d="M25 1 47 13V39L25 51 3 39V13ZM3 13 25 26 47 13M25 26V51M14 7 36 20V45M14 45V20L36 7M3 39 14 33M36 33 47 39"/></svg><span id="gBrand">大地有色</span><i></i><em>MINERAL ATLAS</em></div>
  <div class="gtools">
 <button id="gArchive"><svg viewBox="0 0 24 24"><path d="M3 6H21V21H3ZM2 2H22V6H2ZM9 10H15"/></svg><span></span><b id="gCount">0</b></button>
-<button id="gFlat" title="切换到2D平面图" aria-label="切换到2D平面图"><span>2D</span><small>平面图册</small></button><button id="gGuide"><svg viewBox="0 0 24 24"><path d="M12 6Q6 2 2 5V20Q7 17 12 21Q17 17 22 20V5Q17 2 12 6V21"/></svg><span>读图</span></button><button id="gCapture"><svg viewBox="0 0 24 24"><path d="M3 7H7L9 4H15L17 7H21V20H3Z"/><circle cx="12" cy="13" r="4"/></svg><span>存画</span></button><button id="gFocus"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg></button><button id="gMines" type="button" aria-pressed="false" title="矿区图层 Mines" aria-label="矿区图层 Mines">⛏<span>矿区</span></button><button id="gToolsFold" type="button" aria-expanded="false"><span>工具</span></button><button id="gLang">EN</button></div>
+<button id="gFlat" title="切换到2D平面图" aria-label="切换到2D平面图"><span>2D</span><small>平面图册</small></button><button id="gGuide"><svg viewBox="0 0 24 24"><path d="M12 6Q6 2 2 5V20Q7 17 12 21Q17 17 22 20V5Q17 2 12 6V21"/></svg><span>读图</span></button><button id="gCapture"><svg viewBox="0 0 24 24"><path d="M3 7H7L9 4H15L17 7H21V20H3Z"/><circle cx="12" cy="13" r="4"/></svg><span>存画</span></button><button id="gFocus"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg><span>净览</span></button><button id="gMines" type="button" aria-pressed="false" title="矿区图层 Mines" aria-label="矿区图层 Mines">⛏<span>矿区</span></button><button id="gToolsFold" type="button" aria-expanded="false"><span>工具</span></button><button id="gLang">EN</button></div>
 </div>
 <div id="gemIntro">
 <div id="gIntroTitle"><h2>大地有色</h2><div>Earth in Color</div></div>
@@ -3959,8 +3976,8 @@ cv.onpointerup=e=>{
  let [x,y]=local(e);points.delete(e.pointerId);
  if(drag&&drag.touchStart&&!paintReveal)inkStroke(x,y,true);if(drag&&!drag.moved&&drag.pick&&!(painting&&paintReveal)){
   const now=performance.now();
-  if(depthOn){depthRead((x-X)/K,(y-Y)/K);lastTap=null}else if(collecting&&!clean){hideFinder();addPick((x-X)/K,(y-Y)/K);lastTap=null}else if(drawing&&!clean){finishPoint((x-X)/K,(y-Y)/K);lastTap=null}else if(lastTap&&now-clickAt<330&&Math.hypot(x-lastTap[0],y-lastTap[1])<22){setZoom(zoom*1.9,x,y);lastTap=null}
-  else if(window.__mineHitTest&&window.__mineHitTest(x,y,e.pointerType==='touch')){clickAt=now;lastTap=null}else{inspect((x-X)/K,(y-Y)/K);clickAt=now;lastTap=[x,y]}
+  if(window.__mineHitTest&&window.__mineHitTest(x,y,e.pointerType==='touch')){clickAt=now;lastTap=null}else if(depthOn){depthRead((x-X)/K,(y-Y)/K);lastTap=null}else if(collecting&&!clean){hideFinder();addPick((x-X)/K,(y-Y)/K);lastTap=null}else if(drawing&&!clean){finishPoint((x-X)/K,(y-Y)/K);lastTap=null}else if(lastTap&&now-clickAt<330&&Math.hypot(x-lastTap[0],y-lastTap[1])<22){setZoom(zoom*1.9,x,y);lastTap=null}
+  else{inspect((x-X)/K,(y-Y)/K);clickAt=now;lastTap=[x,y]}
  }
  drag=null;pinch=null;cv.classList.remove('moving');if(e.pointerType==='touch')ring(x,y,false)
 };
@@ -7071,7 +7088,7 @@ function labels(){
   $(id).title=L(a,b);$(id).setAttribute('aria-label',L(a,b))
  }
  $('foldUp').textContent=L('3D 地球','3D Globe');$('gFlat').querySelector('span').textContent=L('2D 平面图册','2D Flat atlas');$('gFlat').querySelector('small').textContent='';for(let [id,a,b] of [['gPlus','放大','Zoom in'],['gMinus','缩小','Zoom out'],['gHome','复位','Reset'],['gFs','全屏','Fullscreen']]){const w=$(id).querySelector('.tbWord');if(w)w.textContent=L(a,b)}
- setTxt('gReturn',L('退出净览','Show controls'));setTxt('gTrueWord',L('真彩色叠加','True-colour overlay'));if(!trueLoading)setTxt('gTrueStatus',tool===4&&trueOn?L('全球换色下暂停叠加','Paused in Reveal mode'):'NASA Earth Observatory · Blue Marble');setTxt('gTune',L('地形与光照','Terrain & light'));setTxt('gTourBtn',L('导览','Tour'));const mb=$('gMoreBtn');if(mb)mb.querySelector('span').textContent=root.classList.contains('more-open')?L('收起','Less'):L('更多','More')
+ setTxt('gReturn',L('退出净览','Show controls'));{const gf=$('gFocus');if(gf){const sp=gf.querySelector('span');if(sp)sp.textContent=L('净览','Focus');gf.title=L('净览','Hide controls');gf.setAttribute('aria-label',gf.title)}}setTxt('gTrueWord',L('真彩色叠加','True-colour overlay'));if(!trueLoading)setTxt('gTrueStatus',tool===4&&trueOn?L('全球换色下暂停叠加','Paused in Reveal mode'):'NASA Earth Observatory · Blue Marble');setTxt('gTune',L('地形与光照','Terrain & light'));setTxt('gTourBtn',L('导览','Tour'));const mb=$('gMoreBtn');if(mb)mb.querySelector('span').textContent=root.classList.contains('more-open')?L('收起','Less'):L('更多','More')
  document.title=L('大地有色','Earth in Color')
  $('gFs').title=L('全屏','Fullscreen');$('gFs').setAttribute('aria-label',L('全屏','Fullscreen'))
  spinToggleWords()
@@ -7124,7 +7141,7 @@ function setTool(i){
  if(i===2&&tool!==2){fpHome={lon,lat,z,spot:[...spot],site};fpReturn=null;fpPair=null;fpResetCard()}
  if(i===4){waveLon=wrap(lon);waveLat=lat;waveZ=Math.min(z,1.2);progress=0}
  if(i===2)root.classList.remove('side-open','theme-open','tools-open')
- stopGlide();tool=i;aperture=i===2?1:0;holding=false;releaseAt=cover=0;openedAt=performance.now()
+ stopGlide();tool=i;if(i)spinning=false;{let mt=document.getElementById('modeToast');if(!mt){mt=document.createElement('div');mt.id='modeToast';mt.hidden=true;document.body.append(mt)}const names=[L('地球','Globe'),L('双层剥离','Peel'),L('矿物指纹','Fingerprint'),L('矿物长卷','Ribbon'),L('全球换色','Reveal')];mt.textContent=L('正在切换 · ','Switching · ')+(names[i]||'');mt.hidden=false;clearTimeout(mt._t);mt._t=setTimeout(()=>mt.hidden=true,1100)}aperture=i===2?1:0;holding=false;releaseAt=cover=0;openedAt=performance.now()
  if(i===1){
    if(!hasPair(pxPicked)){site=0;spot=presets[0].slice(0,2)}
    if(z>6.2)z=1.24
@@ -7343,7 +7360,7 @@ function bind(){
  $('gPlus').onclick=()=>{if(elevMode()){zoomTo(1.96);return}stopGlide();pointCamera(lon,lat,z*1.42,340)}
  $('gMinus').onclick=()=>{if(elevMode()){zoomTo(1/1.96);return}stopGlide();pointCamera(lon,lat,z/1.42,340)}
  $('gHome').onclick=()=>{scSaved=null;enabledTiles(false);setTool(0);pickSite3(0,true);setLight(45)}
- $('gSpinToggle').onclick=()=>{if(tool)setTool(0);spinning=!spinning;move=null;spinToggleWords();drawSoon()}
+ $('gSpinToggle').onclick=()=>{if(tool)setTool(0);spinning=!spinning;move=null;spinToggleWords();drawSoon()};window.__pauseSpin=()=>{if(spinning){spinning=false;move=null;spinToggleWords();drawSoon()}};window.__spinState=()=>spinning
  $('gFs').onclick=toggleFs
  let lastModeAt=0,lastModeTool=-1
  const modeClick=i=>{const now=performance.now();if(i===lastModeTool&&now-lastModeAt<650)return;lastModeAt=now;lastModeTool=i;setTool(tool===i?0:i)}
@@ -7555,7 +7572,7 @@ function mineHit(mx,my,radius){
  for(const m of minesData){if(!minePass(m))continue;const x=X+K*m.u,y=Y+K*m.v,d=Math.hypot(x-mx,y-my);if(d<bd){bd=d;best=m}}
  return best
 }
-const mineBlocked=()=>painting||depthOn||collecting||drawing||clean||tracing;
+const mineBlocked=()=>painting||depthOn||drawing||clean||tracing;
 window.__clearMineSel=()=>{if(minesSel||minesHover){minesSel=null;minesHover=null;mineTip(null);queue();try{GemAtlas.drawSoon()}catch(e){}}};
 window.__mineHitTest=(x,y,touch)=>mineBlocked()?null:mineHit(x,y,touch?30:26);
 cv.addEventListener('pointermove',e=>{
@@ -7563,7 +7580,7 @@ cv.addEventListener('pointermove',e=>{
  if(e.pointerType!=='mouse'||!minesOn||!minesData||points.size)return;
  const now=performance.now();if(now-mineHoverAt<50)return;mineHoverAt=now;
  const rect=cv.getBoundingClientRect(),mx=e.clientX-rect.left,my=e.clientY-rect.top;
- const best=mineHit(mx,my,22);
+ const best=mineHit(mx,my,26);
  cv.style.cursor=best?'pointer':'';
  if(best!==minesHover){minesHover=best;queue()}
  if(best)mineTip(best,e.clientX,e.clientY);else if(!minesSel)mineTip(null)
@@ -7597,7 +7614,7 @@ gemScreen.addEventListener('pointermove',e=>{
  const now=performance.now();if(now-gMineHoverAt<50)return;gMineHoverAt=now;
  try{
   if(GemAtlas.globeHidden()||GemAtlas.globeTool()!==0)return;
-  let best=null,bd=22;
+  let best=null,bd=26;
   for(const m of minesData){
    if(!minePass(m))continue;
    const [mx,my,vis]=GemAtlas.viewPos([m.lon,m.lat]);
@@ -7617,7 +7634,7 @@ gemScreen.addEventListener('pointerup',e=>{
  if(moved>6)return;
  try{
   if(GemAtlas.globeHidden()||GemAtlas.globeTool()!==0)return;
-  let best=null,bd=22;
+  let best=null,bd=26;
   for(const m of minesData){
    if(!minePass(m))continue;
    const [mx,my,vis]=GemAtlas.viewPos([m.lon,m.lat]);
@@ -7901,7 +7918,7 @@ document.getElementById('gToolsFold').onclick=function(){tog('tools-open',this)}
 var lf=document.getElementById('legendFold');if(lf)lf.onclick=function(){var on=document.body.classList.toggle('legend-open');this.setAttribute('aria-expanded',String(on));label()};
 new MutationObserver(label).observe(gw,{attributes:true,attributeFilter:['class']});
 new MutationObserver(label).observe(document.getElementById('gSide'),{attributes:true,subtree:true,attributeFilter:['aria-pressed']});
-if(innerWidth>750&&innerHeight>=960){gw.classList.add('theme-open');document.getElementById('gThemeFold').setAttribute('aria-expanded','true')}label();setInterval(label,1500);})();
+label();setInterval(label,1500);})();
 </script>
 <script>
 /* freeroam 2026-12-24: place names, search, hover readout, A/B compare, deeper left card */
@@ -8164,7 +8181,7 @@ const twinBtn=document.createElement('button');twinBtn.id='twinBtn';twinBtn.type
 function twinWords(){twinBtn.textContent=L('寻找土壤类比地 →','Find a soil analogue →')}
 twinWords();setInterval(twinWords,1500);
 (function place(){const acts=$('gActs');if(acts&&twinBtn.parentNode!==acts)acts.append(twinBtn)})();
-twinBtn.onclick=()=>{const s=window.__frSpot;if(s)overview(s[0],s[1])};
+twinBtn.onclick=()=>{if(window.__pauseSpin)window.__pauseSpin();const s=window.__frSpot;if(s)overview(s[0],s[1])};
 const presets=[[L('北京','Beijing'),116.4,39.9],[L('拉萨','Lhasa'),91.1,29.65],[L('杭州','Hangzhou'),120.15,30.25]];
 setInterval(()=>{
  const sp=$('frSearch');if(!sp||$('twinSearchBtn'))return;
@@ -8202,7 +8219,7 @@ function startRound(){
    if(p){const c=document.createElement('canvas');c.width=c.height=480;chipAt(p,c);g.drawImage(c,0,0,220,140)}
    else throw 0}catch(e){g.fillStyle=soilColors[t[0].j];g.fillRect(0,0,220,140)}}
 }
-gBtn.onclick=()=>{guess.on=true;guess.round=0;guess.score=0;startRound()};
+gBtn.onclick=()=>{guess.on=true;guess.round=0;guess.score=0;if(window.__pauseSpin)window.__pauseSpin();startRound()};
 let downAt=null;
 document.addEventListener('pointerdown',e=>downAt=[e.clientX,e.clientY],true);
 document.addEventListener('pointerup',e=>{
@@ -8215,6 +8232,8 @@ document.addEventListener('pointerup',e=>{
    if(s&&(s.join(',')!==before||tries>=10)){clearInterval(iv);reveal(s)}},350);
 },true);
 function reveal(s){
+ const gc0=comp(kOf(s[0],s[1]));
+ if(!gc0){show('<h3>'+L('由土寻源','Locate the soil')+' · '+(guess.round+1)+' / 3</h3><p>'+L('所选位置没有表土估算（海洋或缺测），不计分、不消耗本轮，请点有颜色的陆地重新判读。','No topsoil estimate there (ocean or gap) — no score, round not used. Select coloured land again.')+'</p>');guess.awaiting=true;return}
  guess.awaiting=false;const t=guess.target,km=hav(s[0],s[1],t.lo,t.la);
  const pts=km<300?100:km<800?80:km<1500?60:km<3000?40:km<6000?20:5;
  guess.score+=pts;
