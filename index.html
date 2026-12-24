@@ -1657,6 +1657,45 @@ footer{padding-bottom:calc(10px + var(--sab))}
 }
 /* mountain-toolbar 2026-12-24: mobile mode labels on one line */
 @media(max-width:750px){#gemWorld #gSide button.gMode,#gemWorld #gSide button#gMoreBtn{min-width:84px;white-space:nowrap}#gemWorld #gSide .gMode span{white-space:nowrap}#gemWorld #gSide .gMode svg{flex:none}}
+/* contour-toolbar 2026-12-24: contour interval in right toolbar, mountain view only */
+#gemWorld #gSide #mLine{display:none;width:auto;min-width:92px;height:32px;border-radius:17px;padding:0 13px;font:600 12.5px var(--sans);letter-spacing:.04em;white-space:nowrap}
+#gemWorld.mountain-view #gSide #mLine{display:block}
+#gemWorld #gSide #mLine[aria-pressed=true]{background:#e7b978;color:#21190e;border-color:#ffe0a8}
+@media(max-width:750px){#gemWorld #gSide #mLine{min-width:84px;height:31px;padding:0 9px;font-size:11px}}
+/* freeroam 2026-12-24: theme fold on desktop, search, hover, A/B, deeper card */
+#gemWorld #gThemeFold{display:flex!important;align-items:center;gap:5px;position:fixed;z-index:62;left:calc(var(--p,3.15vw) + 300px);bottom:4.2%;border:1px solid #e7b97888;border-radius:17px;padding:6px 12px;color:#ffe4b2;background:#08151dbb;backdrop-filter:blur(8px);font:600 12px var(--sans);cursor:pointer}
+#gemWorld:not(.theme-open) #mStart{display:none!important}
+#gemWorld.theme-open #mStart{bottom:7.2%}
+#gemWorld.mountain-view #gThemeFold,#gemWorld[data-mode="2"] #gThemeFold{display:none!important}
+@media(max-width:750px){#gemWorld #gThemeFold{left:3vw;top:52%;bottom:auto}#gemWorld.theme-open #mStart{bottom:30.5%}}
+#frSearchBtn{position:fixed;top:64px;right:16px;z-index:220;border:1px solid #b98d4f88;border-radius:17px;padding:6px 12px;background:#08151dcc;color:#ffe4b2;font:600 12px var(--sans);cursor:pointer;backdrop-filter:blur(8px)}
+#frSearch{position:fixed;top:104px;right:16px;z-index:220;width:min(300px,86vw);background:#08151df2;border:1px solid #e9d49a55;border-radius:16px;padding:10px;backdrop-filter:blur(10px)}
+#frSearch input{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid #e9d49a66;background:#0d2233;color:#fff4d4;padding:8px 10px;font:13px var(--sans)}
+#frResults{display:grid;gap:4px;margin-top:8px}
+#frResults button{text-align:left;border:0;border-radius:9px;padding:7px 9px;background:#ffffff14;color:#fff4d4;font:12.5px var(--sans);cursor:pointer}
+#frResults button:hover{background:#e7b978;color:#21190e}
+#frHover{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:210;pointer-events:none;background:#08151dd9;color:#fff4d4;border:1px solid #e9d49a44;border-radius:14px;padding:6px 12px;font:12px var(--sans);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+#samplePlace{font-size:12px;opacity:.85;margin:2px 0 6px}
+#frABBar{display:flex;gap:8px;margin-top:8px}
+#frABBar button{flex:1;border:1px solid #b98d4f88;border-radius:14px;padding:6px 8px;background:#fff8;color:inherit;font:600 12px var(--sans);cursor:pointer}
+#frABBar button:disabled{opacity:.45;cursor:default}
+#frAB{position:fixed;left:16px;bottom:16px;z-index:230;width:min(520px,94vw);max-height:82vh;overflow:auto;background:#08151df5;color:#fff4d4;border:1px solid #e9d49a55;border-radius:18px;padding:14px 16px;backdrop-filter:blur(10px)}
+#frAB h3{margin:0 24px 8px 0;font-size:15px}
+#frABClose{position:absolute;top:8px;right:10px;border:0;background:none;color:#ffe4b2;font-size:20px;cursor:pointer}
+.frGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.frCol h4{margin:0 0 4px}.frCol h5{margin:8px 0 4px;opacity:.8}.frCol p{margin:0;font-size:12px;opacity:.9}
+.frRow{display:flex;align-items:center;gap:7px;font-size:12.5px;padding:2px 0}
+.frRow i,.frTop i,.frLegend i{width:10px;height:10px;border-radius:3px;background:var(--ore);display:inline-block;flex:none}
+.frRow span{flex:1}.frRow em{font-style:normal}
+.frBlank{font-size:12px;opacity:.8}
+#gDeepen{margin-top:1.4vh;max-width:440px}
+.frTop{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px}
+.frTop span{display:inline-flex;align-items:center;gap:6px}
+.frWhy{font-size:12.5px;line-height:1.55;opacity:.92;margin:8px 0 0}
+.frLegend{margin-top:8px;font-size:12px}
+.frLegend summary{cursor:pointer;opacity:.85}
+.frLegend span{display:inline-flex;align-items:center;gap:5px;margin:4px 10px 0 0}
+@media(max-width:750px){#frSearchBtn{top:104px;right:10px}#frSearch{top:142px;right:10px}#gDeepen{display:none}}
 </style></head>
 <body data-src="0" class="cosmos">
 <header inert>
@@ -1730,7 +1769,7 @@ footer{padding-bottom:calc(10px + var(--sab))}
   <div id="mLL"></div>
   <div id="mHeight"></div>
   <div id="mInfo"></div><div id="mPlace"></div>
-  <div id="mineralBar"><button id="oreTop"></button><button id="oreBase"></button><button id="oreOff"></button></div><div id="oreNote"></div><div id="mExplain"></div><div id="mList"></div><div id="mSource"></div><div id="mTools"><button id="sOpen"></button><button id="mSample"></button><button id="mLine" aria-pressed="false"></button></div>
+  <div id="mineralBar"><button id="oreTop"></button><button id="oreBase"></button><button id="oreOff"></button></div><div id="oreNote"></div><div id="mExplain"></div><div id="mList"></div><div id="mSource"></div><div id="mTools"><button id="sOpen"></button><button id="mSample"></button></div>
  </div>
  <div id="mCompass"><button id="mNorth"><svg viewBox="0 0 52 52"><path d="M26 6 34 39 26 33 18 39Z" fill="#ffd993"/><path d="M26 6 26 33 18 39Z" fill="#ae7039"/></svg><b>N</b></button><button id="mTurn" aria-pressed="false"></button></div>
  <div id="mBottom">
@@ -1782,7 +1821,7 @@ footer{padding-bottom:calc(10px + var(--sab))}
 <div id="gScroll" hidden><div id="rHead"></div><canvas id="rStrip"></canvas><div id="rCaption"></div></div>
 
 <div id="gInspect" hidden><button id="iClose" type="button" aria-label="关闭矿物指纹 Close fingerprint">×</button><div id="iDrag" aria-label="拖动矿物指纹卡片 Drag fingerprint card" title="拖动卡片 · 双击复位 Drag card · Double-click to reset"><i></i><span id="iDragWord">拖动</span><i></i></div><div id="iTitle"></div><div id="iStage"><figure id="iFigA"><canvas id="iStone" tabindex="0"></canvas><figcaption id="iCapA"></figcaption></figure><div id="iMid" hidden></div><figure id="iFigB" hidden><canvas id="iStoneB" tabindex="0"></canvas><figcaption id="iCapB"></figcaption></figure></div><div id="iChips"></div><div id="iRead"></div><div id="iDelta"></div><div id="iActions"></div></div>
-<button id="gModeFold" type="button" aria-expanded="false"><i></i><span>模式</span><small></small></button><button id="gThemeFold" type="button" aria-expanded="false"><span>主题探索</span></button><div id="gSide"><button id="gPeel" class="gMode" type="button" title="双层剥离" aria-label="双层剥离"><svg viewBox="0 0 28 28"><path d="M2 9 14 3 26 9 14 15Z M2 14 14 20 26 14 M2 19 14 25 26 19"/></svg><span></span></button><button id="gLens" class="gMode" type="button" title="矿物指纹" aria-label="矿物指纹"><svg viewBox="0 0 28 28"><circle cx="12" cy="12" r="8.5"/><path d="M18 18 25 25 M12 7 16 10 15 16 9 16 8 10Z"/></svg><span></span></button><button id="gTrail" class="gMode" type="button" title="矿物长卷" aria-label="矿物长卷"><svg viewBox="0 0 28 28"><path d="M3 9Q8 3 14 8T25 7V20Q20 26 14 21T3 22ZM3 15Q8 9 14 14T25 13"/></svg><span></span></button><button id="gOpen" class="gMode" type="button" title="全球换色" aria-label="全球换色"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><path d="M4 14H24M7 7Q14 19 21 7M7 21Q14 9 21 21"/></svg><span></span></button><button id="gTrue" class="gMode" type="button" aria-pressed="false" title="真彩色" aria-label="真彩色"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><path d="M14 4a10 10 0 0 1 0 20Z" fill="currentColor" stroke="none"/></svg><span></span></button><button id="gMoreBtn" type="button" aria-expanded="false"><span>更多</span></button><button id="gPlus">+</button><button id="gMinus">−</button><button id="gHome"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="8"/><circle cx="13" cy="13" r="2"/><path d="M13 1V7M13 19V25M1 13H7M19 13H25"/></svg></button><button id="gSpinToggle" type="button" aria-pressed="false" title="暂停自转" aria-label="暂停自转"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button id="gFs" type="button" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+<button id="gModeFold" type="button" aria-expanded="false"><i></i><span>模式</span><small></small></button><button id="gThemeFold" type="button" aria-expanded="false"><span>主题探索</span></button><div id="gSide"><button id="gPeel" class="gMode" type="button" title="双层剥离" aria-label="双层剥离"><svg viewBox="0 0 28 28"><path d="M2 9 14 3 26 9 14 15Z M2 14 14 20 26 14 M2 19 14 25 26 19"/></svg><span></span></button><button id="gLens" class="gMode" type="button" title="矿物指纹" aria-label="矿物指纹"><svg viewBox="0 0 28 28"><circle cx="12" cy="12" r="8.5"/><path d="M18 18 25 25 M12 7 16 10 15 16 9 16 8 10Z"/></svg><span></span></button><button id="gTrail" class="gMode" type="button" title="矿物长卷" aria-label="矿物长卷"><svg viewBox="0 0 28 28"><path d="M3 9Q8 3 14 8T25 7V20Q20 26 14 21T3 22ZM3 15Q8 9 14 14T25 13"/></svg><span></span></button><button id="gOpen" class="gMode" type="button" title="全球换色" aria-label="全球换色"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><path d="M4 14H24M7 7Q14 19 21 7M7 21Q14 9 21 21"/></svg><span></span></button><button id="gTrue" class="gMode" type="button" aria-pressed="false" title="真彩色" aria-label="真彩色"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><path d="M14 4a10 10 0 0 1 0 20Z" fill="currentColor" stroke="none"/></svg><span></span></button><button id="gMoreBtn" type="button" aria-expanded="false"><span>更多</span></button><button id="mLine" type="button" aria-pressed="false" title="等高线" aria-label="等高线"></button><button id="gPlus">+</button><button id="gMinus">−</button><button id="gHome"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="8"/><circle cx="13" cy="13" r="2"/><path d="M13 1V7M13 19V25M1 13H7M19 13H25"/></svg></button><button id="gSpinToggle" type="button" aria-pressed="false" title="暂停自转" aria-label="暂停自转"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button id="gFs" type="button" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <button id="gTune" type="button" aria-expanded="false">地形与光照</button><div id="gTruePanel" hidden><label for="gTrueRange"><span id="gTrueWord">真彩色叠加</span><b id="gTrueVal">50%</b></label><input id="gTrueRange" type="range" min="0" max="100" step="1" value="50" aria-label="真彩色叠加透明度 True-colour overlay opacity"><small id="gTrueStatus">NASA Earth Observatory · Blue Marble</small></div><div id="gTunePanel" hidden><div id="gRelief"><label id="gReliefWord" for="gReliefRange">地球起伏</label><input id="gReliefRange" type="range" min="1" max="80" step="1" value="30" aria-label="地球起伏夸张倍数"><b id="gReliefVal">30×</b><button id="gReliefTrue" type="button" title="真实比例">1×</button><small id="gReliefWhy"></small></div>
 <div id="gLighting"><button id="gSun"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="5.3"/><path d="M14 1V6M14 22V27M1 14H6M22 14H27M4.8 4.8L8.4 8.4M19.6 19.6L23.2 23.2M4.8 23.2L8.4 19.6M19.6 8.4L23.2 4.8"/></svg></button><div><label for="gAngle" id="gLightWord"></label><input id="gAngle" type="range" min="0" max="360" value="45"></div></div>
 </div><div id="gRadius" hidden><label id="gWidth" for="gSize"></label><input type="range" id="gSize" min="250" max="1150" value="545"><label id="gTall" for="gDepth"></label><input type="range" id="gDepth" min="0" max="100" value="75"><button id="gSweep"></button><button id="gHold" type="button"></button></div>
@@ -3018,7 +3057,8 @@ function inspect(u,v){
  let ll=inverse(u,v);closePlaces();closeSample();leadSoilComp=null;
  if(!ll||!ready||clean)return;
  let x=Math.floor((1+u)*2048),y=Math.floor((AR+v)*2048);
- if(x<0||x>=ww||y<0||y>=hh)return;let vi=index(ww*y+x);if(vi<0)return;
+ if(x<0||x>=ww||y<0||y>=hh)return;let vi=index(ww*y+x);
+ if(vi<0){loc=[u,v];$('coord').textContent=coord(...ll,1);$('sample').hidden=false;$('sample').classList.toggle('right',X+K*u<W*.5);$('lens').hidden=true;$('mixProof').hidden=true;$('digHere').hidden=true;$('records').innerHTML='<p>'+tr('Ocean or no soil estimate here — this blank is normal, not broken data.','此处为海洋或无土壤估算，留白是正常的，不是数据损坏。')+'</p>';$('pickNote').textContent=tr('Only relief is shown here.','此处只表现地形起伏。');queue();return}
  loc=[u,v];specimen(vi);let w=spectrumIndex(ww*y+x),hasE=w>=0&&em[w]>0,hasS=!!soil[vi+8*nland];
  $('coord').textContent=coord(...ll,1);if(!$('redQuest').hidden){redQuestOff=true;$('redQuest').hidden=true}$('sample').hidden=false;$('sample').classList.toggle('right',X+K*u<W*.5);
  const holder=$('records');holder.replaceChildren();
@@ -4325,7 +4365,7 @@ function readCut(){
  const j=picked,src=stoneSlices(pxPicked)
  const text=(i)=>!src[i]?'—':fmt(src[i].a[j])
  legend.innerHTML=j<0?L('悬停或轻触晶面读比例　·　拖动转光','Hover or tap a facet  ·  Drag to turn the light'):
- '<i style="background:'+pigments[j]+'"></i>'+shadeName(j)+'　'+L('表土 ','Top ')+text(0)+'　'+L('底土 ','Sub ')+text(1)+'<br><small>'+facetMeaning[j]+'</small>'
+ '<i style="background:'+soilColors[j]+'"></i>'+shadeName(j)+'　'+L('表土 ','Top ')+text(0)+'　'+L('底土 ','Sub ')+text(1)+'<br><small>'+facetMeaning[j]+'</small>'
 }
 function cutScene(){
  if(tool!==2||locked||root.hidden)return
@@ -4586,7 +4626,7 @@ function strip(c,x,y,w,h,iActive=-1,fs=12){
    let oy=y+side*h/2
    for(let j=0;j<9;j++){
     let dy=h*.5*src.a[j]/src.total
-    if(dy>0){c.fillStyle=pigments[j];c.fillRect(x0,oy,dx,dy+.1)}
+    if(dy>0){c.fillStyle=soilColors[j];c.fillRect(x0,oy,dx,dy+.1)}
     oy+=dy
    }
   })
@@ -5804,7 +5844,7 @@ function reliefBinding(){
  $('mExit').onclick=leaveMountain
  $('mNorth').onclick=()=>{quitPath();aim=0;drawSoon()}
  $('mTurn').onclick=()=>{const a=!inOrbit;quitPath();inOrbit=a;upTurn();drawSoon()}
- $('mLine').onclick=()=>{contour=!contour;$('mLine').setAttribute('aria-pressed',String(contour));drawSoon()}
+ $('mLine').onclick=()=>{contour=!contour;$('mLine').setAttribute('aria-pressed',String(contour));setTxt('mLine',contour?L('等高距 ','Interval ')+intervalFor({j:site,level:0})+' m':L('等高线','Contours'));drawSoon()}
  $('mSample').onclick=()=>{if(hasPair(getLL([lon,lat]))){quitPath();spot=[lon,lat];site=-1;report();setTool(2)}}
  for(let [id,cb] of [['mTilt',v=>tiltMax=v],['mScale',v=>boost=v/100],['mTone',v=>inkLoad=v/100],['mBearing',v=>aim=v]]){
   $(id).oninput=e=>{quitPath();cb(+e.target.value);drawSoon()}
@@ -6803,7 +6843,7 @@ function sampleName3(){
 }
 function setTxt(id,txt){const el=$(id);if(el&&el.textContent!==String(txt))el.textContent=txt}
 function report(){
- pxPicked=getLL(spot)
+ pxPicked=getLL(spot);window.__frSpot=spot;window.__frSite=site;window.__frK=pxPicked
  const k=pxPicked,rows=[]
  setTxt('gPlace',sampleName3())
  setTxt('gCoords',coord(...spot,1))
@@ -6811,7 +6851,7 @@ function report(){
  for(let [title,data] of [[L('表土','Top'),soil],[L('底土','Sub'),deep]]){
   let j=dominant(data,k)
   const text=j<0?L('暂无估算','No estimate'):soilNames[j]
-  rows.push('<div class="gline"><small>'+title+'</small><b><i style="--ore:'+(pigments[j]||'#667078')+'"></i>'+text+'</b><em>'+(j<0?'—':(data[k+j*nland]/2.5).toFixed(1)+'%')+'</em></div>')
+  rows.push('<div class="gline"><small>'+title+'</small><b><i style="--ore:'+(soilColors[j]||'#667078')+'"></i>'+text+'</b><em>'+(j<0?'—':(data[k+j*nland]/2.5).toFixed(1)+'%')+'</em></div>')
  }
  $('gEvidence').innerHTML=rows.join('')+'<div class="gmore"><span>'+L('黏土里含量最高的一种（占比按黏粒算）','Most abundant in the clay fraction')+'</span><span>'+L('明细 ↗','Data ↗')+'</span></div>'
  const cue=[
@@ -7154,6 +7194,7 @@ function bind(){
  let lastModeAt=0,lastModeTool=-1
  const modeClick=i=>{const now=performance.now();if(i===lastModeTool&&now-lastModeAt<650)return;lastModeAt=now;lastModeTool=i;if(i===4&&tool===4){startWave(0);return}setTool(tool===i?0:i)}
  $('gPeel').onclick=()=>modeClick(1)
+ window.__frGo=(lo,la)=>{site=-1;spot=[lo,la];pointCamera(lo,la,Math.max(z,1.3),1100);report();drawSoon()};
  $('gLens').onclick=()=>{if(onHill()&&tool!==2){if(!hasPair(getLL([lon,lat])))return;quitPath();spot=[lon,lat];site=-1;report()}modeClick(2)}
  $('gOpen').onclick=()=>modeClick(4)
  $('gMoreBtn').onclick=()=>{const on=root.classList.toggle('more-open');$('gMoreBtn').setAttribute('aria-expanded',String(on));$('gMoreBtn').querySelector('span').textContent=on?L('收起','Less'):L('更多','More')}
@@ -7658,5 +7699,132 @@ var lf=document.getElementById('legendFold');if(lf)lf.onclick=function(){var on=
 new MutationObserver(label).observe(gw,{attributes:true,attributeFilter:['class']});
 new MutationObserver(label).observe(document.getElementById('gSide'),{attributes:true,subtree:true,attributeFilter:['aria-pressed']});
 label();setInterval(label,1500);})();
+</script>
+<script>
+/* freeroam 2026-12-24: place names, search, hover readout, A/B compare, deeper left card */
+(function(){
+const $=id=>document.getElementById(id);
+const en=()=>!ch;
+let places=null;
+function loadP(){if(places)return Promise.resolve(places);return fetch('assets/places.json').then(r=>r.json()).then(rows=>{places=rows.filter(r=>r&&typeof r[0]==='string'&&isFinite(r[2])&&isFinite(r[3]));return places}).catch(()=>places=[])}
+loadP();
+function nearest(lo,la){
+ if(!places||!places.length)return null;
+ let best=null,bk=1e9,bb=0;const la1=la*rad;
+ for(const r of places){const dla=(r[3]-la)*rad,dlo=(((r[2]-lo+540)%360)-180)*rad,la2=r[3]*rad;
+  const a=Math.sin(dla/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin(dlo/2)**2;
+  const km=12742*Math.asin(Math.min(1,Math.sqrt(a)));
+  if(km<bk){bk=km;best=r;bb=(Math.atan2(Math.sin(dlo)*Math.cos(la2),Math.cos(la1)*Math.sin(la2)-Math.sin(la1)*Math.cos(la2)*Math.cos(dlo))/rad+360)%360}}
+ const dirs=en()?['north','northeast','east','southeast','south','southwest','west','northwest']:['北','东北','东','东南','南','西南','西','西北'];
+ return{name:best[0],country:best[1]||'',lon:best[2],lat:best[3],km:bk,dir:dirs[Math.round(bb/45)%8]};
+}
+function placeText(lo,la){
+ const n=nearest(lo,la);if(!n)return '';
+ const d=n.km<10?n.km.toFixed(1):String(Math.round(n.km));
+ return en()?('Nearest settlement: '+n.name+(n.country?', '+n.country:'')+' · about '+d+' km '+n.dir)
+           :('最近居民点：'+n.name+(n.country?'，'+n.country:'')+' · 向'+n.dir+'约 '+d+' km');
+}
+function top3(arr,k){
+ if(k<0||!arr||!arr[8*nland+k])return null;
+ return [0,1,2,3,4,5,6,7].sort((a,b)=>arr[b*nland+k]-arr[a*nland+k]).slice(0,3).map(j=>({j,pct:arr[k+j*nland]/2.5})).filter(d=>d.pct>0);
+}
+function top3Html(arr,k){
+ const t=top3(arr,k);if(!t||!t.length)return '<p class="frBlank">'+(en()?'No estimate here — blank is normal, not broken data.':'此处无估算，留白是正常的，不是数据损坏。')+'</p>';
+ return t.map(d=>'<div class="frRow"><i style="--ore:'+soilColors[d.j]+'"></i><span>'+soilNames[d.j]+'</span><em>'+d.pct.toFixed(1)+'%</em></div>').join('');
+}
+function llIndex(lo,la){const [u,v]=proj(lo,la),x=Math.max(0,Math.min(4095,Math.floor((u+1)*2048))),y=Math.max(0,Math.min(hh-1,Math.floor((v+AR)*2048)));return index(ww*y+x)}
+function domOf(arr,k){if(k<0||!arr[8*nland+k])return -1;let b=0;for(let j=1;j<8;j++)if(arr[j*nland+k]>arr[b*nland+k])b=j;return b}
+/* --- search UI --- */
+const sBtn=document.createElement('button');sBtn.id='frSearchBtn';sBtn.type='button';
+const sPanel=document.createElement('div');sPanel.id='frSearch';sPanel.hidden=true;
+sPanel.innerHTML='<input id="frInput" type="search" autocomplete="off"><div id="frResults"></div>';
+document.body.append(sBtn,sPanel);
+function searchWords(){sBtn.textContent=en()?'⌕ Search place':'⌕ 搜地名';$('frInput').placeholder=en()?'Place name or lat, lon':'地名或纬度,经度'}
+searchWords();
+sBtn.onclick=()=>{sPanel.hidden=!sPanel.hidden;if(!sPanel.hidden){loadP();$('frInput').focus()}};
+function goPlace(lo,la){
+ sPanel.hidden=true;
+ const gw=$('gemWorld');
+ if(gw&&!gw.hidden&&window.__frGo){window.__frGo(lo,la)}
+ else{const [u,v]=proj(lo,la);zoom=4;mx=u;my=v;camera();queue();setTimeout(()=>{try{inspect(u,v)}catch(e){}},350)}
+}
+$('frInput').addEventListener('input',e=>{
+ const q=e.target.value.trim(),box=$('frResults');box.innerHTML='';
+ if(!q)return;
+ const m=q.match(/^(-?\d+(?:\.\d+)?)[,\s]+(-?\d+(?:\.\d+)?)$/);
+ if(m){const la=+m[1],lo=+m[2];
+  if(Math.abs(la)<=90&&Math.abs(lo)<=180){const b=document.createElement('button');b.textContent=(en()?'Go to ':'前往 ')+coord(lo,la,2);b.onclick=()=>goPlace(lo,la);box.append(b);return}}
+ const ql=q.toLowerCase();let hits=[];
+ for(const r of (places||[])){if(String(r[0]).toLowerCase().includes(ql)||String(r[1]||'').toLowerCase().includes(ql))hits.push({label:r[0]+(r[1]?', '+r[1]:''),lon:r[2],lat:r[3]});if(hits.length>=8)break}
+ if(hits.length<8)for(const r of atlasLabels){if(!Array.isArray(r))continue;if(String(r[0]).includes(q)||String(r[1]||'').toLowerCase().includes(ql))hits.push({label:(en()?r[1]:r[0])+' · '+coord(r[2],r[3],1),lon:r[2],lat:r[3]});if(hits.length>=8)break}
+ if(!hits.length){box.innerHTML='<p class="frBlank">'+(en()?'No match in the local place data.':'本地地名数据里没有找到。')+'</p>';return}
+ for(const h of hits){const b=document.createElement('button');b.textContent=h.label;b.onclick=()=>goPlace(h.lon,h.lat);box.append(b)}
+});
+/* --- 2D hover readout --- */
+const hov=document.createElement('div');hov.id='frHover';hov.hidden=true;document.body.append(hov);
+let hovAt=0;
+const cvEl=$('land');
+if(cvEl){
+ cvEl.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch'||e.buttons)return;
+  const now=performance.now();if(now-hovAt<80)return;hovAt=now;
+  const gw=$('gemWorld');if(gw&&!gw.hidden){hov.hidden=true;return}
+  const r=cvEl.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  const u=(x-X)/K,v=(y-Y)/K,ll=inverse(u,v);
+  if(!ll){hov.hidden=true;return}
+  const k=llIndex(ll[0],ll[1]),dom=k>=0?domOf(soil,k):-1,n=nearest(ll[0],ll[1]);
+  hov.textContent=coord(ll[0],ll[1],1)+(n?' · '+n.name+(n.country?', '+n.country:''):'')+' · '+(dom>=0?(en()?'led by ':'首位 ')+soilNames[dom]+' '+(soil[k+dom*nland]/2.5).toFixed(1)+'%':(en()?'ocean / no estimate':'海洋或无估算'));
+  hov.hidden=false;
+ });
+ cvEl.addEventListener('pointerleave',()=>hov.hidden=true);
+}
+/* --- 2D sample place line + A/B --- */
+const sample=$('sample');
+let abA=null;
+const abBar=document.createElement('div');abBar.id='frABBar';
+abBar.innerHTML='<button id="frSetA" type="button"></button><button id="frCompare" type="button"></button>';
+const abPanel=document.createElement('div');abPanel.id='frAB';abPanel.hidden=true;
+document.body.append(abPanel);
+if(sample)sample.append(abBar);
+function curLL(){try{return loc?inverse(loc[0],loc[1]):null}catch(e){return null}}
+function abWords(){$('frSetA').textContent=en()?'Set as A':'设为 A 点';$('frCompare').textContent=en()?'Compare with A':'与 A 对比';$('frCompare').disabled=!abA}
+abWords();
+function abCol(title,lo,la){
+ const k=llIndex(lo,la),n=nearest(lo,la);
+ return '<div class="frCol"><h4>'+title+'</h4><p>'+(n?n.name+(n.country?', '+n.country:''):'')+'<br>'+coord(lo,la,1)+'</p><h5>'+(en()?'Topsoil':'表土')+'</h5>'+top3Html(soil,k)+'<h5>'+(en()?'Subsoil':'底土')+'</h5>'+top3Html(deep,k)+'</div>';
+}
+$('frSetA').onclick=()=>{const ll=curLL();if(ll){abA=ll;abWords();$('frSetA').textContent=(en()?'A set ✓ ':'A 已设 ✓ ')+coord(ll[0],ll[1],1)}};
+$('frCompare').onclick=()=>{const ll=curLL();if(!ll||!abA)return;
+ abPanel.innerHTML='<button id="frABClose" type="button" aria-label="Close">×</button><h3>'+(en()?'A / B comparison':'A / B 两点对比')+'</h3><div class="frGrid">'+abCol('A',abA[0],abA[1])+abCol('B',ll[0],ll[1])+'</div><p class="frBlank">'+(en()?'Estimated clay shares; missing layers are stated, never filled with zero.':'黏粒估算占比；缺测层明说，绝不填零。')+'</p>';
+ abPanel.hidden=false;$('frABClose').onclick=()=>abPanel.hidden=true};
+function samplePlace(){
+ if(!sample||sample.hidden)return;
+ const ll=curLL();if(!ll)return;
+ let el=$('samplePlace');
+ if(!el){el=document.createElement('div');el.id='samplePlace';$('coord').after(el)}
+ const t=placeText(ll[0],ll[1]);if(el.textContent!==t)el.textContent=t;
+}
+/* --- 3D left card deepen + legend --- */
+const deepen=document.createElement('div');deepen.id='gDeepen';
+const gActs=$('gActs');if(gActs)gActs.after(deepen);
+function deepenUpdate(){
+ const gw=$('gemWorld');if(!gw||gw.hidden||gw.classList.contains('mountain-view'))return;
+ const k=window.__frK,t=top3(soil,k);
+ let html='';
+ if(t&&t.length){
+  html='<div class="frTop">'+t.map(d=>'<span><i style="--ore:'+soilColors[d.j]+'"></i>'+soilNames[d.j]+' '+d.pct.toFixed(1)+'%</span>').join('')+'</div>';
+  html+='<p class="frWhy">'+(en()?'Colour is led by '+soilNames[t[0].j].toLowerCase()+' in the topsoil clay estimate; shading also comes from terrain and light, so this is a data cue, not a soil photograph.':'颜色主要由表土黏粒估算中首位的'+soilNames[t[0].j]+'决定，明暗还来自地形与光影，所以这是数据提示，不是土壤原色照片。')+'</p>'
+ }else html='<p class="frBlank">'+(en()?'Ocean or no paired estimate here — blank is normal.':'此处为海洋或无配对估算，留白是正常的。')+'</p>';
+ html+='<details class="frLegend"><summary>'+(en()?'Mineral colours':'矿物颜色图例')+'</summary>'+soilNames.map((n,j)=>'<span><i style="--ore:'+soilColors[j]+'"></i>'+n+'</span>').join('')+'</details>';
+ if(deepen.innerHTML!==html)deepen.innerHTML=html;
+ /* self-picked place name */
+ const spot=window.__frSpot;if(window.__frSite<0&&spot){const n=nearest(spot[0],spot[1]);
+  if(n){const gp=$('gPlace'),want=n.name+(n.country?', '+n.country:'');
+   if(gp&&gp.textContent!==want)gp.textContent=want;
+   const gc=$('gCoords'),want2=coord(spot[0],spot[1],1)+' · '+(en()?'nearest settlement ':'最近居民点 ')+Math.round(n.km)+' km';
+   if(gc&&gc.textContent!==want2)gc.textContent=want2;}}
+}
+setInterval(()=>{searchWords();abWords();samplePlace();deepenUpdate()},900);
+})();
 </script>
 </body></html>
