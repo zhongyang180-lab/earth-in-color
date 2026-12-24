@@ -1622,6 +1622,14 @@ footer{padding-bottom:calc(10px + var(--sab))}
  #mineTip{position-anchor:--mine-tip;position-area:top span-right;position-try-fallbacks:flip-block,flip-inline;margin:0 0 10px 14px}
 }
 @media(prefers-reduced-motion:reduce){#gInspect,#mineTip{transition:none}}
+/* testfix2 2026-12-24: mobile note toc single row, light slider clear of title */
+@media(max-width:750px){
+ .noteToc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .noteToc::-webkit-scrollbar{display:none}
+ .noteToc button{flex:0 0 auto;white-space:nowrap}
+ #light{top:calc(64px + var(--sat,0px))}
+ #mineLegend{top:132px!important}
+}
 </style></head>
 <body data-src="0" class="cosmos">
 <header inert>
@@ -2668,7 +2676,7 @@ function interfaceState(){
  $('paint').setAttribute('aria-pressed',painting);let t=painting?tr('Leave brush','退出上色'):tr('Paint','亲手上色');
  $('paint').querySelector('span').textContent=t;$('paint').title=painting?t:tr('Paint with local mineral colours','用画笔刷出当地的矿物颜色');$('paint').setAttribute('aria-label',t);
  $('done').textContent=paintReveal?tr('Keep painting','继续上色'):tr('Reveal all','显出全图');
- $('washBar').hidden=!painting;$('undo').disabled=!strokes.length;cv.classList.toggle('drawing',painting);if(!painting)$('ring').hidden=true;
+ $('washBar').hidden=!painting;$('undo').disabled=!strokes.length||paintReveal;$('clear').disabled=paintReveal;cv.classList.toggle('drawing',painting);if(!painting)$('ring').hidden=true;
  const btn=$('trace'),caption=tracing?tr('Close transect','退出读图'):tr('Transect','沿线读图');
  btn.querySelector('span').textContent=caption;btn.setAttribute('aria-label',caption);btn.setAttribute('aria-pressed',tracing);btn.title=caption;
  body.classList.toggle('route',tracing);body.classList.toggle('planning',drawing);
@@ -3663,7 +3671,7 @@ function inkStroke(x,y,first=false){
  const xx=((x-X)/K+1)*2048,yy=((y-Y)/K+AR)*2048,r=+$('size').value*1024/K;
  if(first||!strokes.length)strokes.push([]);
  let stroke=strokes.at(-1),[a,b]=stroke.at(-1)||[xx,yy];
- mark(xx,yy,a,b,r);stroke.push([xx,yy,r]);$('undo').disabled=false
+ mark(xx,yy,a,b,r);stroke.push([xx,yy,r]);$('undo').disabled=paintReveal
 }
 function redrawMask(){
  maskCtx.clearRect(0,0,ww,hh);
@@ -3671,9 +3679,9 @@ function redrawMask(){
   let before=stroke[0];
   for(let p of stroke){mark(p[0],p[1],before[0],before[1],p[2],false);before=p}
  }
- refreshPatch();$('undo').disabled=!strokes.length
+ refreshPatch();$('undo').disabled=!strokes.length||paintReveal;$('clear').disabled=paintReveal
 }
-$('undo').onclick=()=>{strokes.pop();redrawMask()};$('clear').onclick=()=>{strokes=[];redrawMask()};
+$('undo').onclick=()=>{if(paintReveal)return;strokes.pop();redrawMask()};$('clear').onclick=()=>{if(paintReveal)return;strokes=[];redrawMask()};
 $('paint').onclick=()=>paintMode(!painting);$('done').onclick=()=>{if(!painting)return;paintReveal=!paintReveal;interfaceState();queue()};
 function pure(on){hideFinder();clean=on;body.classList.toggle('pure',on);$('leave').hidden=!on;closePlaces();closeSample();resize()}
 $('pure').onclick=()=>pure(true);$('leave').onclick=()=>pure(false);
@@ -3689,7 +3697,7 @@ let points=new Map(),drag=null,pinch,clickAt=0,lastTap=null;
 const local=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
 function pair(){let [[x,y],[u,v]]=points.values();return [(x+u)*.5,(y+v)*.5,Math.max(3,Math.hypot(x-u,y-v))]}
 function ring(x,y,show=true){
- let e=$('ring');e.hidden=!painting||!show;
+ let e=$('ring');e.hidden=!painting||paintReveal||!show;
  e.style.cssText='left:'+x+'px;top:'+y+'px;width:'+$('size').value+'px;height:'+$('size').value+'px'
 }
 cv.addEventListener('wheel',e=>{e.preventDefault();if(!ready)return;pokeCamera();let [x,y]=local(e);setZoom(zoom*Math.exp(-MIN(e.deltaY*(e.deltaMode?16:1),-350,350)*.0024),x,y)},{passive:false});
@@ -3700,7 +3708,7 @@ cv.onpointerdown=e=>{
  if(points.size===1){
   let d=nearestPath(x,y,e.pointerType==='touch'?22:14);
   if(d>=0){drag={along:true,x,y,moved:true};selectMarker(d);return}
-  drag={x,y,mx,my,moved:false,pick:!painting||clean};
+  drag={x,y,mx,my,moved:false,pick:!painting||clean||paintReveal};
   if(!drag.pick&&e.pointerType!=='touch'){inkStroke(x,y,true);ring(x,y)}else if(!drag.pick)drag.touchStart=true
  }else if(points.size===2){abandon();
   if(painting&&drag&&!drag.pick&&!drag.moved&&!drag.touchStart){strokes.pop();redrawMask()}
@@ -3710,7 +3718,7 @@ cv.onpointerdown=e=>{
 cv.onpointermove=e=>{
  const [x,y]=local(e);
  if(collecting&&e.pointerType!=='touch'&&!points.size)moveFinder(x,y);else if(collecting)hideFinder();
- if(painting&&!clean&&points.size<2)ring(x,y);
+ if(painting&&!paintReveal&&!clean&&points.size<2)ring(x,y);
  if(!points.has(e.pointerId)){cv.classList.toggle('nearpath',nearestPath(x,y,14)>=0);return}
  points.set(e.pointerId,[x,y]);
  if(points.size===2&&pinch){
@@ -3720,14 +3728,14 @@ cv.onpointermove=e=>{
  if(!drag)return;
  if(drag.along){let t=nearestPath(x,y,Infinity);if(t>=0)selectMarker(t);return}
  if(Math.hypot(x-drag.x,y-drag.y)>4)drag.moved=true;
- if(painting&&!drag.pick){if(drag.touchStart){inkStroke(drag.x,drag.y,true);drag.touchStart=false}inkStroke(x,y)}
+ if(painting&&!paintReveal&&!drag.pick){if(drag.touchStart){inkStroke(drag.x,drag.y,true);drag.touchStart=false}inkStroke(x,y)}
  else if(drag.moved&&zoom>1){
   abandon();cv.classList.add('moving');closeSample();pokeCamera();mx=drag.mx-(x-drag.x)/K;my=drag.my-(y-drag.y)/K;camera();queue()
  }
 };
 cv.onpointerup=e=>{
  let [x,y]=local(e);points.delete(e.pointerId);
- if(drag&&drag.touchStart)inkStroke(x,y,true);if(drag&&!drag.moved&&drag.pick){
+ if(drag&&drag.touchStart&&!paintReveal)inkStroke(x,y,true);if(drag&&!drag.moved&&drag.pick&&!(painting&&paintReveal)){
   const now=performance.now();
   if(depthOn){depthRead((x-X)/K,(y-Y)/K);lastTap=null}else if(collecting&&!clean){hideFinder();addPick((x-X)/K,(y-Y)/K);lastTap=null}else if(drawing&&!clean){finishPoint((x-X)/K,(y-Y)/K);lastTap=null}else if(lastTap&&now-clickAt<330&&Math.hypot(x-lastTap[0],y-lastTap[1])<22){setZoom(zoom*1.9,x,y);lastTap=null}
   else if(window.__mineHitTest&&window.__mineHitTest(x,y,e.pointerType==='touch')){clickAt=now;lastTap=null}else{inspect((x-X)/K,(y-Y)/K);clickAt=now;lastTap=[x,y]}
@@ -3766,7 +3774,7 @@ $('save').onclick=async()=>{
     return
   }
   let plate=printPlate((g,u)=>rawDraw(g,u,true),{mode,who,j});
-  await outputPicture(plate,!ch?'Earth-in-Color'+(j<0?'-'+['Composite','Soil','EMIT'][mode]:'-'+palettes[who][0][j])+(painting?'-Brush':'')+'.png':'大地有色_'+(j<0?['土层之间','表土矿物','卫星矿物图'][mode]:tiny[who]+'_'+palettes[who][0][j])+(j<0?'_'+lightAngle+'度':'')+(painting?'_笔触':'')+'.png',false)
+  await outputPicture(plate,!ch?'Earth-in-Color'+(j<0?'-'+['Composite','Soil','EMIT'][mode]:'-'+palettes[who][0][j])+(painting?(paintReveal?'-FullMap':'-Brush'):'')+'.png':'大地有色_'+(j<0?['土层之间','表土矿物','卫星矿物图'][mode]:tiny[who]+'_'+palettes[who][0][j])+(j<0?'_'+lightAngle+'度':'')+(painting?(paintReveal?'_全图对照':'_笔触'):'')+'.png',false)
  }finally{el.disabled=false;el.querySelector('span').textContent=tr('Save','存画')}
 };
 function keepsake(items,angle){
@@ -7221,7 +7229,7 @@ function mineLegend(){
  const head='<button id="mineLegendHead" aria-expanded="'+minesLegendOpen+'" style="display:flex;align-items:center;gap:5px;width:100%;text-align:left;font:inherit;font-weight:700;color:inherit;padding:1px 2px"><span>⛏ '+(ch?'主要矿区':'Major mines')+' · '+minesData.length+(minesFilter?' · '+minesFilter:'')+'</span><span style="margin-left:auto;opacity:.65">'+(minesLegendOpen?'▾':'▸')+'</span></button>';
  el.innerHTML=minesLegendOpen?head+'<div style="margin-top:3px"><small style="opacity:.75">'+(ch?'点矿种筛选 · 点矿点看详情':'tap to filter · tap a dot for details')+'</small><div class="mineGrid">'+codes.map(c=>'<button data-mine-code="'+c+'" aria-pressed="'+(minesFilter===c)+'" style="border:1px solid '+(minesFilter===c?'#a14128':'#b0946155')+';opacity:'+(!minesFilter||minesFilter===c?1:.78)+'"><span class="mineDot" style="display:inline-block;border-radius:50%;background:'+(mineColors[c]||'#888')+'"></span><span>'+(mineNames[c]?mineNames[c][ch?1:0]:c)+' '+c+' '+counts[c]+'</span></button>').join('')+'</div><small style="opacity:.75">Source: FINEPRINT (Jasansky et al. 2023, CC BY 4.0)</small></div>':head;
  el.querySelector('#mineLegendHead').onclick=()=>{minesLegendOpen=!minesLegendOpen;mineLegend()};
- el.querySelectorAll('[data-mine-code]').forEach(b=>b.onclick=()=>{minesFilter=minesFilter===b.dataset.mineCode?null:b.dataset.mineCode;mineLegend();queue();try{GemAtlas.drawSoon()}catch(e){}});
+ el.querySelectorAll('[data-mine-code]').forEach(b=>b.onclick=()=>{minesFilter=minesFilter===b.dataset.mineCode?null:b.dataset.mineCode;if(minesFilter){if(minesSel&&minesSel.code!==minesFilter){minesSel=null;mineTip(null)}if(minesHover&&minesHover.code!==minesFilter)minesHover=null}mineLegend();queue();try{GemAtlas.drawSoon()}catch(e){}});
 }
 function drawMines(g){
  if(!minesOn||!minesData||depthOn||clean)return;
@@ -7270,8 +7278,10 @@ function mineHit(mx,my,radius){
  for(const m of minesData){if(minesFilter&&m.code!==minesFilter)continue;const x=X+K*m.u,y=Y+K*m.v,d=Math.hypot(x-mx,y-my);if(d<bd){bd=d;best=m}}
  return best
 }
-window.__mineHitTest=(x,y,touch)=>mineHit(x,y,touch?30:26);
+const mineBlocked=()=>painting||depthOn||collecting||drawing||clean||tracing;
+window.__mineHitTest=(x,y,touch)=>mineBlocked()?null:mineHit(x,y,touch?30:26);
 cv.addEventListener('pointermove',e=>{
+ if(mineBlocked()){if(minesHover){minesHover=null;queue()}if(!minesSel)mineTip(null);return}
  if(e.pointerType!=='mouse'||!minesOn||!minesData||points.size)return;
  const now=performance.now();if(now-mineHoverAt<50)return;mineHoverAt=now;
  const rect=cv.getBoundingClientRect(),mx=e.clientX-rect.left,my=e.clientY-rect.top;
@@ -7283,6 +7293,7 @@ cv.addEventListener('pointermove',e=>{
 cv.addEventListener('pointerleave',()=>{minesHover=null;queue();if(!minesSel)mineTip(null)});
 cv.addEventListener('pointerdown',e=>{mineDown=[e.clientX,e.clientY]});
 cv.addEventListener('pointerup',e=>{
+ if(mineBlocked()){mineDown=null;return}
  if(!minesOn||!minesData||!mineDown)return;
  const moved=Math.hypot(e.clientX-mineDown[0],e.clientY-mineDown[1]);mineDown=null;
  if(moved>6)return;
@@ -7310,6 +7321,7 @@ gemScreen.addEventListener('pointerup',e=>{
   if(GemAtlas.globeHidden()||GemAtlas.globeTool()!==0)return;
   let best=null,bd=22;
   for(const m of minesData){
+   if(minesFilter&&m.code!==minesFilter)continue;
    const [mx,my,vis]=GemAtlas.viewPos([m.lon,m.lat]);
    if(vis<.05)continue;
    const d=Math.hypot(mx-e.clientX,my-e.clientY);
