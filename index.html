@@ -1841,6 +1841,15 @@ html[lang="en"] .mapbuttons #frSearchBtn{width:122px;min-width:122px}
 .playBar em{font-style:normal;text-align:right}
 #twinTags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
 #twinTags button{border:1px solid #e9d49a66;background:#102431c9;color:#f9d496;border-radius:16px;padding:3px 12px;cursor:pointer;font:600 12px var(--sans)}
+/* playstack 2026-12-24: result card replaces left info card, no stacking */
+body.play-open #gemWorld :is(#gStudy,#gDeepen,#gModeKey,#mStart,#gThemeFold){display:none!important}
+.playBtns button{height:36px;box-sizing:border-box;display:inline-flex;align-items:center}
+@media(max-width:750px){
+ body.play-open #gemWorld :is(#gIntroTitle,#gLead){display:none!important}
+ #playPanel{left:4vw;bottom:calc(3% + var(--sab,0px));width:min(330px,88vw);max-height:64dvh}
+ .playBtns button{height:34px}
+}
+
 </style></head>
 <body data-src="0" class="cosmos">
 <header inert>
@@ -8059,8 +8068,8 @@ function interpret(c){
 const panel=document.createElement('section');panel.id='playPanel';panel.hidden=true;
 panel.innerHTML='<button id="playClose" type="button" aria-label="Close">×</button><div id="playBody"></div>';
 document.body.append(panel);
-$('playClose').onclick=()=>{panel.hidden=true;guess.on=false;clearArc()};
-function show(html){$('playBody').innerHTML=html;panel.hidden=false}
+$('playClose').onclick=()=>{panel.hidden=true;document.body.classList.remove('play-open');guess.on=false;clearArc()};
+function show(html){$('playBody').innerHTML=html;panel.hidden=false;document.body.classList.add('play-open')}
 const arc=document.createElement('canvas');arc.id='playArc';arc.hidden=true;document.body.append(arc);
 function clearArc(){arc.hidden=true}
 function drawArc(a,b){
