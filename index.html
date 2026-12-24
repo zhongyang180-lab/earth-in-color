@@ -1970,7 +1970,7 @@ body.play-open #gemWorld :is(#gStudy,#gDeepen,#gModeKey,#mStart,#gThemeFold){dis
  </div>
 </section>
 <div id="gemHeader">
- <div class="gbrand"><svg viewBox="0 0 50 52" aria-hidden="true"><path d="M25 1 47 13V39L25 51 3 39V13ZM3 13 25 26 47 13M25 26V51M14 7 36 20V45M14 45V20L36 7M3 39 14 33M36 33 47 39"/></svg><span id="gBrand">大地有色</span><i></i><em>MINERAL ATLAS</em></div>
+ <div class="gbrand"><svg viewBox="0 0 50 52" aria-hidden="true"><path d="M25 1 47 13V39L25 51 3 39V13ZM3 13 25 26 47 13M25 26V51M14 7 36 20V45M14 45V20L36 7M3 39 14 33M36 33 47 39"/></svg><span id="gBrand">大地有色</span><i></i><em>A GLOBAL ATLAS OF MINERAL COLOURS</em></div>
  <div class="gtools">
 <button id="gArchive"><svg viewBox="0 0 24 24"><path d="M3 6H21V21H3ZM2 2H22V6H2ZM9 10H15"/></svg><span></span><b id="gCount">0</b></button>
 <button id="gFlat" title="切换到2D平面图" aria-label="切换到2D平面图"><span>2D</span><small>平面图册</small></button><button id="gGuide"><svg viewBox="0 0 24 24"><path d="M12 6Q6 2 2 5V20Q7 17 12 21Q17 17 22 20V5Q17 2 12 6V21"/></svg><span>读图</span></button><button id="gCapture"><svg viewBox="0 0 24 24"><path d="M3 7H7L9 4H15L17 7H21V20H3Z"/><circle cx="12" cy="13" r="4"/></svg><span>存画</span></button><button id="gFocus"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg><span>净览</span></button><button id="gMines" type="button" aria-pressed="false" title="矿区图层 Mines" aria-label="矿区图层 Mines">⛏<span>矿区</span></button><button id="gToolsFold" type="button" aria-expanded="false"><span>工具</span></button><button id="gLang">EN</button></div>
@@ -2870,14 +2870,14 @@ function translatePage(){
  document.documentElement.lang=ch?'zh-CN':'en';
  document.title=tr('Earth in Color · Seeing Earth Through Its Minerals','大地有色 · 从矿物组成重新看地球');
  document.querySelector('h1').textContent=tr('Earth in Color','大地有色');
- document.querySelector('header .en').textContent=tr('EXPLORE THE MINERALS BEHIND THE COLORS OF THE MAP','从矿物组成重新看地球');
+ document.querySelector('header .en').textContent=tr('A GLOBAL ATLAS OF MINERAL COLOURS','从矿物组成重新看地球');
  document.querySelector('nav').setAttribute('aria-label',tr('Map layers','颜料来源'));
  const set=(id,s)=>{$(id).textContent=s},label=(id,s)=>{$(id).title=s;$(id).setAttribute('aria-label',s)};
  soilNames.splice(0,8,...(ch?soilCN:soilEN));emitNames.splice(0,10,...(ch?emCN:emEN));
  tiny[1]=tr('Topsoil','表土矿物');tiny[2]=tr('EMIT minerals','卫星矿物图');
  views.forEach((b,k)=>b.textContent=tr(['Composite','Topsoil','EMIT minerals'][k],['合绘','表土矿物','卫星矿物图'][k]));
  $('sSet').querySelector('h3').innerHTML=tr('Topsoil <small>5′ · Modelled clay composition</small>','表土矿物 <small>5′ · 黏粒组成估算</small>');
- $('eSet').querySelector('h3').innerHTML=tr('EMIT minerals <small>0.5° · Relative tones from published maps</small>','卫星矿物图 <small>0.5° · EMIT 公开分图 · 相对色阶</small>');
+ $('eSet').querySelector('h3').innerHTML=tr('EMIT minerals <small>0.5° · Relative tones only · Not comparable with soil model % · No observation ≠ zero</small>','卫星矿物图 <small>0.5° · 仅相对色阶 · 不可与土壤模型百分比直接比较 · 无观测≠零</small>');
  for(let [id,en,zh] of [['turn','Turn the light by 45°','将光线旋转 45°'],['angle','Angle of the artistic light','艺术光效角度'],['read','How to read the map and sources','读图与数据来源'],['save','Save a print of the whole map','保存高清画幅'],['pure','Hide controls','净览'],['leave','Show controls','退出净览'],['hideSample','Close sample','收起色签'],['close','Close notes','关闭读图说明'],['plus','Zoom in','放大'],['minus','Zoom out','缩小'],['home','World view','回到世界'],['size','Brush size','笔径'],['strip','Sample position on transect','沿线取样位置'],['land','A world map of minerals. Zoom with the wheel or plus and minus keys. Select land to read.','世界矿物绘卷。按加减键缩放。点陆地解色。'],['routeSelect','Choose a transect','选择路线']]){label(id,tr(en,zh))}
  set('litTitle',tr('Turn light','转动光线'));
  $('light').setAttribute('aria-label',tr('Artistic lighting','艺术光效'));$('angle').title=tr('Drag to move highlights. Double click to reset.','拖动改变晶面反光，双击还原');
@@ -2905,7 +2905,7 @@ function interfaceState(){
  for(let q of document.querySelectorAll('.pick'))q.setAttribute('aria-pressed',who===+q.dataset.a&&j===+q.dataset.b);
  $('places').hidden=j>=0||painting;$('caption').hidden=j<0||painting;
  if(j>=0){let [names,colors]=palettes[who];
- $('caption').innerHTML='<small>'+tiny[who]+'</small><h2>'+names[j]+'</h2><button id="restore">'+tr('Restore blend','恢复合色')+'</button><div style="margin-top:5px">'+tr('Low','弱')+'<kbd style="background:linear-gradient(90deg,#212e40,'+colors[j]+')"></kbd>'+tr('High','强')+'</div>';
+ $('caption').innerHTML='<small>'+tiny[who]+'</small><h2>'+names[j]+'</h2><button id="restore">'+tr('Restore blend','恢复合色')+'</button><div class="quantLegend"><span>'+(who===1?'0%':tr('Relative low','相对弱'))+'</span><kbd style="background:linear-gradient(90deg,#212e40,'+colors[j]+')"></kbd><span>'+(who===1?Math.round(soilMax[j]/2)+'%':'')+'</span><span>'+(who===1?soilMax[j]+'% '+tr('of clay (display max)','黏粒占比（显示上限）'):tr('Relative high · not %','相对强 · 非百分比'))+'</span></div><div class="legendNote">'+(who===1?tr('Modelled share of topsoil clay; colour saturates at the display max.','表土黏粒占比模型估算；颜色在显示上限饱和。'):tr('EMIT relative tone, 0.5° published-map scale. Not abundance %, not comparable across minerals; no observation ≠ zero.','EMIT 相对色阶，0.5°公开图刻度。非丰度百分比、不可跨矿物比较；无观测≠零。'))+'</div>';
  $('restore').onclick=()=>choose(0,-1)}
  let tip=painting&&paintReveal?tr('Full map for reference — your brush and strokes are kept.','全图对照中，画笔与笔触都保留着。'):painting?tr('Brush over land to reveal its pigments. Save to keep your strokes.','在陆地拖动画笔显色，存画可保留当前笔触。'):tr('Pick a chip to isolate a mineral','点石片看单种矿物');
  if(!painting&&j>=0)tip=tr('Select the chip again to restore the blend','再点石片恢复合色');
@@ -3229,8 +3229,8 @@ function inspect(u,v){
  if(!ll||!ready||clean)return;
  let x=Math.floor((1+u)*2048),y=Math.floor((AR+v)*2048);
  if(x<0||x>=ww||y<0||y>=hh)return;let vi=index(ww*y+x);
- if(vi<0){loc=[u,v];$('coord').textContent=coord(...ll,1);$('sample').hidden=false;$('sample').classList.toggle('right',X+K*u<W*.5);$('lens').hidden=true;$('mixProof').hidden=true;$('digHere').hidden=true;$('records').innerHTML='<p>'+tr('Ocean or no soil estimate here — this blank is normal, not broken data.','此处为海洋或无土壤估算，留白是正常的，不是数据损坏。')+'</p>';$('pickNote').textContent=tr('Only relief is shown here.','此处只表现地形起伏。');queue();return}
- loc=[u,v];specimen(vi);let w=spectrumIndex(ww*y+x),hasE=w>=0&&em[w]>0,hasS=!!soil[vi+8*nland];
+ if(vi<0){loc=[u,v];if(!dataDone){$('coord').textContent=coord(...ll,1);$('sample').hidden=false;$('sample').classList.toggle('right',X+K*u<W*.5);$('lens').hidden=true;$('mixProof').hidden=true;$('digHere').hidden=true;$('records').innerHTML='<p role="status">'+tr('Mineral data is still loading — this is not ocean or missing data yet.','矿物数据仍在加载——现在还不能判断是海洋还是缺测。')+'</p>';$('pickNote').textContent=tr('Loading…','加载中…');queue();return}$('coord').textContent=coord(...ll,1);$('sample').hidden=false;$('sample').classList.toggle('right',X+K*u<W*.5);$('lens').hidden=true;$('mixProof').hidden=true;$('digHere').hidden=true;$('records').innerHTML='<p>'+tr('Ocean or no soil estimate here — this blank is normal, not broken data.','此处为海洋或无土壤估算，留白是正常的，不是数据损坏。')+'</p>';$('pickNote').textContent=tr('Only relief is shown here.','此处只表现地形起伏。');queue();return}
+ loc=[u,v];specimen(vi);let w=spectrumIndex(ww*y+x),hasE=dataDone&&w>=0&&em[w]>0,hasS=dataDone&&!!soil[vi+8*nland];if(!dataDone){$('coord').textContent=coord(...ll,1);$('sample').hidden=false;$('sample').classList.toggle('right',X+K*u<W*.5);$('lens').hidden=true;$('mixProof').hidden=true;$('digHere').hidden=true;$('records').innerHTML='<p role="status">'+tr('Mineral data is still loading — no estimate shown yet.','矿物数据仍在加载——暂不显示估算。')+'</p>';$('pickNote').textContent=tr('Loading…','加载中…');queue();return}
  $('coord').textContent=coord(...ll,1);if(!$('redQuest').hidden){redQuestOff=true;$('redQuest').hidden=true}$('sample').hidden=false;$('sample').classList.toggle('right',X+K*u<W*.5);
  const holder=$('records');holder.replaceChildren();
  for(let a=1;a<=2;a++){
@@ -3268,7 +3268,7 @@ function inspect(u,v){
  explainPigment(vi,hasS,hasE);
  digComp=who===1&&j>=0?j:(sampleMotif&&sampleMotif.a===1?sampleMotif.b:leadSoilComp);if(digComp!=null)lastSoilComp=digComp;
  $('digHere').textContent=digComp!=null?tr('Compare soil layers here · '+soilNames[digComp]+' →','看这里的表土和底土 · '+soilNames[digComp]+' →'):tr('Compare soil layers here (default: kaolinite) →','看这里的表土和底土（默认高岭石）→');
- $('pickNote').textContent=hasS||hasE?(hasE?tr('Compare EMIT tones only within one mineral.','卫星色阶只适合比较同一种矿物。'):tr('Estimated shares of topsoil clay.','占比按表土黏粒估算。')):tr('Only relief is shown here.','此处只表现地形起伏。');queue()
+ $('pickNote').textContent=hasS||hasE?(hasE?tr('EMIT is a 0.5° relative tone from published maps, unlike the 5′ soil-model clay %. Compare only within one mineral; no observation ≠ zero.','EMIT 是 0.5°公开图的相对色阶，不同于 5′土壤模型的黏粒百分比。只可同矿物内比较；无观测≠零。'):tr('Estimated shares of topsoil clay.','占比按表土黏粒估算。')):tr('Only relief is shown here.','此处只表现地形起伏。');queue()
 }
 
 
@@ -7021,7 +7021,7 @@ function report(){
  setTxt('gCounter',site<0?L('取样','POINT'):'0'+(site+1)+'　/　0'+presets.length)
  for(let [title,data] of [[L('表土','Top'),soil],[L('底土','Sub'),deep]]){
   let j=dominant(data,k)
-  const text=j<0?L('暂无估算','No estimate'):soilNames[j]
+  const text=!window.__dataReady?L('数据加载中','Loading data'):j<0?L('暂无估算','No estimate'):soilNames[j]
   rows.push('<div class="gline"><small>'+title+'</small><b><i style="--ore:'+(soilColors[j]||'#667078')+'"></i>'+text+'</b><em>'+(j<0?'—':(data[k+j*nland]/2.5).toFixed(1)+'%')+'</em></div>')
  }
  $('gEvidence').innerHTML=rows.join('')+'<div class="gmore"><span>'+L('黏土里含量最高的一种（占比按黏粒算）','Most abundant in the clay fraction')+'</span><span>'+L('明细 ↗','Data ↗')+'</span></div>'
@@ -8233,7 +8233,7 @@ document.addEventListener('pointerup',e=>{
    if(s&&s.join(',')!==before){clearInterval(iv);reveal(s)}else if(tries>=10){clearInterval(iv);show('<p class="playNote">'+L('所选位置没有表土估算（海洋或缺测），不计分、不消耗本轮，请点有颜色的陆地重新判读。','No topsoil estimate there (ocean or gap) — no score, round not used. Select coloured land again.')+'</p>'+(guess.clueHtml||''));guess.awaiting=true}},350);
 },true);
 function reveal(s){
- const gc0=comp(kOf(s[0],s[1]));
+ const gc0=(window.__frK<0||!window.__dataReady)?null:comp(kOf(s[0],s[1]));
  if(!gc0){show('<p class="playNote">'+L('所选位置没有表土估算（海洋或缺测），不计分、不消耗本轮，请点有颜色的陆地重新判读。','No topsoil estimate there (ocean or gap) — no score, round not used. Select coloured land again.')+'</p>'+(guess.clueHtml||''));guess.awaiting=true;return}
  guess.awaiting=false;const t=guess.target,km=hav(s[0],s[1],t.lo,t.la);
  const pts=km<300?100:km<800?80:km<1500?60:km<3000?40:km<6000?20:5;
@@ -8256,6 +8256,69 @@ function reveal(s){
  if(window.__frGo&&km>=300)setTimeout(()=>{if(guess.on)window.__frGo(t.lo,t.la)},600);
 }
 window.__play3={overview,startGuess:()=>gBtn.click(),guess};
+})();
+</script>
+
+<style id="codex-p0">
+@media(min-width:751px){
+ #sample{width:340px;min-width:320px;max-width:360px;max-height:calc(100dvh - 150px);overflow-y:auto;z-index:95;box-sizing:border-box}
+ body:has(#sample.right:not([hidden])) .mapbuttons{right:calc(3vw + 356px)!important;transition:right .25s}
+ body:has(#sample:not(.right):not([hidden])) .mapbuttons{transition:right .25s}
+ header .en{max-width:300px;white-space:normal}
+ nav{margin-left:24px;margin-right:24px}
+ .gbrand em{font-size:9px;letter-spacing:.12em;white-space:nowrap}
+ #aBack{top:152px!important;left:var(--p)!important;z-index:80!important}
+ #redQuest{padding-right:54px!important}
+ #redQuestClose{display:flex!important;align-items:center;justify-content:center;position:absolute!important;top:8px!important;right:8px!important;float:none!important;margin:0!important;width:34px;height:34px;z-index:99!important}
+ #gemWorld:not(.theme-open) #mStart,body:not([data-theme-user="1"]) #gemWorld #mStart{display:none!important}
+ .quantLegend{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:11px;white-space:nowrap}
+ .quantLegend kbd{flex:1;height:10px;min-width:90px}
+ .legendNote{font-size:11px;line-height:1.45;margin-top:4px;opacity:.85}
+ #scienceLine{margin-top:10px;font-size:12.5px;line-height:1.55;color:#e8dcc0;max-width:430px}
+ #blendNote{border-top:1px solid var(--sep);margin-top:8px;padding-top:7px;font-size:11.5px;line-height:1.55;color:#67583e}
+ #projLine{font-size:11px;opacity:.8;margin-left:10px;white-space:nowrap}
+ #reliefBadge{position:fixed;right:calc(3.15vw + 170px);top:76px;z-index:65;background:rgba(8,21,29,.88);color:#ffe4b2;border:1px solid #e7b97888;border-radius:999px;padding:6px 12px;font:600 12px var(--sans);pointer-events:none}
+ #flatWait{position:fixed;inset:0;z-index:300;background:#f4eddb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .45s}
+ #flatWait img{width:min(920px,88vw);opacity:.55;filter:saturate(.85)}
+ #flatWait .fwBar{width:min(420px,80vw);height:6px;background:#d8c9a8;border-radius:3px;overflow:hidden}
+ #flatWait .fwFill{height:100%;width:35%;background:#a94127;animation:fwslide 1.1s ease-in-out infinite alternate}
+ @keyframes fwslide{from{transform:translateX(-40%)}to{transform:translateX(220%)}}
+ #flatWait button{border:1px solid #98713f;padding:8px 22px;border-radius:999px;background:#fbf4e5;cursor:pointer}
+}
+</style>
+<script id="codex-p0-js">
+(function(){
+ const $=id=>document.getElementById(id), en=()=>document.documentElement.lang.startsWith('en');
+ // theme: only user toggle may open
+ const tf=$('gThemeFold'); if(tf)tf.addEventListener('click',()=>{document.body.dataset.themeUser='1'},true);
+ if(innerWidth>750){const gw=$('gemWorld');gw&&gw.classList.remove('theme-open');tf&&tf.setAttribute('aria-expanded','false')}
+ // science definition + blend note + projection + relief badge
+ const lead=$('gLead'); if(lead&&!$('scienceLine')){const d=document.createElement('div');d.id='scienceLine';lead.after(d)}
+ const sample=$('sample'); if(sample&&!$('blendNote')){const d=document.createElement('div');d.id='blendNote';sample.append(d)}
+ const guide=$('guide'); if(guide&&!$('projLine')){const s=document.createElement('span');s.id='projLine';s.textContent='Equal Earth projection · WGS 84 · North up';guide.append(s)}
+ if(!$('reliefBadge')){const b=document.createElement('div');b.id='reliefBadge';document.body.append(b)}
+ function words(){
+  const sl=$('scienceLine'); if(sl)sl.textContent=en()?'A mineral-composition atlas: colours blend modelled clay shares and EMIT relative tones — colour is not abundance.':'矿物组成图册：颜色合绘黏粒占比估算与 EMIT 相对色阶——颜色不等于含量。';
+  const bn=$('blendNote'); if(bn)bn.textContent=en()?'Composite colour ≠ abundance. Each mineral is scaled separately, then weighted (scaled value cubed) for painting; the card lists clay share beside paint share. EMIT tones are relative and not comparable with soil %.':'合绘颜色≠含量。各矿物分别拉伸色阶后加权（缩放值三次方）混色；信息卡并列黏粒占比与颜料权重。EMIT 为相对色阶，不可与土壤百分比直接比较。';
+  const rb=$('reliefBadge'); if(rb){const ex=window.__globeRelief||30;rb.textContent=en()?('Relief ×'+ex+' illustrative (×1 true)'):('地形夸张 '+ex+'× 示意（1×真实）');rb.style.display=document.body.classList.contains('cosmos')?'block':'none'}
+ }
+ words(); setInterval(words,1200);
+ // mine tip hard clear on view switch
+ const hardClear=()=>{const el=$('mineTip');if(el){try{el.hidePopover&&el.hidePopover()}catch(e){}el.remove()}const an=$('mineAnchor');an&&an.remove();if(window.__clearMineSel)try{window.__clearMineSel()}catch(e){}};
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#foldUp,#gFlat'))setTimeout(hardClear,0)},true);
+ new MutationObserver(()=>{if(document.body.classList.contains('cosmos'))hardClear()}).observe(document.body,{attributes:true,attributeFilter:['class']});
+ // 2D switch preview / progress / retry
+ const gf=$('gFlat'); if(gf)gf.addEventListener('click',()=>{
+   if(innerWidth<=750||$('flatWait'))return;
+   const w=document.createElement('div');w.id='flatWait';w.setAttribute('role','status');
+   w.innerHTML='<img src="assets/hue.webp" alt=""><div>'+(en()?'Unfolding the flat atlas…':'正在展开平面图册…')+'</div><div class="fwBar"><div class="fwFill"></div></div>';
+   document.body.append(w);
+   const t0=Date.now();const iv=setInterval(()=>{
+     const done=!document.body.classList.contains('cosmos');
+     if(done){clearInterval(iv);w.style.opacity='0';setTimeout(()=>w.remove(),480)}
+     else if(Date.now()-t0>7000){clearInterval(iv);w.innerHTML+='<p>'+(en()?'Still loading.':'加载较慢。')+'</p><button type="button">'+(en()?'Retry':'重新加载')+'</button>';w.querySelector('button').onclick=()=>location.reload()}
+   },250);
+ },true);
 })();
 </script>
 </body></html>
