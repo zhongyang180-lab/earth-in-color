@@ -512,8 +512,8 @@ nav button#strata{position:relative}
 header[inert],footer[inert]{opacity:.58;pointer-events:none}body:has(main[aria-busy=true]){cursor:progress}
 
 
-@font-face{font-family:GlobeSerif;src:url(assets/f48ba1fd4549.woff) format("woff");font-weight:100 900}
-@font-face{font-family:GlobeScript;src:url(assets/2c1a6a3214f2.woff) format("woff");font-style:italic}
+@font-face{font-family:GlobeSerif;src:url(assets/f48ba1fd4549.woff) format("woff");font-weight:100 900;font-display:swap}
+@font-face{font-family:GlobeScript;src:url(assets/2c1a6a3214f2.woff) format("woff");font-style:italic;font-display:swap}
 #gemWorld,#gemBook{--iv:#f9eccf;--gl:#ebbd7e;--p:4.5vw;--gs:GlobeSerif,SimSun,serif;--eg:Georgia,serif;--gd:#e9c28b60;font:14px/1.65 var(--sans);color:var(--iv);letter-spacing:.025em}
 #gemWorld{position:fixed;inset:0;z-index:151;isolation:isolate;background:#050e16;user-select:none}
 #gemWorld[hidden],#gemWorld [hidden],#gemBook:not([open]){display:none!important}
@@ -1566,6 +1566,49 @@ body:not(.ready) :is(#light,#places,.mapbuttons,#caption,#redQuest){opacity:0!im
 #iTitle{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 #gInspect.dragging{user-select:none;-webkit-user-select:none;box-shadow:0 18px 54px #000c}
 #gInspect.dragging #iDrag,#gInspect.dragging #iTitle{cursor:grabbing}
+
+/* Modern Web Guidance pass (2026-12-24): safe areas, container queries, entry motion, popover tooltip */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+header{padding-top:calc(clamp(12px,2.15vh,28px) + var(--sat));padding-left:calc(3.2vw + var(--sal));padding-right:calc(3.2vw + var(--sar))}
+footer{padding-bottom:calc(10px + var(--sab))}
+#gemHeader{top:calc(4.2vh + var(--sat));left:calc(var(--p) + var(--sal));right:calc(var(--p) + var(--sar))}
+#gDock{bottom:calc(4.8% + var(--sab))}
+.mapbuttons{right:calc(3.15vw + var(--sar));bottom:calc(3% + var(--sab))}
+#sample{left:calc(3vw + var(--sal));max-height:calc(100dvh - var(--sat) - var(--sab) - 24px)}
+#gInspect{max-height:calc(var(--vvh,100dvh) - 36px - var(--sab))}
+@media(max-width:750px){
+ #gInspect{bottom:calc(10px + var(--sab));left:calc(3vw + var(--sal));right:calc(3vw + var(--sar));max-height:calc(var(--vvh,100dvh) - 90px - var(--sab))}
+ #gemWorld[data-mode="2"] #gInspect{bottom:calc(10px + var(--sab))}
+}
+/* container queries: card layout follows its own width (drag/compare), media queries remain fallback */
+#gInspect{container-type:inline-size;container-name:fp}
+#sample{container-type:inline-size;container-name:chip}
+@container fp (max-width:340px){
+ #iMid{flex-basis:64px;font-size:10.5px}
+ #iMid b{font-size:17px}
+ #iStage figcaption{font-size:10px}
+ #gemWorld #iChips button{font-size:10px;padding:0 5px}
+ #iRead{font-size:12px}
+}
+@container fp (min-width:500px){
+ #iMid{flex-basis:118px}
+ #iRead{font-size:13.5px}
+ #iDelta{font-size:12.5px}
+}
+@container chip (max-width:300px){
+ #sample{padding:14px 15px 13px}
+ #sample .bars{font-size:11.5px}
+}
+/* entry motion via @starting-style; display transition keeps close graceful where supported */
+#gInspect{transition:opacity .25s ease,transform .25s ease,display .25s allow-discrete}
+@starting-style{#gInspect:not([hidden]){opacity:0;transform:translateY(10px)}}
+#mineTip{position:fixed;z-index:70;background:rgba(16,24,38,.92);color:#f3e9d2;padding:8px 12px;border:0;border-radius:8px;font-size:13px;line-height:1.55;pointer-events:none;max-width:260px;box-shadow:0 4px 18px #0005;margin:0;inset:auto;transition:opacity .18s ease,transform .18s ease,display .18s allow-discrete,overlay .18s allow-discrete}
+@starting-style{#mineTip{opacity:0;transform:translateY(4px)}}
+#mineAnchor{position:fixed;width:1px;height:1px;pointer-events:none;anchor-name:--mine-tip}
+@supports (position-area:top){
+ #mineTip{position-anchor:--mine-tip;position-area:top span-right;position-try-fallbacks:flip-block,flip-inline;margin:0 0 10px 14px}
+}
+@media(prefers-reduced-motion:reduce){#gInspect,#mineTip{transition:none}}
 </style></head>
 <body data-src="0" class="cosmos">
 <header inert>
@@ -4321,28 +4364,39 @@ function fpCellLL(k){
  if(!cellPixel){cellPixel=new Int32Array(nland);let vi=0;for(let i=0;i<N;i++)if(landmask[i>>3]&(1<<(i&7)))cellPixel[vi++]=i}
  const px=cellPixel[k];return inverse(((px&4095)+.5)/2048-1,((px>>12)+.5)/2048-AR)
 }
-function fpSearch(kind){
+async function fpSearch(kind){
  if(fpBusy||pxPicked<0||!soil[8*nland+pxPicked])return
  fpBusy=true;fpRender()
- setTimeout(()=>{
-  const origin=Array.from({length:8},(_,j)=>soil[j*nland+pxPicked])
-  let bestK=-1,best=kind==='like'?1e9:-1,valid=0
-  for(let k=0;k<nland;k++){
+ const originK=pxPicked,originSpot=[...spot]
+ const origin=Array.from({length:8},(_,j)=>soil[j*nland+originK])
+ let bestK=-1,best=kind==='like'?1e9:-1,valid=0
+ let chunkNo=0
+ const yieldMain=()=>{chunkNo++;return chunkNo%3===0||!(window.scheduler&&scheduler.yield)?new Promise(r=>setTimeout(r,0)):scheduler.yield()}
+ const label=L(kind==='like'?'找成分最像':'找成分最不像',kind==='like'?'Find most similar':'Find least similar')
+ const CHUNK=60000
+ $('gInspect').setAttribute('aria-busy','true')
+ for(let start=0;start<nland;start+=CHUNK){
+  const end=Math.min(nland,start+CHUNK)
+  for(let k=start;k<end;k++){
    if(!soil[8*nland+k])continue
    valid++
-   if(k===pxPicked)continue
+   if(k===originK)continue
    let sum=0
    for(let j=0;j<8;j++)sum+=Math.abs(soil[j*nland+k]-origin[j])
    const dist=sum/5
    if(kind==='like'?dist>=best:dist<=best)continue
    const ll=fpCellLL(k);if(!ll)continue
-   if(6371*distLL(spot,ll)<=300)continue
+   if(6371*distLL(originSpot,ll)<=300)continue
    best=dist;bestK=k
   }
-  fpBusy=false
-  if(bestK>=0)fpPair={aK:pxPicked,aLL:[...spot],bK:bestK,bLL:fpCellLL(bestK),dist:best,kind,valid}
-  report();drawSoon()
- },30)
+  const btn=$(kind==='like'?'iLike':'iUnlike')
+  if(btn)btn.textContent=label+' '+Math.round(end/nland*100)+'%'
+  if(pxPicked!==originK||tool!==2){fpBusy=false;$('gInspect').removeAttribute('aria-busy');fpRender();return}
+  await yieldMain()
+ }
+ fpBusy=false;$('gInspect').removeAttribute('aria-busy')
+ if(bestK>=0)fpPair={aK:originK,aLL:originSpot,bK:bestK,bLL:fpCellLL(bestK),dist:best,kind,valid}
+ report();drawSoon()
 }
 function fpResetCard(){const p=$('gInspect');p.style.left=p.style.top=p.style.right=p.style.bottom=p.style.width='';p.classList.remove('dragging')}
 function fpClampCard(){
@@ -7100,14 +7154,26 @@ function drawMines(g){
 }
 function mineTip(m,cx,cy){
  let el=document.getElementById('mineTip');
+ const canPopover='showPopover' in HTMLElement.prototype;
+ const canAnchor=canPopover&&window.CSS&&CSS.supports&&CSS.supports('position-area: top');
  if(!el){el=document.createElement('div');el.id='mineTip';
-  el.style.cssText='position:fixed;z-index:70;background:rgba(16,24,38,.92);color:#f3e9d2;padding:8px 12px;border-radius:8px;font-size:13px;line-height:1.55;pointer-events:none;max-width:260px;box-shadow:0 4px 18px #0005';
-  document.body.appendChild(el)}
- if(!m){el.style.display='none';return}
+  if(canPopover)el.setAttribute('popover','manual');
+  document.body.appendChild(el);
+  const an=document.createElement('div');an.id='mineAnchor';document.body.appendChild(an)}
+ const anchor=document.getElementById('mineAnchor');
+ if(!m){
+  if(canPopover&&el.matches(':popover-open')){try{el.hidePopover()}catch(e){}}
+  el.style.display='none';return}
  const nm=mineNames[m.code]||[m.code,m.code];
  el.innerHTML='<b>'+m.name+'</b><br>'+nm[0]+' · '+nm[1]+' ('+m.code+')<br>'+m.country+' · '+Math.abs(m.lat).toFixed(2)+'°'+(m.lat>=0?'N':'S')+', '+Math.abs(m.lon).toFixed(2)+'°'+(m.lon>=0?'E':'W')+'<br><small style="opacity:.8">'+(ch?'表土矿物为模型估算，不表示矿床或储量。':'Topsoil minerals are model estimates; they do not indicate ore or reserves.')+'</small>';
+ if(canAnchor){
+  anchor.style.left=cx+'px';anchor.style.top=cy+'px';
+  el.style.left=el.style.top='';
+ }else{
+  el.style.left=Math.min(innerWidth-270,cx+14)+'px';el.style.top=Math.max(8,cy-10)+'px';
+ }
  el.style.display='block';
- el.style.left=Math.min(innerWidth-270,cx+14)+'px';el.style.top=Math.max(8,cy-10)+'px';
+ if(canPopover&&!el.matches(':popover-open')){try{el.showPopover()}catch(e){}}
 }
 let mineDown=null,mineHoverAt=0;
 cv.addEventListener('pointermove',e=>{
@@ -7205,6 +7271,22 @@ function syncToggleSlot(){
 addEventListener('resize',syncToggleSlot);
 if(window.ResizeObserver){const ro=new ResizeObserver(syncToggleSlot);ro.observe(document.body);const f=document.querySelector('footer');if(f)ro.observe(f)}
 requestAnimationFrame(syncToggleSlot);setTimeout(syncToggleSlot,600);
+/* Mobile viewport stability: address-bar collapse fires visualViewport resize.
+   Update --vvh immediately (panel heights), debounce the canvas resize so the
+   globe/selection do not thrash or drift while the bar animates. */
+(function(){
+ const vv=window.visualViewport;if(!vv)return;
+ let timer=0,lastH=vv.height,lastW=vv.width;
+ const applyVar=()=>document.documentElement.style.setProperty('--vvh',vv.height+'px');
+ applyVar();
+ vv.addEventListener('resize',()=>{
+  applyVar();
+  if(Math.abs(vv.height-lastH)<2&&Math.abs(vv.width-lastW)<2)return;
+  lastH=vv.height;lastW=vv.width;
+  clearTimeout(timer);
+  timer=setTimeout(()=>{window.dispatchEvent(new Event('resize'))},150);
+ });
+})();
 
 
 </script><!--
