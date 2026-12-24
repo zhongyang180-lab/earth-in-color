@@ -2676,10 +2676,11 @@ function interfaceState(){
  $('paint').setAttribute('aria-pressed',painting);let t=painting?tr('Leave brush','退出上色'):tr('Paint','亲手上色');
  $('paint').querySelector('span').textContent=t;$('paint').title=painting?t:tr('Paint with local mineral colours','用画笔刷出当地的矿物颜色');$('paint').setAttribute('aria-label',t);
  $('done').textContent=paintReveal?tr('Keep painting','继续上色'):tr('Reveal all','显出全图');
- $('washBar').hidden=!painting;$('undo').disabled=!strokes.length||paintReveal;$('clear').disabled=paintReveal;cv.classList.toggle('drawing',painting);if(!painting)$('ring').hidden=true;
+ $('washBar').hidden=!painting;$('undo').disabled=!strokes.length||paintReveal;$('clear').disabled=paintReveal;cv.classList.toggle('drawing',painting&&!paintReveal);if(!painting||paintReveal)$('ring').hidden=true;
  const btn=$('trace'),caption=tracing?tr('Close transect','退出读图'):tr('Transect','沿线读图');
  btn.querySelector('span').textContent=caption;btn.setAttribute('aria-label',caption);btn.setAttribute('aria-pressed',tracing);btn.title=caption;
  body.classList.toggle('route',tracing);body.classList.toggle('planning',drawing);
+ if((painting||depthOn||collecting||drawing||clean||tracing)&&window.__clearMineSel)window.__clearMineSel();
  $('pathBar').hidden=!tracing;routePrompt();
  queue()
 }
@@ -3683,7 +3684,7 @@ function redrawMask(){
 }
 $('undo').onclick=()=>{if(paintReveal)return;strokes.pop();redrawMask()};$('clear').onclick=()=>{if(paintReveal)return;strokes=[];redrawMask()};
 $('paint').onclick=()=>paintMode(!painting);$('done').onclick=()=>{if(!painting)return;paintReveal=!paintReveal;interfaceState();queue()};
-function pure(on){hideFinder();clean=on;body.classList.toggle('pure',on);$('leave').hidden=!on;closePlaces();closeSample();resize()}
+function pure(on){hideFinder();clean=on;if(on&&window.__clearMineSel)window.__clearMineSel();body.classList.toggle('pure',on);$('leave').hidden=!on;closePlaces();closeSample();resize()}
 $('pure').onclick=()=>pure(true);$('leave').onclick=()=>pure(false);
 $('hideSample').onclick=closeSample;
 $('read').onclick=()=>{closePlaces();$('book').showModal()};$('close').onclick=()=>$('book').close();
@@ -7279,9 +7280,10 @@ function mineHit(mx,my,radius){
  return best
 }
 const mineBlocked=()=>painting||depthOn||collecting||drawing||clean||tracing;
+window.__clearMineSel=()=>{if(minesSel||minesHover){minesSel=null;minesHover=null;mineTip(null);queue();try{GemAtlas.drawSoon()}catch(e){}}};
 window.__mineHitTest=(x,y,touch)=>mineBlocked()?null:mineHit(x,y,touch?30:26);
 cv.addEventListener('pointermove',e=>{
- if(mineBlocked()){if(minesHover){minesHover=null;queue()}if(!minesSel)mineTip(null);return}
+ if(mineBlocked()){window.__clearMineSel();return}
  if(e.pointerType!=='mouse'||!minesOn||!minesData||points.size)return;
  const now=performance.now();if(now-mineHoverAt<50)return;mineHoverAt=now;
  const rect=cv.getBoundingClientRect(),mx=e.clientX-rect.left,my=e.clientY-rect.top;
@@ -7293,7 +7295,7 @@ cv.addEventListener('pointermove',e=>{
 cv.addEventListener('pointerleave',()=>{minesHover=null;queue();if(!minesSel)mineTip(null)});
 cv.addEventListener('pointerdown',e=>{mineDown=[e.clientX,e.clientY]});
 cv.addEventListener('pointerup',e=>{
- if(mineBlocked()){mineDown=null;return}
+ if(mineBlocked()){mineDown=null;window.__clearMineSel();return}
  if(!minesOn||!minesData||!mineDown)return;
  const moved=Math.hypot(e.clientX-mineDown[0],e.clientY-mineDown[1]);mineDown=null;
  if(moved>6)return;
