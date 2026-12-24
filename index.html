@@ -1476,6 +1476,11 @@ body:not(.ready) :is(#light,#places,.mapbuttons,#caption,#redQuest){opacity:0!im
  #gemWorld.mountain-view #gTune{display:none!important}
 }
 
+/* testfix4: mapbuttons container must not intercept header (EN) taps */
+.mapbuttons{pointer-events:none}
+.mapbuttons>*{pointer-events:auto}
+body:not(.ready) .mapbuttons>*{pointer-events:none!important}
+header{z-index:40}
 /* True-colour overlay (2026-12-24) */
 #gemWorld:not(.more-open) #gTrue{display:none!important}
 #gTruePanel{position:absolute;right:calc(3.15vw + 312px);bottom:150px;z-index:61;width:224px;box-sizing:border-box;padding:10px 14px;border:1px solid #e9d49a33;border-radius:16px;background:#050f18d9;backdrop-filter:blur(10px);color:#ffe4b2;font:600 12.5px var(--sans);pointer-events:auto;box-shadow:0 12px 40px #0008}
@@ -2143,7 +2148,7 @@ function initPerfWorker(){
        if(plate){let t=(yy*3+xx*((az%7)-3.15)+az*9+v*2.7+3.5*Math.sin(.066*xx+az))&31;if(t<3)amt+=26;else if(t<6)amt-=23}
        else if(crystal){let t=(yy*(1+az%3)+xx*((az&4)?-3:2)+az*11)&63;if(t<2)amt+=56;else if(t<4)amt-=45}
        else if(iron&&v<.17)amt-=29;
-       a[p]=amt>=0?((amt|0)<<24)|0xe1f8ff:((-amt|0)<<24)|0x26110b}}}}
+       a[p]=amt>=0?((amt|0)<<24)|0xe1f8ff:((-amt|0)<<24)|0x26110b}}}
     postMessage({type:'dust',k,any,buf},[buf]);return}
    if(d.type==='shine'){const{m,angle,key}=d,tab=new Int16Array(256);
     for(let i=32;i<256;i++){let f=(i>>5)/7,mm=Math.cos((i%32+.5)*pi/16-angle*rad);
@@ -7323,6 +7328,26 @@ const gMinesBtn=document.getElementById('gMines');if(gMinesBtn)gMinesBtn.addEven
 syncMineToggles();
 let gMineDown=null;const gemScreen=document.getElementById('gemSphere');
 gemScreen.addEventListener('pointerdown',e=>{gMineDown=[e.clientX,e.clientY]});
+let gMineHoverAt=0;
+gemScreen.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||e.buttons||!minesOn||!minesData)return;
+ const now=performance.now();if(now-gMineHoverAt<50)return;gMineHoverAt=now;
+ try{
+  if(GemAtlas.globeHidden()||GemAtlas.globeTool()!==0)return;
+  let best=null,bd=22;
+  for(const m of minesData){
+   if(minesFilter&&m.code!==minesFilter)continue;
+   const [mx,my,vis]=GemAtlas.viewPos([m.lon,m.lat]);
+   if(vis<.05)continue;
+   const d=Math.hypot(mx-e.clientX,my-e.clientY);
+   if(d<bd){bd=d;best=m}
+  }
+  gemScreen.style.cursor=best?'pointer':'';
+  if(best!==minesHover){minesHover=best;GemAtlas.drawSoon()}
+  if(best)mineTip(best,e.clientX,e.clientY);else if(!minesSel)mineTip(null);
+ }catch(err){}
+});
+gemScreen.addEventListener('pointerleave',()=>{gemScreen.style.cursor='';if(minesHover){minesHover=null;try{GemAtlas.drawSoon()}catch(e){}}if(!minesSel)mineTip(null)});
 gemScreen.addEventListener('pointerup',e=>{
  if(!minesOn||!minesData||!gMineDown)return;
  const moved=Math.hypot(e.clientX-gMineDown[0],e.clientY-gMineDown[1]);gMineDown=null;
