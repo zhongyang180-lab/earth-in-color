@@ -1509,6 +1509,26 @@ body:not(.ready) :is(#light,#places,.mapbuttons,#caption,#redQuest){opacity:0!im
  #gemWorld[data-mode="2"] :is(#gModeFold,#gThemeFold,#gTune){display:none!important}
  #gemWorld[data-mode="2"] #gInspect{top:42%}
 }
+/* Mineral fingerprint as in-place panel, not a popup (2026-12-24) */
+#gemWorld[data-mode="2"] #gemSphere{filter:none}
+#gemWorld[data-mode="2"] :is(#mAdjust,#gTune,#gLighting,#gRelief){display:none!important}
+#gInspect{left:auto;right:calc(3.15vw + 192px);top:auto;bottom:24px;width:min(402px,37vw);transform:none;background:#050f18d9;border:1px solid #e9d49a33;border-radius:20px;padding:16px 16px 14px;backdrop-filter:blur(10px);max-height:calc(100vh - 48px);overflow-y:auto;z-index:65;pointer-events:auto;box-shadow:0 12px 40px #0008;scrollbar-width:thin}
+#gInspect.comparing{width:min(568px,46vw)}
+#gemWorld #iStone,#gemWorld canvas#iStoneB{height:228px}
+#gInspect.comparing #iStone,#gInspect.comparing #iStoneB{height:198px}
+#iTitle{padding:0 34px}
+#iClose{position:absolute;top:8px;right:10px;width:32px;height:32px;border:1px solid #e7b97888;border-radius:50%;color:#ffe4b2;background:#08151daa;font:20px/1 Arial;cursor:pointer;z-index:2}
+#iClose:hover{background:#e7b978;color:#21190e}
+#gemWorld #iActions{gap:8px;margin-top:10px}
+#gemWorld #iActions button{padding:6px 13px;font-size:12.5px}
+#gemWorld #iActions #iReturn{border-color:#ffe0a8;background:#e7b978;color:#21190e;font-weight:700}
+@media(max-width:750px){
+ #gInspect{left:3vw;right:3vw;top:auto;bottom:10px;width:auto;max-height:64vh;padding:12px 12px 10px;border-radius:18px}
+ #gInspect.comparing{width:auto}
+ #gemWorld #iStone,#gemWorld canvas#iStoneB{height:158px}
+ #gInspect.comparing #iStone,#gInspect.comparing #iStoneB{height:132px}
+ #gemWorld[data-mode="2"] #gInspect{top:auto}
+}
 </style></head>
 <body data-src="0" class="cosmos">
 <header inert>
@@ -1633,7 +1653,7 @@ body:not(.ready) :is(#light,#places,.mapbuttons,#caption,#redQuest){opacity:0!im
 <div id="gWorld" hidden></div>
 <div id="gScroll" hidden><div id="rHead"></div><canvas id="rStrip"></canvas><div id="rCaption"></div></div>
 
-<div id="gInspect" hidden><div id="iTitle"></div><div id="iStage"><figure id="iFigA"><canvas id="iStone" tabindex="0"></canvas><figcaption id="iCapA"></figcaption></figure><div id="iMid" hidden></div><figure id="iFigB" hidden><canvas id="iStoneB" tabindex="0"></canvas><figcaption id="iCapB"></figcaption></figure></div><div id="iChips"></div><div id="iRead"></div><div id="iDelta"></div><div id="iActions"></div></div>
+<div id="gInspect" hidden><button id="iClose" type="button" aria-label="关闭矿物指纹 Close fingerprint">×</button><div id="iTitle"></div><div id="iStage"><figure id="iFigA"><canvas id="iStone" tabindex="0"></canvas><figcaption id="iCapA"></figcaption></figure><div id="iMid" hidden></div><figure id="iFigB" hidden><canvas id="iStoneB" tabindex="0"></canvas><figcaption id="iCapB"></figcaption></figure></div><div id="iChips"></div><div id="iRead"></div><div id="iDelta"></div><div id="iActions"></div></div>
 <button id="gModeFold" type="button" aria-expanded="false"><i></i><span>模式</span><small></small></button><button id="gThemeFold" type="button" aria-expanded="false"><span>主题探索</span></button><div id="gSide"><button id="gPeel" class="gMode" type="button" title="双层剥离" aria-label="双层剥离"><svg viewBox="0 0 28 28"><path d="M2 9 14 3 26 9 14 15Z M2 14 14 20 26 14 M2 19 14 25 26 19"/></svg><span></span></button><button id="gLens" class="gMode" type="button" title="矿物指纹" aria-label="矿物指纹"><svg viewBox="0 0 28 28"><circle cx="12" cy="12" r="8.5"/><path d="M18 18 25 25 M12 7 16 10 15 16 9 16 8 10Z"/></svg><span></span></button><button id="gTrail" class="gMode" type="button" title="矿物长卷" aria-label="矿物长卷"><svg viewBox="0 0 28 28"><path d="M3 9Q8 3 14 8T25 7V20Q20 26 14 21T3 22ZM3 15Q8 9 14 14T25 13"/></svg><span></span></button><button id="gOpen" class="gMode" type="button" title="全球换色" aria-label="全球换色"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"/><path d="M4 14H24M7 7Q14 19 21 7M7 21Q14 9 21 21"/></svg><span></span></button><button id="gMoreBtn" type="button" aria-expanded="false"><span>更多</span></button><button id="gPlus">+</button><button id="gMinus">−</button><button id="gHome"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="8"/><circle cx="13" cy="13" r="2"/><path d="M13 1V7M13 19V25M1 13H7M19 13H25"/></svg></button><button id="gSpinToggle" type="button" aria-pressed="false" title="暂停自转" aria-label="暂停自转"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button><button id="gFs" type="button" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <button id="gTune" type="button" aria-expanded="false">地形与光照</button><div id="gRelief"><label id="gReliefWord" for="gReliefRange">地形起伏</label><input id="gReliefRange" type="range" min="1" max="80" step="1" value="30" aria-label="地形起伏夸张倍数"><b id="gReliefVal">30×</b><button id="gReliefTrue" type="button" title="真实比例">1×</button><small id="gReliefWhy"></small></div>
 <div id="gLighting"><button id="gSun"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="5.3"/><path d="M14 1V6M14 22V27M1 14H6M22 14H27M4.8 4.8L8.4 8.4M19.6 19.6L23.2 23.2M4.8 23.2L8.4 19.6M19.6 8.4L23.2 4.8"/></svg></button><div><label for="gAngle" id="gLightWord"></label><input id="gAngle" type="range" min="0" max="360" value="45"></div></div>
@@ -4206,7 +4226,7 @@ const facetMeaning=[
  L('强风化、铝相对富集环境中的标志性矿物之一','A hallmark mineral of strongly weathered, aluminium-enriched settings'),
  L('给土壤带来红褐色调，在暖湿氧化环境中较常见','Stains soil red-brown; common in warm, oxidising environments'),
  L('八组之外未单列的部分，不能据此判断具体矿物','The unlisted remainder beyond the eight groups; it does not identify a specific mineral')]
-let fpPair=null,fpBusy=false,cellPixel=null,hitFacesB=[]
+let fpPair=null,fpBusy=false,cellPixel=null,hitFacesB=[],fpHome=null,fpReturn=null
 function fpOther(){if(!fpPair)return null;return pxPicked===fpPair.aK?{k:fpPair.bK,ll:fpPair.bLL}:pxPicked===fpPair.bK?{k:fpPair.aK,ll:fpPair.aLL}:null}
 function fpPlace(ll){
  loadPlaces();let best=null,bestKm=1e9
@@ -4244,11 +4264,14 @@ function fpRender(){
    +'<small>'+L('表土八组占比绝对差之和的一半（总变差距离）；在 '+num(fpPair.valid)+' 个有效表土格中找，已排除 300 km 内格网与缺测。','Half the sum of absolute differences across eight topsoil groups (total variation distance); searched '+num(fpPair.valid)+' valid topsoil cells, excluding gaps and cells within 300 km.')+'</small>'
  }
  $('iDelta').innerHTML=fpDelta()
+ const away=fpReturn&&(Math.abs(wrap(spot[0]-fpReturn.spot[0]))>.01||Math.abs(spot[1]-fpReturn.spot[1])>.01)
  $('iActions').innerHTML='<button id="iLike" '+(fpBusy?'disabled':'')+'>'+L('找成分最像','Find most similar')+'</button><button id="iUnlike" '+(fpBusy?'disabled':'')+'>'+L('找成分最不像','Find least similar')+'</button>'
   +(cmp?'<button id="iFly">'+L('飞过去 ↗','Fly there ↗')+'</button>':'')
-  +'<button id="iBack">'+L('收起晶体','Close')+'</button><button id="iMore">'+L('八组明细 ↗','All values ↗')+'</button>'
+  +(away?'<button id="iReturn">'+L('回到原位置','Back to original')+'</button>':'')
+  +'<button id="iBack">'+L('关闭','Close')+'</button><button id="iMore">'+L('八组明细 ↗','All values ↗')+'</button>'
  $('iLike').onclick=()=>fpSearch('like');$('iUnlike').onclick=()=>fpSearch('unlike')
- if(cmp)$('iFly').onclick=()=>{const o=fpOther();if(!o)return;site=-1;spot=[...o.ll];pointCamera(spot[0],spot[1],1.16,1100);report();drawSoon()}
+ if(cmp)$('iFly').onclick=()=>{const o=fpOther();if(!o)return;if(!fpReturn)fpReturn={lon,lat,z,spot:[...spot],site};site=-1;spot=[...o.ll];pointCamera(spot[0],spot[1],Math.max(z,1.16),1100);report();drawSoon()}
+ if(away)$('iReturn').onclick=()=>{const r=fpReturn;if(!r)return;spot=[...r.spot];site=r.site;pointCamera(r.lon,r.lat,r.z,1100);report();drawSoon()}
  $('iBack').onclick=()=>setTool(0);$('iMore').onclick=()=>help(true)
 }
 function fpCellLL(k){
@@ -4289,6 +4312,7 @@ function setupJewel(){
  stone.onpointercancel=stone.onlostpointercapture=()=>hand=null
  stone.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();e.stopPropagation();pickCrystal((picked+(e.key==='ArrowRight'?1:8))%9)}}
  $('gMini').onclick=()=>setTool(tool===2?0:2)
+ $('iClose').onclick=()=>setTool(0)
  const stoneB=$('iStoneB')
  stoneB.onpointermove=e=>{if(e.pointerType==='mouse'&&!gemLock)hitCut(e,stoneB,hitFacesB)}
  stoneB.onpointerup=e=>{gemLock=false;hitCut(e,stoneB,hitFacesB);gemLock=true}
@@ -6624,18 +6648,18 @@ function setTool(i){
   if(i===0){sc=scSaved;sc.t=performance.now()-1800;scShowNow(true)}
   scSaved=null
  }
- if(onHill()&&i!==2){spot=[lon,lat];site=-1;report();z=1.18}
+ if(onHill()&&i!==2&&tool!==2){spot=[lon,lat];site=-1;report();z=1.18}
  if(i!==1)clearTrace()
- if(tool===2&&i!==2&&crystalPrev){
-   if(i===0){lon=crystalPrev.lon;lat=crystalPrev.lat;z=crystalPrev.z}
-   crystalPrev=null
+ if(tool===2&&i!==2&&fpHome){
+   lon=fpHome.lon;lat=fpHome.lat;z=fpHome.z;spot=[...fpHome.spot];site=fpHome.site
+   fpHome=null;fpReturn=null
  }
  if(tool===4){playing=false;lon=waveLon;lat=waveLat;z=waveZ;glide=0;wave=0}
- if(i===2)crystalPrev={lon,lat,z}
+ if(i===2&&tool!==2){fpHome={lon,lat,z,spot:[...spot],site};fpReturn=null;fpPair=null}
  if(i===4){waveLon=wrap(lon);waveLat=lat;waveZ=Math.min(z,1.2);progress=0}
  if(i===2)root.classList.remove('side-open','theme-open','tools-open')
- stopGlide();tool=i;aperture=0;holding=false;releaseAt=cover=0;openedAt=performance.now()
- if(i===1||i===2){
+ stopGlide();tool=i;aperture=i===2?1:0;holding=false;releaseAt=cover=0;openedAt=performance.now()
+ if(i===1){
    if(!hasPair(pxPicked)){site=0;spot=presets[0].slice(0,2)}
    if(z>6.2)z=1.24
    pointCamera(...spot,1,880)
