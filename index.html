@@ -1512,22 +1512,41 @@ body:not(.ready) :is(#light,#places,.mapbuttons,#caption,#redQuest){opacity:0!im
 /* Mineral fingerprint as in-place panel, not a popup (2026-12-24) */
 #gemWorld[data-mode="2"] #gemSphere{filter:none}
 #gemWorld[data-mode="2"] :is(#mAdjust,#gTune,#gLighting,#gRelief){display:none!important}
-#gInspect{left:auto;right:calc(3.15vw + 192px);top:auto;bottom:24px;width:min(402px,37vw);transform:none;background:#050f18d9;border:1px solid #e9d49a33;border-radius:20px;padding:16px 16px 14px;backdrop-filter:blur(10px);max-height:calc(100vh - 48px);overflow-y:auto;z-index:65;pointer-events:auto;box-shadow:0 12px 40px #0008;scrollbar-width:thin}
-#gInspect.comparing{width:min(568px,46vw)}
-#gemWorld #iStone,#gemWorld canvas#iStoneB{height:228px}
-#gInspect.comparing #iStone,#gInspect.comparing #iStoneB{height:198px}
-#iTitle{padding:0 34px}
+#gInspect{left:auto;right:calc(3.15vw + 192px);top:auto;bottom:18px;width:min(384px,37vw);transform:none;background:#050f18d9;border:1px solid #e9d49a33;border-radius:20px;padding:12px 14px 10px;backdrop-filter:blur(10px);max-height:calc(100vh - 36px);overflow-y:auto;z-index:65;pointer-events:auto;box-shadow:0 12px 40px #0008;scrollbar-width:thin}
+/* top must beat the older [data-mode="2"] top:46.5% rule, else top+bottom stretch the panel and clip the crystal */
+#gemWorld[data-mode="2"] #gInspect{top:auto;bottom:18px}
+#gInspect.comparing{width:min(552px,47vw)}
+#gemWorld #iStone,#gemWorld canvas#iStoneB{height:clamp(138px,23vh,186px)}
+#gInspect.comparing #iStone,#gInspect.comparing #iStoneB{height:clamp(122px,20vh,164px)}
+#iTitle{padding:0 34px;font-size:15px;line-height:1.35}
+#iStage figcaption{font-size:11px;line-height:1.35}
+#gemWorld #iChips{margin:6px auto 4px;gap:5px}
+#gemWorld #iChips button{height:23px;font-size:11px;padding:0 6px}
+#iRead{font-size:13px;line-height:1.45;min-height:2.5em}
+#iDelta{font-size:12px;line-height:1.45;margin-top:4px}
 #iClose{position:absolute;top:8px;right:10px;width:32px;height:32px;border:1px solid #e7b97888;border-radius:50%;color:#ffe4b2;background:#08151daa;font:20px/1 Arial;cursor:pointer;z-index:2}
 #iClose:hover{background:#e7b978;color:#21190e}
-#gemWorld #iActions{gap:8px;margin-top:10px}
-#gemWorld #iActions button{padding:6px 13px;font-size:12.5px}
+#gemWorld #iActions{gap:7px;margin-top:8px}
+#gemWorld #iActions button{padding:5px 12px;font-size:12px}
 #gemWorld #iActions #iReturn{border-color:#ffe0a8;background:#e7b978;color:#21190e;font-weight:700}
+@media(max-height:760px) and (min-width:751px){
+ #gemWorld #iStone,#gemWorld canvas#iStoneB{height:132px}
+ #gInspect.comparing #iStone,#gInspect.comparing #iStoneB{height:116px}
+ #iTitle{font-size:14px}
+ #iRead{font-size:12.5px;min-height:2.3em}
+ #iDelta{font-size:11.5px}
+}
 @media(max-width:750px){
- #gInspect{left:3vw;right:3vw;top:auto;bottom:10px;width:auto;max-height:64vh;padding:12px 12px 10px;border-radius:18px}
+ #gInspect{left:3vw;right:3vw;top:auto;bottom:10px;width:auto;max-height:72vh;padding:10px 12px 9px;border-radius:18px}
+ #gemWorld[data-mode="2"] #gInspect{top:auto;bottom:10px}
  #gInspect.comparing{width:auto}
- #gemWorld #iStone,#gemWorld canvas#iStoneB{height:158px}
- #gInspect.comparing #iStone,#gInspect.comparing #iStoneB{height:132px}
- #gemWorld[data-mode="2"] #gInspect{top:auto}
+ #gemWorld #iStone,#gemWorld canvas#iStoneB{height:136px}
+ #gInspect.comparing #iStone,#gInspect.comparing #iStoneB{height:118px}
+ #iTitle{font-size:13.5px}
+ #gemWorld #iChips button{height:22px;font-size:10.5px}
+ #iRead{font-size:12px;min-height:2.4em}
+ #iDelta{font-size:11px}
+ #gemWorld #iActions button{padding:5px 10px;font-size:11.5px}
 }
 </style></head>
 <body data-src="0" class="cosmos">
