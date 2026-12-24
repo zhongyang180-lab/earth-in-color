@@ -1768,6 +1768,36 @@ html[lang="en"] .mapbuttons .petal,html[lang="en"] .mapbuttons #mineToggle,html[
 #gemWorld.theme-open #mStart{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;width:92vw;max-width:92vw}
 #gemWorld.theme-open #mStart button{height:32px;border-radius:16px;font-size:11.5px;flex:0 0 auto}
 }
+
+/* layout-audit 2026-12-24: search in toolbar, theme in left card flow, zones strict */
+#gSide #frSearchBtn,.mapbuttons #frSearchBtn{position:static;width:124px;min-width:124px;height:36px;border-radius:18px;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:7px;font:600 13px var(--sans);letter-spacing:.04em;white-space:nowrap;box-sizing:border-box;border:1px solid #e7b97888;color:#ffe4b2;background:#08151daa;cursor:pointer}
+#gemWorld.english #gSide #frSearchBtn{width:152px;min-width:152px}
+html[lang="en"] .mapbuttons #frSearchBtn{width:152px;min-width:152px}
+#frSearch{top:auto;bottom:150px;right:calc(3.15vw + 222px)}
+#zoomHome{display:none!important}
+@media(min-width:751px){
+#gemWorld.theme-open #mStart{position:static;left:auto;bottom:auto;width:100%;max-width:none;flex-direction:row;flex-wrap:wrap;align-items:center;gap:7px;background:none;border:0;padding:0;margin-top:14px;backdrop-filter:none}
+}
+@media(max-width:750px){
+#gSide #frSearchBtn,.mapbuttons #frSearchBtn{width:98px;min-width:98px;height:32px;border-radius:16px;padding:0 8px;font-size:11.5px}
+#gemWorld.english #gSide #frSearchBtn{width:122px;min-width:122px}
+html[lang="en"] .mapbuttons #frSearchBtn{width:122px;min-width:122px}
+#frSearch{left:3vw;right:auto;top:auto;bottom:196px;width:min(64vw,300px)}
+#gTunePanel{width:min(64vw,300px)}
+}
+
+/* theme-dock 2026-12-24: bottom row aligned with collapse button */
+#gSide #frSearchBtn,.mapbuttons #frSearchBtn{line-height:1}
+@media(min-width:751px){
+#gemWorld.theme-open #mStart{position:fixed;left:calc(var(--p,3.15vw) + var(--sal,0px) + 138px);bottom:calc(3% + var(--sab,0px));width:auto;max-width:calc(100vw - var(--p,3.15vw) - 330px);flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;align-items:center;gap:7px;background:none;border:0;padding:0;margin:0;backdrop-filter:none;z-index:62}
+#gemWorld.theme-open #mStart::-webkit-scrollbar{display:none}
+#gemWorld.theme-open #mStart button{flex:0 0 auto}
+}
+
+#gemWorld #gSide #frSearchBtn{height:36px!important;min-height:36px!important}
+@media(max-width:750px){#gemWorld #gSide #frSearchBtn{height:32px!important;min-height:32px!important}}
+
+#dataPill{bottom:calc(3% + 50px + var(--sab,0px))}
 </style></head>
 <body data-src="0" class="cosmos">
 <header inert>
@@ -7811,7 +7841,10 @@ function domOf(arr,k){if(k<0||!arr[8*nland+k])return -1;let b=0;for(let j=1;j<8;
 const sBtn=document.createElement('button');sBtn.id='frSearchBtn';sBtn.type='button';
 const sPanel=document.createElement('div');sPanel.id='frSearch';sPanel.hidden=true;
 sPanel.innerHTML='<input id="frInput" type="search" autocomplete="off"><div id="frResults"></div>';
-document.body.append(sBtn,sPanel);
+document.body.append(sPanel);
+(function(){const side=document.getElementById('gSide'),mb=document.querySelector('.mapbuttons'),gw=document.getElementById('gemWorld');
+function place(){const inGlobe=gw&&!gw.hidden;const host=inGlobe?side:mb;if(host&&sBtn.parentNode!==host){if(inGlobe)host.prepend(sBtn);else host.prepend(sBtn)}}
+place();new MutationObserver(place).observe(gw,{attributes:true,attributeFilter:['hidden','class']});setInterval(place,1200)})();
 function searchWords(){sBtn.textContent=en()?'⌕ Search place':'⌕ 搜地名';$('frInput').placeholder=en()?'Place name or lat, lon':'地名或纬度,经度'}
 searchWords();
 sBtn.onclick=()=>{sPanel.hidden=!sPanel.hidden;if(!sPanel.hidden){loadP();$('frInput').focus()}};
