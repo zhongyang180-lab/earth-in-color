@@ -1464,12 +1464,13 @@ body:not(.ready) :is(#light,#places,.mapbuttons,#caption,#redQuest){opacity:0!im
  #gemWorld.theme-open #mStart{left:4vw;transform:none;width:92vw;max-width:92vw;box-sizing:border-box;padding-right:14px}
  body:has(#sample:not([hidden])) .mapbuttons{top:22%}
 }
-/* Desktop: bottom-right toolbar cluster moved inward from the edge (2026-12-24) */
+/* Desktop: bottom-right toolbar cluster moved inward, aligned column + side panel (2026-12-24) */
 @media(min-width:751px){
- #gemWorld #gSide{right:calc(3.15vw + 97px)}
+ #gemWorld #gSide{right:calc(3.15vw + 72px)}
  #gemWorld #gFlat{right:calc(3.15vw + 72px)}
- #gTune,#gemWorld #gLighting,#gRelief{right:calc(3.15vw + 174px)}
- #mAdjust{right:calc(3.1vw + 72px)}
+ #gTune,#gemWorld #gLighting,#gRelief{right:calc(3.15vw + 192px)}
+ #mAdjust{right:calc(3.15vw + 192px);bottom:150px}
+ #gemWorld.mountain-view #gTune{display:none!important}
 }
 </style></head>
 <body data-src="0" class="cosmos">
