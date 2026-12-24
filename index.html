@@ -1722,7 +1722,7 @@ footer{padding-bottom:calc(10px + var(--sab))}
  </div>
  <div id="mAdjust">
   <label><span id="mAngleTxt"></span><input type="range" id="mTilt" min="0" max="76" value="63"></label>
-  <label><span id="mScaleTxt"></span><input type="range" id="mScale" min="100" max="375" value="138"></label>
+  <label><span id="mScaleTxt"></span><input type="range" id="mScale" min="100" max="600" value="250"></label>
   <label><span id="mToneTxt"></span><input type="range" id="mTone" min="0" max="100" value="12"></label>
   <label><span id="mBearingTxt"></span><input type="range" id="mBearing" min="-180" max="180" value="0"></label>
  </div>
@@ -5300,7 +5300,7 @@ void main(){
 }
 `
 let oreMode=1;
-let mountains=null,gridFine=-1,inkLoad=.12,aim=0,tiltMax=63,boost=1.38
+let mountains=null,gridFine=-1,inkLoad=.12,aim=0,tiltMax=63,boost=2.5
 let contour=false,reviewing=false,ride=null,here=null,clipped=false,modeTiles=false,terrainBg=-1
 let zoomDest=0,zoomPoint=null,readyHeights=false,inOrbit=false
 const elevMode=()=>!tool&&!modeTiles&&!!mountains&&fold<.001
@@ -5707,7 +5707,7 @@ function flyFrame(now,dt){
   if(r.i<0){
    z=Math.exp(Math.log(r.begin)*(1-smooth(t)))
    if(t===1){
-    z=1;spot=[lon,lat];site=-1;report();aim=0;boost=1.38;tiltMax=63;enabledTiles(false)
+    z=1;spot=[lon,lat];site=-1;report();aim=0;boost=2.5;tiltMax=63;enabledTiles(false)
    }
   }else{
    let a=hills[r.i],turn=smooth(cl((t-(r.far?.32:0))/(r.far?.315:.507)))
