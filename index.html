@@ -4988,8 +4988,9 @@ function readWorld(){
  $('aThere').disabled=!hasPair(pxPicked)
 }
 function worldPanel(){
+ document.querySelectorAll('body>#aBack').forEach(e=>e.remove());
  ensureStats();$('gWorld').innerHTML='<button id="aBack" type="button" style="position:fixed!important;top:180px!important;left:24px!important;z-index:220!important">'+L('← 返回地球','← Back to globe')+'</button><div id="aKicker">'+L('双层地球　/　全球换色','EARTH IN COLOR　/　GLOBAL REVEAL')+'</div><h2>'+L('同一片大地，两种答案','One Earth, two answers')+'</h2><div id="aLegend"></div><div id="aData">'+(paired>0?num(paired)+L(' 个有效图格　·　占比按图格统计',' paired pixels · shares by count'):L('此处暂无可比对的两层估算，地图留白不是数据损坏','No paired two-layer estimates available; blank areas are not broken data'))+'</div><div id="aControls"><label for="aDelta">'+L('单项差阈值','Cutoff')+' <b id="aThreshold"></b></label><input id="aDelta" type="range" min="1" max="30" step="1" value="'+threshold+'"><div id="aPlayback"><button id="aPlay"></button><input aria-label="'+L('换色进度','Reveal progress')+'" type="range" min="0" max="1000" id="aTime"><button id="aReverse">'+L('卷回','Refold')+'</button></div><button id="aThere">'+L('剥开此处 ↗','Peel here ↗')+'</button></div><div id="aLoc"></div>'
- counts();$('aBack').onclick=()=>setTool(0)
+ counts();document.body.appendChild($('aBack'));$('aBack').hidden=false;$('aBack').onclick=()=>setTool(0)
  $('aDelta').oninput=e=>{threshold=+e.target.value;counts();drawSoon()}
  $('aTime').oninput=e=>{playing=false;progress=+e.target.value/1000;timeline();drawSoon()}
  $('aPlay').onclick=()=>{if(playing){playing=false;timeline()}else startWave(progress>.997?0:progress,1)}
@@ -7096,7 +7097,7 @@ function labels(){
 }
 function modeText(){
  indicator();root.dataset.mode=tool
- $('gRadius').hidden=tool!==1;$('gWorld').hidden=tool!==4;$('gScroll').hidden=tool!==3;$('gInspect').hidden=tool!==2
+ $('gRadius').hidden=tool!==1;$('gWorld').hidden=tool!==4;{const ab=document.querySelector('body>#aBack');if(ab)ab.hidden=tool!==4}$('gScroll').hidden=tool!==3;$('gInspect').hidden=tool!==2
  $('gemIntro').hidden=tool===4;$('gSide').hidden=false
  setTxt('gWidth',L('切口','Cut'));setTxt('gTall',L('间距','Gap'));setTxt('gHold',L('按住合拢','Hold to close'))
  for(let [i,s] of ['gPeel','gLens','gTrail','gOpen'].entries())$(s).setAttribute('aria-pressed',String(i+1===tool))
@@ -7171,7 +7172,7 @@ function flatReset(){
 }
 let prior=null
 function spreadOpen(showPoint=false){
- window.__mineBlockUntil=Date.now()+3500;if(window.__clearMineSel)window.__clearMineSel();{const mt=document.getElementById('mineTip');if(mt){try{mt.hidePopover&&mt.hidePopover()}catch(e){}mt.remove()}}const ml=document.getElementById('mineLegend');if(ml)ml.style.display='none';
+ if(window.__purgeMineCards)window.__purgeMineCards();
  if(locked)return
  if(tool===4||tool===3||tool===2)setTool(0)
  if(sc)scCancel()
@@ -7181,7 +7182,7 @@ function spreadOpen(showPoint=false){
  locked=true;tool=0;holding=false;releaseAt=cover=0;screen.style.pointerEvents='none';morph={t:performance.now(),open:true,showPoint};drawSoon()
 }
 function backToSphere(){
- window.__mineBlockUntil=Date.now()+3500;if(window.__clearMineSel)window.__clearMineSel();{const mt=document.getElementById('mineTip');if(mt){try{mt.hidePopover&&mt.hidePopover()}catch(e){}mt.remove()}}const ml=document.getElementById('mineLegend');if(ml)ml.style.display='none';
+ if(window.__purgeMineCards)window.__purgeMineCards();
  if(!initialized||locked)return
  let p=depthOn&&depthSample?depthSample.ll:loc?inverse(...loc):null
  if(!prior)prior={lon,lat,z,tool:0,light,site,spot}
@@ -7204,7 +7205,7 @@ function unfold(now){
  root.style.backgroundColor='rgb(246,239,217)'
  root.style.opacity=1-ease(.85,1)
  if(progress>=1){
- const {open,showPoint}=morph;locked=false;morph=null;screen.style.pointerEvents='';if(window.__clearMineSel)window.__clearMineSel();{const mt=document.getElementById('mineTip');if(mt){try{mt.hidePopover&&mt.hidePopover()}catch(e){}mt.remove()}}const ml=document.getElementById('mineLegend');if(ml)ml.style.display='none';
+ const {open,showPoint}=morph;locked=false;morph=null;screen.style.pointerEvents='';if(window.__purgeMineCards)window.__purgeMineCards();
  if(open){
   root.hidden=true;body.classList.remove('cosmos');flatEnabled(true);resize()
   if(showPoint){const i=dominant(soil,pxPicked);enterDepth(proj(...prior.spot),Math.max(0,i))}else if(!window.__pendingTheme&&prior.spot){try{loc=proj(...prior.spot);$('sample').hidden=true;queue()}catch(e){}}
@@ -7576,7 +7577,8 @@ function mineHit(mx,my,radius){
 }
 const mineBlocked=()=>painting||depthOn||drawing||clean||tracing;
 window.__clearMineSel=()=>{minesSel=null;minesHover=null;mineTip(null);try{queue()}catch(e){}try{GemAtlas.drawSoon()}catch(e){}};
-document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#gFlat,#foldUp,.gMode,#gOpen,#gPeel,#gLens,#gTrail'))window.__clearMineSel()},true);
+window.__purgeMineCards=()=>{window.__mineBlockUntil=Date.now()+3500;minesSel=null;minesHover=null;for(const id of['mineTip','mineAnchor']){const e=document.getElementById(id);if(e){try{e.hidePopover&&e.hidePopover()}catch(_){}e.remove()}}const ml=document.getElementById('mineLegend');if(ml)ml.style.display='none';const sm=document.getElementById('sample');if(sm&&document.body.classList.contains('cosmos'))sm.hidden=true};
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#gFlat,#foldUp'))window.__purgeMineCards();else if(e.target.closest&&e.target.closest('.gMode,#gOpen,#gPeel,#gLens,#gTrail'))window.__clearMineSel()},true);
 window.__mineHitTest=(x,y,touch)=>mineBlocked()?null:mineHit(x,y,touch?30:26);
 cv.addEventListener('pointermove',e=>{
  if(mineBlocked()){window.__clearMineSel();return}
@@ -8235,12 +8237,12 @@ document.addEventListener('pointerup',e=>{
    if(s&&s.join(',')!==before){clearInterval(iv);reveal(s)}else if(tries>=10){clearInterval(iv);show('<p class="playNote">'+L('所选位置没有表土估算（海洋或缺测），不计分、不消耗本轮，请点有颜色的陆地重新判读。','No topsoil estimate there (ocean or gap) — no score, round not used. Select coloured land again.')+'</p>'+(guess.clueHtml||''));guess.awaiting=true}},350);
 },true);
 function reveal(s){
- const gc0=(!window.__dataReady||window.__frK<0)?null:comp(window.__frK);
+ const gc0=(!window.__dataReady||!s)?null:comp(kOf(s[0],s[1])); // validate clicked coords directly, never stale __frK
  if(!gc0){show('<p class="playNote">'+L('所选位置没有表土估算（海洋或缺测），不计分、不消耗本轮，请点有颜色的陆地重新判读。','No topsoil estimate there (ocean or gap) — no score, round not used. Select coloured land again.')+'</p>'+(guess.clueHtml||''));guess.awaiting=true;return}
  guess.awaiting=false;const t=guess.target,km=hav(s[0],s[1],t.lo,t.la);
  const pts=km<300?100:km<800?80:km<1500?60:km<3000?40:km<6000?20:5;
  guess.score+=pts;
- const gc=comp(window.__frK);
+ const gc=gc0;
  let why;
  if(!gc)why=L('所选位置没有表土估算（海洋或缺测），请选择有颜色的陆地。','The selected point has no topsoil estimate (ocean or gap); please choose coloured land.');
  else{let bj=0;for(let j=1;j<8;j++)if(Math.abs(t.c[j]-gc[j])>Math.abs(t.c[bj]-gc[bj]))bj=j;
@@ -8325,6 +8327,21 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
      else if(Date.now()-t0>7000){clearInterval(iv);w.innerHTML+='<p>'+(en()?'Still loading.':'加载较慢。')+'</p><button type="button">'+(en()?'Retry':'重新加载')+'</button>';w.querySelector('button').onclick=()=>location.reload()}
    },250);
  },true);
+})();
+</script>
+<script id="fix4b">
+(function(){
+ const card=document.getElementById('redQuest'),btn=document.getElementById('redQuestClose');
+ if(!card||!btn)return;
+ const mq=matchMedia('(min-width:751px)');
+ function sync(){
+  if(!mq.matches){if(btn.parentNode!==card)card.prepend(btn);btn.style.position='absolute';return}
+  if(btn.parentNode!==document.body)document.body.appendChild(btn);
+  const r=card.getBoundingClientRect(),show=!card.hidden&&r.width>0;
+  btn.style.cssText='display:'+(show?'flex':'none')+'!important;align-items:center;justify-content:center;position:fixed!important;top:'+(r.top+8)+'px!important;left:'+(r.right-44)+'px!important;width:36px;height:36px;font:700 24px/1 Arial;color:#fff6e3;background:#a94127;border:2px solid #7a2c18;border-radius:50%;z-index:9999!important;cursor:pointer;box-shadow:0 2px 10px #071c294d';
+ }
+ new MutationObserver(sync).observe(card,{attributes:true,attributeFilter:['hidden','style','class']});
+ addEventListener('resize',sync);setInterval(sync,400);sync();
 })();
 </script>
 </body></html>
