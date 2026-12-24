@@ -1905,7 +1905,7 @@ body.play-open #gemWorld :is(#gStudy,#gDeepen,#gModeKey,#mStart,#gThemeFold){dis
 <div class="mapbuttons"><button id="mineToggle" type="button" class="petal" aria-pressed="false" title="矿区图层 Mines" aria-label="矿区图层 Mines" style="font-size:13px">⛏ 矿区</button><button id="foldUp" type="button" class="petal" title="切换到3D地球" aria-label="切换到3D地球">3D</button><button class="petal" id="plus" aria-label="放大" title="放大"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg><span class="tbWord">放大</span></button><button class="petal" id="minus" aria-label="缩小" title="缩小"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg><span class="tbWord">缩小</span></button><button class="petal" id="home" aria-label="回到世界" title="回到世界"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3 12h18"/></svg><span class="tbWord">回到世界</span></button><button class="petal" id="fsBtn" type="button" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="tbWord">全屏</span></button></div>
 <button id="zoomHome" type="button" hidden>回到世界视图</button><div id="caption" hidden></div>
 <div id="washBar" class="wash" hidden><label for="size">笔径</label><input type="range" id="size" min="22" max="235" value="112"><button id="undo">撤销</button><button id="clear">重画</button><button id="done">显出全图</button></div><div id="ring" hidden></div>
-<section id="redQuest" hidden aria-label="两种红探索"><button id="redQuestClose" type="button" aria-label="关闭主题卡 Close">×</button><small id="rqTag"></small><p id="rqQ"></p><span id="rqSub"></span><div class="rqBtns"><button id="themeRed"></button><button id="themeLat"></button><button id="themeDepth"></button><button id="redQuestSkip"></button></div></section><section id="redCompare" hidden aria-live="polite"><button id="redCompareClose" aria-label="关闭对照">×</button><h3 id="rcTitle"></h3><p class="rcQ" id="rcQ"></p><div class="rcGrid" id="rcGrid"></div><div class="rcFoot" id="rcFoot"></div><button id="redSame"></button><button id="redCustom"></button></section><aside id="sample" hidden aria-label="当地矿物色签" aria-live="polite"><button aria-label="收起色签" class="close" id="hideSample">×</button><div class="en">LOCAL PALETTE</div><div id="coord"></div><div id="lens" hidden><button id="zoomHere"><canvas id="slice" width="240" height="240"></canvas></button><div><small id="brushKind"></small><b id="decal"></b><span id="mineral"></span><button id="collectNow"></button></div></div><div id="records"></div><div id="mixProof"></div><p id="pickNote"></p><button id="digHere"></button></aside>
+<section id="redQuest" hidden aria-label="两种红探索"><button id="redQuestClose" type="button" aria-label="关闭主题卡 Close" style="display:flex;align-items:center;justify-content:center;position:absolute;top:8px;right:8px;width:34px;height:34px;font:24px/1 Arial;color:#7a5c33;background:#fff8e8;border:1px solid #ad8d56;border-radius:50%;z-index:99;cursor:pointer">×</button><small id="rqTag"></small><p id="rqQ"></p><span id="rqSub"></span><div class="rqBtns"><button id="themeRed"></button><button id="themeLat"></button><button id="themeDepth"></button><button id="redQuestSkip"></button></div></section><section id="redCompare" hidden aria-live="polite"><button id="redCompareClose" aria-label="关闭对照">×</button><h3 id="rcTitle"></h3><p class="rcQ" id="rcQ"></p><div class="rcGrid" id="rcGrid"></div><div class="rcFoot" id="rcFoot"></div><button id="redSame"></button><button id="redCustom"></button></section><aside id="sample" hidden aria-label="当地矿物色签" aria-live="polite"><button aria-label="收起色签" class="close" id="hideSample">×</button><div class="en">LOCAL PALETTE</div><div id="coord"></div><div id="lens" hidden><button id="zoomHere"><canvas id="slice" width="240" height="240"></canvas></button><div><small id="brushKind"></small><b id="decal"></b><span id="mineral"></span><button id="collectNow"></button></div></div><div id="records"></div><div id="mixProof"></div><p id="pickNote"></p><button id="digHere"></button></aside>
 <button id="leave" class="petal" title="退出净览" aria-label="退出净览" hidden><svg viewBox="0 0 24 24"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg></button>
 </main>
 <footer inert><section id="horizon" hidden aria-label="Soil horizons">
@@ -4988,7 +4988,7 @@ function readWorld(){
  $('aThere').disabled=!hasPair(pxPicked)
 }
 function worldPanel(){
- ensureStats();$('gWorld').innerHTML='<button id="aBack" type="button">'+L('← 返回地球','← Back to globe')+'</button><div id="aKicker">'+L('双层地球　/　全球换色','EARTH IN COLOR　/　GLOBAL REVEAL')+'</div><h2>'+L('同一片大地，两种答案','One Earth, two answers')+'</h2><div id="aLegend"></div><div id="aData">'+(paired>0?num(paired)+L(' 个有效图格　·　占比按图格统计',' paired pixels · shares by count'):L('此处暂无可比对的两层估算，地图留白不是数据损坏','No paired two-layer estimates available; blank areas are not broken data'))+'</div><div id="aControls"><label for="aDelta">'+L('单项差阈值','Cutoff')+' <b id="aThreshold"></b></label><input id="aDelta" type="range" min="1" max="30" step="1" value="'+threshold+'"><div id="aPlayback"><button id="aPlay"></button><input aria-label="'+L('换色进度','Reveal progress')+'" type="range" min="0" max="1000" id="aTime"><button id="aReverse">'+L('卷回','Refold')+'</button></div><button id="aThere">'+L('剥开此处 ↗','Peel here ↗')+'</button></div><div id="aLoc"></div>'
+ ensureStats();$('gWorld').innerHTML='<button id="aBack" type="button" style="position:fixed;top:170px;left:24px;z-index:220">'+L('← 返回地球','← Back to globe')+'</button><div id="aKicker">'+L('双层地球　/　全球换色','EARTH IN COLOR　/　GLOBAL REVEAL')+'</div><h2>'+L('同一片大地，两种答案','One Earth, two answers')+'</h2><div id="aLegend"></div><div id="aData">'+(paired>0?num(paired)+L(' 个有效图格　·　占比按图格统计',' paired pixels · shares by count'):L('此处暂无可比对的两层估算，地图留白不是数据损坏','No paired two-layer estimates available; blank areas are not broken data'))+'</div><div id="aControls"><label for="aDelta">'+L('单项差阈值','Cutoff')+' <b id="aThreshold"></b></label><input id="aDelta" type="range" min="1" max="30" step="1" value="'+threshold+'"><div id="aPlayback"><button id="aPlay"></button><input aria-label="'+L('换色进度','Reveal progress')+'" type="range" min="0" max="1000" id="aTime"><button id="aReverse">'+L('卷回','Refold')+'</button></div><button id="aThere">'+L('剥开此处 ↗','Peel here ↗')+'</button></div><div id="aLoc"></div>'
  counts();$('aBack').onclick=()=>setTool(0)
  $('aDelta').oninput=e=>{threshold=+e.target.value;counts();drawSoon()}
  $('aTime').oninput=e=>{playing=false;progress=+e.target.value/1000;timeline();drawSoon()}
@@ -7171,6 +7171,7 @@ function flatReset(){
 }
 let prior=null
 function spreadOpen(showPoint=false){
+ if(window.__clearMineSel)window.__clearMineSel();{const mt=document.getElementById('mineTip');if(mt){try{mt.hidePopover&&mt.hidePopover()}catch(e){}mt.remove()}}
  if(locked)return
  if(tool===4||tool===3||tool===2)setTool(0)
  if(sc)scCancel()
@@ -7180,6 +7181,7 @@ function spreadOpen(showPoint=false){
  locked=true;tool=0;holding=false;releaseAt=cover=0;screen.style.pointerEvents='none';morph={t:performance.now(),open:true,showPoint};drawSoon()
 }
 function backToSphere(){
+ if(window.__clearMineSel)window.__clearMineSel();{const mt=document.getElementById('mineTip');if(mt){try{mt.hidePopover&&mt.hidePopover()}catch(e){}mt.remove()}}
  if(!initialized||locked)return
  let p=depthOn&&depthSample?depthSample.ll:loc?inverse(...loc):null
  if(!prior)prior={lon,lat,z,tool:0,light,site,spot}
@@ -7202,7 +7204,7 @@ function unfold(now){
  root.style.backgroundColor='rgb(246,239,217)'
  root.style.opacity=1-ease(.85,1)
  if(progress>=1){
- const {open,showPoint}=morph;locked=false;morph=null;screen.style.pointerEvents=''
+ const {open,showPoint}=morph;locked=false;morph=null;screen.style.pointerEvents='';if(window.__clearMineSel)window.__clearMineSel();{const mt=document.getElementById('mineTip');if(mt){try{mt.hidePopover&&mt.hidePopover()}catch(e){}mt.remove()}}
  if(open){
   root.hidden=true;body.classList.remove('cosmos');flatEnabled(true);resize()
   if(showPoint){const i=dominant(soil,pxPicked);enterDepth(proj(...prior.spot),Math.max(0,i))}else if(!window.__pendingTheme&&prior.spot){try{loc=proj(...prior.spot);$('sample').hidden=true;queue()}catch(e){}}
@@ -8233,7 +8235,7 @@ document.addEventListener('pointerup',e=>{
    if(s&&s.join(',')!==before){clearInterval(iv);reveal(s)}else if(tries>=10){clearInterval(iv);show('<p class="playNote">'+L('所选位置没有表土估算（海洋或缺测），不计分、不消耗本轮，请点有颜色的陆地重新判读。','No topsoil estimate there (ocean or gap) — no score, round not used. Select coloured land again.')+'</p>'+(guess.clueHtml||''));guess.awaiting=true}},350);
 },true);
 function reveal(s){
- const gc0=(window.__frK<0||!window.__dataReady)?null:comp(kOf(s[0],s[1]));
+ const gc0=!window.__dataReady?null:comp(kOf(s[0],s[1]));
  if(!gc0){show('<p class="playNote">'+L('所选位置没有表土估算（海洋或缺测），不计分、不消耗本轮，请点有颜色的陆地重新判读。','No topsoil estimate there (ocean or gap) — no score, round not used. Select coloured land again.')+'</p>'+(guess.clueHtml||''));guess.awaiting=true;return}
  guess.awaiting=false;const t=guess.target,km=hav(s[0],s[1],t.lo,t.la);
  const pts=km<300?100:km<800?80:km<1500?60:km<3000?40:km<6000?20:5;
@@ -8267,7 +8269,7 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
  header .en{max-width:300px;white-space:normal}
  nav{margin-left:24px;margin-right:24px}
  .gbrand em{font-size:9px;letter-spacing:.12em;white-space:nowrap}
- #aBack{top:152px!important;left:var(--p)!important;z-index:80!important}
+ #aBack{position:fixed!important;top:170px!important;left:24px!important;z-index:220!important}
  #redQuest{padding-right:54px!important}
  #redQuestClose{display:flex!important;align-items:center;justify-content:center;position:absolute!important;top:8px!important;right:8px!important;float:none!important;margin:0!important;width:34px;height:34px;z-index:99!important}
  #gemWorld:not(.theme-open) #mStart,body:not([data-theme-user="1"]) #gemWorld #mStart{display:none!important}
@@ -8291,7 +8293,11 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
  const $=id=>document.getElementById(id), en=()=>document.documentElement.lang.startsWith('en');
  // theme: only user toggle may open
  const tf=$('gThemeFold'); if(tf)tf.addEventListener('click',()=>{document.body.dataset.themeUser='1'},true);
- if(innerWidth>750){const gw=$('gemWorld');gw&&gw.classList.remove('theme-open');tf&&tf.setAttribute('aria-expanded','false')}
+ if(innerWidth>750){const gw=$('gemWorld');
+  const shut=()=>{if(document.body.dataset.themeUser!=='1'){gw&&gw.classList.remove('theme-open');tf&&tf.setAttribute('aria-expanded','false');const sp=tf&&tf.querySelector('span');if(sp)sp.textContent=en()?'Themes':'主题探索'}};
+  shut();addEventListener('pageshow',shut);
+  if(gw)new MutationObserver(shut).observe(gw,{attributes:true,attributeFilter:['class']});
+ }
  // science definition + blend note + projection + relief badge
  const lead=$('gLead'); if(lead&&!$('scienceLine')){const d=document.createElement('div');d.id='scienceLine';lead.after(d)}
  const sample=$('sample'); if(sample&&!$('blendNote')){const d=document.createElement('div');d.id='blendNote';sample.append(d)}
