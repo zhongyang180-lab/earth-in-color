@@ -1231,8 +1231,11 @@ header[inert],footer[inert]{opacity:.58;pointer-events:none}body:has(main[aria-b
 #gemWorld #gSide #gOpen{background:#08151daa;color:#f3e9d2;font-weight:400}
 #gemWorld #gSide button:hover{border-color:#e7b978;color:#ffcf8f}
 #gemWorld #gSide button[aria-pressed=true],#gemWorld #gSide #gOpen[aria-pressed=true]{background:#e7b978;color:#21190e;border-color:#ffe0a8}
-#gemWorld.mountain-view #gSide .gMode{display:none}
-#gemWorld.mountain-view #gSide #gPlus{margin-top:0}
+/* Mountain view keeps the full right-hand mode column in place (2026-12-24):
+   More expands to Reveal/True colour, Fingerprint stays in its globe position;
+   the duplicate left-bottom fingerprint button is retired. */
+#gemWorld #mSample{display:none!important}
+#gemWorld #gLens:disabled{opacity:.38;cursor:default}
 #gemWorld:is([data-mode="4"],[data-mode="2"]) #gSide :is(#gPlus,#gMinus,#gHome,#gSpinToggle){opacity:.32;pointer-events:none}
 @media(max-width:750px){#gemWorld #gSide{gap:5px}}
 @media(max-height:560px) and (orientation:landscape){#gemWorld #gSide{grid-template-columns:repeat(2,32px);gap:5px}#gemWorld #gSide button{width:32px;height:32px}#gemWorld #gSide #gPlus{margin-top:0}}
@@ -1630,6 +1633,8 @@ footer{padding-bottom:calc(10px + var(--sab))}
  #light{top:calc(64px + var(--sat,0px))}
  #mineLegend{top:132px!important}
 }
+/* mountain-toolbar 2026-12-24: mobile mode labels on one line */
+@media(max-width:750px){#gemWorld #gSide button.gMode,#gemWorld #gSide button#gMoreBtn{min-width:84px;white-space:nowrap}#gemWorld #gSide .gMode span{white-space:nowrap}#gemWorld #gSide .gMode svg{flex:none}}
 </style></head>
 <body data-src="0" class="cosmos">
 <header inert>
@@ -5623,6 +5628,9 @@ function drawHUD(v){
  setTxt('mInfo',(v.level>.98?(j===5?'GLO-90 · 247 m':'Copernicus GLO-90'):v.level>.01?L('高程过渡带','Blended relief'):readyHeights?'ETOPO 2022':L('载入高程…','Loading…'))+'　/　'+L('起伏 ','Relief ')+v.rel.toFixed(1)+'×'+(capped&&!ride?L('　·　本区上限',' · Zoom limit'):''))
  $('mSample').disabled=!hasPair(k)
  setTxt('mSample',hasPair(k)?L('矿物指纹','Mineral fingerprint'):L('此处无土层估算','No clay estimate'))
+ const lensOff=!hasPair(k)&&tool!==2
+ if($('gLens').disabled!==lensOff)$('gLens').disabled=lensOff
+ $('gLens').title=lensOff?L('此处无土层估算','No clay estimate here'):L('矿物指纹','Fingerprint')
  $('mRange').querySelectorAll('button').forEach((e,i)=>e.setAttribute('aria-pressed',String(i===j)))
  $('mNorth').querySelector('svg').style.transform='rotate('+(-v.hd/rad)+'deg)'
  $('mBearing').value=aim;$('mScale').value=boost*100;$('mTilt').value=tiltMax
@@ -5637,7 +5645,7 @@ function enterHUD(active){
  clipped=active;root.classList.toggle('mountain-view',active)
  $('mLayer').hidden=!active
  if(!active){
-  blueSky(0);inOrbit=false;upTurn();$('gPlus').disabled=false
+  blueSky(0);inOrbit=false;upTurn();$('gPlus').disabled=false;$('gLens').disabled=false;$('gLens').title=L('矿物指纹','Fingerprint')
  }
 }
 function upTurn(){
@@ -7121,7 +7129,7 @@ function bind(){
  let lastModeAt=0,lastModeTool=-1
  const modeClick=i=>{const now=performance.now();if(i===lastModeTool&&now-lastModeAt<650)return;lastModeAt=now;lastModeTool=i;if(i===4&&tool===4){startWave(0);return}setTool(tool===i?0:i)}
  $('gPeel').onclick=()=>modeClick(1)
- $('gLens').onclick=()=>modeClick(2)
+ $('gLens').onclick=()=>{if(onHill()&&tool!==2){if(!hasPair(getLL([lon,lat])))return;quitPath();spot=[lon,lat];site=-1;report()}modeClick(2)}
  $('gOpen').onclick=()=>modeClick(4)
  $('gMoreBtn').onclick=()=>{const on=root.classList.toggle('more-open');$('gMoreBtn').setAttribute('aria-expanded',String(on));$('gMoreBtn').querySelector('span').textContent=on?L('收起','Less'):L('更多','More')}
  $('gTrue').onclick=()=>{
