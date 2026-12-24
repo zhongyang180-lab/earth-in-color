@@ -1427,7 +1427,7 @@ body:not(.ready) :is(#light,#places,.mapbuttons,#caption,#redQuest){opacity:0!im
 #gemWorld.tour-off #gBar{display:none!important}
 #gTune{position:absolute;right:calc(3.15vw + 102px);bottom:150px;z-index:61;border:1px solid #e7b97888;border-radius:16px;padding:5px 13px;color:#ffe4b2;background:#08151daa;font:600 12.5px var(--sans);pointer-events:auto;cursor:pointer}
 #gReliefWhy{display:block;max-width:230px;font-size:11px;line-height:1.45;color:#d8c9a8}
-#aBack{position:absolute;top:6%;left:var(--p);z-index:5;border:1px solid #e7b978;border-radius:20px;padding:7px 16px;color:#21190e;background:#e7b978;font:700 13.5px var(--sans);pointer-events:auto;cursor:pointer;box-shadow:0 4px 16px #0007}
+#aBack{position:fixed;top:180px;left:24px;z-index:220;border:1px solid #e7b978;border-radius:20px;padding:7px 16px;color:#21190e;background:#e7b978;font:700 13.5px var(--sans);pointer-events:auto;cursor:pointer;box-shadow:0 4px 16px #0007}
 @media(max-width:750px){#gemWorld #gSide .gMode,#gemWorld #gMoreBtn{min-width:78px;height:31px;padding:0 9px;font-size:11.5px}#gTune{left:2.2%;right:auto;top:43%;bottom:auto}#aBack{top:8.5%;left:4vw}}
 
 #gemWorld #mStart{position:fixed;left:var(--p);bottom:10.5%;z-index:6;max-width:min(36vw,520px);flex-wrap:wrap;background:#050f18a6;border:1px solid #e9d49a2b;border-radius:20px;padding:9px 12px;backdrop-filter:blur(8px)}
@@ -1858,7 +1858,6 @@ body.play-open #gemWorld :is(#gStudy,#gDeepen,#gModeKey,#mStart,#gThemeFold){dis
  #shelf{padding-bottom:10px}
  #redQuest{top:19%;max-height:calc(100dvh - 230px);overflow:auto;padding-right:18px}
  #redQuestClose{display:block!important;position:sticky;float:right;top:0;margin:-6px -6px 0 8px;width:34px;height:34px;font:24px/1 Arial;color:#7a5c33;background:#fff8e8;border:1px solid #ad8d56;border-radius:50%;z-index:5;cursor:pointer;box-shadow:0 2px 8px #071c2933}
- #aBack{top:calc(4.2vh + 92px)!important}
  #gPlace{word-break:keep-all;overflow-wrap:normal}
  #gCoords{word-break:keep-all}
  #gemWorld .gtools button span{display:inline!important}
@@ -1867,6 +1866,7 @@ body.play-open #gemWorld :is(#gStudy,#gDeepen,#gModeKey,#mStart,#gThemeFold){dis
  #playPanel{bottom:calc(3% + 46px + var(--sab,0px));max-height:calc(100dvh - 150px)}
  #modeToast{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:260;background:rgba(8,21,29,.92);color:#ffe4b2;border:1px solid #e9d49a66;border-radius:999px;padding:8px 20px;font:600 13px var(--sans);letter-spacing:.06em;pointer-events:none;box-shadow:0 8px 28px #0007}
 }
+body.cosmos #mineLegend{display:none!important}
 </style></head>
 <body data-src="0" class="cosmos">
 <header inert>
@@ -1905,7 +1905,7 @@ body.play-open #gemWorld :is(#gStudy,#gDeepen,#gModeKey,#mStart,#gThemeFold){dis
 <div class="mapbuttons"><button id="mineToggle" type="button" class="petal" aria-pressed="false" title="矿区图层 Mines" aria-label="矿区图层 Mines" style="font-size:13px">⛏ 矿区</button><button id="foldUp" type="button" class="petal" title="切换到3D地球" aria-label="切换到3D地球">3D</button><button class="petal" id="plus" aria-label="放大" title="放大"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg><span class="tbWord">放大</span></button><button class="petal" id="minus" aria-label="缩小" title="缩小"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg><span class="tbWord">缩小</span></button><button class="petal" id="home" aria-label="回到世界" title="回到世界"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3 12h18"/></svg><span class="tbWord">回到世界</span></button><button class="petal" id="fsBtn" type="button" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="tbWord">全屏</span></button></div>
 <button id="zoomHome" type="button" hidden>回到世界视图</button><div id="caption" hidden></div>
 <div id="washBar" class="wash" hidden><label for="size">笔径</label><input type="range" id="size" min="22" max="235" value="112"><button id="undo">撤销</button><button id="clear">重画</button><button id="done">显出全图</button></div><div id="ring" hidden></div>
-<section id="redQuest" hidden aria-label="两种红探索"><button id="redQuestClose" type="button" aria-label="关闭主题卡 Close" style="display:flex;align-items:center;justify-content:center;position:absolute;top:8px;right:8px;width:34px;height:34px;font:24px/1 Arial;color:#7a5c33;background:#fff8e8;border:1px solid #ad8d56;border-radius:50%;z-index:99;cursor:pointer">×</button><small id="rqTag"></small><p id="rqQ"></p><span id="rqSub"></span><div class="rqBtns"><button id="themeRed"></button><button id="themeLat"></button><button id="themeDepth"></button><button id="redQuestSkip"></button></div></section><section id="redCompare" hidden aria-live="polite"><button id="redCompareClose" aria-label="关闭对照">×</button><h3 id="rcTitle"></h3><p class="rcQ" id="rcQ"></p><div class="rcGrid" id="rcGrid"></div><div class="rcFoot" id="rcFoot"></div><button id="redSame"></button><button id="redCustom"></button></section><aside id="sample" hidden aria-label="当地矿物色签" aria-live="polite"><button aria-label="收起色签" class="close" id="hideSample">×</button><div class="en">LOCAL PALETTE</div><div id="coord"></div><div id="lens" hidden><button id="zoomHere"><canvas id="slice" width="240" height="240"></canvas></button><div><small id="brushKind"></small><b id="decal"></b><span id="mineral"></span><button id="collectNow"></button></div></div><div id="records"></div><div id="mixProof"></div><p id="pickNote"></p><button id="digHere"></button></aside>
+<section id="redQuest" hidden aria-label="两种红探索"><button id="redQuestClose" type="button" aria-label="关闭主题卡 Close" style="display:flex!important;align-items:center;justify-content:center;position:absolute!important;top:8px!important;right:8px!important;width:36px;height:36px;font:700 24px/1 Arial;color:#fff6e3;background:#a94127;border:2px solid #7a2c18;border-radius:50%;z-index:999!important;cursor:pointer;box-shadow:0 2px 10px #071c294d">×</button><small id="rqTag"></small><p id="rqQ"></p><span id="rqSub"></span><div class="rqBtns"><button id="themeRed"></button><button id="themeLat"></button><button id="themeDepth"></button><button id="redQuestSkip"></button></div></section><section id="redCompare" hidden aria-live="polite"><button id="redCompareClose" aria-label="关闭对照">×</button><h3 id="rcTitle"></h3><p class="rcQ" id="rcQ"></p><div class="rcGrid" id="rcGrid"></div><div class="rcFoot" id="rcFoot"></div><button id="redSame"></button><button id="redCustom"></button></section><aside id="sample" hidden aria-label="当地矿物色签" aria-live="polite"><button aria-label="收起色签" class="close" id="hideSample">×</button><div class="en">LOCAL PALETTE</div><div id="coord"></div><div id="lens" hidden><button id="zoomHere"><canvas id="slice" width="240" height="240"></canvas></button><div><small id="brushKind"></small><b id="decal"></b><span id="mineral"></span><button id="collectNow"></button></div></div><div id="records"></div><div id="mixProof"></div><p id="pickNote"></p><button id="digHere"></button></aside>
 <button id="leave" class="petal" title="退出净览" aria-label="退出净览" hidden><svg viewBox="0 0 24 24"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg></button>
 </main>
 <footer inert><section id="horizon" hidden aria-label="Soil horizons">
@@ -4988,7 +4988,7 @@ function readWorld(){
  $('aThere').disabled=!hasPair(pxPicked)
 }
 function worldPanel(){
- ensureStats();$('gWorld').innerHTML='<button id="aBack" type="button" style="position:fixed;top:170px;left:24px;z-index:220">'+L('← 返回地球','← Back to globe')+'</button><div id="aKicker">'+L('双层地球　/　全球换色','EARTH IN COLOR　/　GLOBAL REVEAL')+'</div><h2>'+L('同一片大地，两种答案','One Earth, two answers')+'</h2><div id="aLegend"></div><div id="aData">'+(paired>0?num(paired)+L(' 个有效图格　·　占比按图格统计',' paired pixels · shares by count'):L('此处暂无可比对的两层估算，地图留白不是数据损坏','No paired two-layer estimates available; blank areas are not broken data'))+'</div><div id="aControls"><label for="aDelta">'+L('单项差阈值','Cutoff')+' <b id="aThreshold"></b></label><input id="aDelta" type="range" min="1" max="30" step="1" value="'+threshold+'"><div id="aPlayback"><button id="aPlay"></button><input aria-label="'+L('换色进度','Reveal progress')+'" type="range" min="0" max="1000" id="aTime"><button id="aReverse">'+L('卷回','Refold')+'</button></div><button id="aThere">'+L('剥开此处 ↗','Peel here ↗')+'</button></div><div id="aLoc"></div>'
+ ensureStats();$('gWorld').innerHTML='<button id="aBack" type="button" style="position:fixed!important;top:180px!important;left:24px!important;z-index:220!important">'+L('← 返回地球','← Back to globe')+'</button><div id="aKicker">'+L('双层地球　/　全球换色','EARTH IN COLOR　/　GLOBAL REVEAL')+'</div><h2>'+L('同一片大地，两种答案','One Earth, two answers')+'</h2><div id="aLegend"></div><div id="aData">'+(paired>0?num(paired)+L(' 个有效图格　·　占比按图格统计',' paired pixels · shares by count'):L('此处暂无可比对的两层估算，地图留白不是数据损坏','No paired two-layer estimates available; blank areas are not broken data'))+'</div><div id="aControls"><label for="aDelta">'+L('单项差阈值','Cutoff')+' <b id="aThreshold"></b></label><input id="aDelta" type="range" min="1" max="30" step="1" value="'+threshold+'"><div id="aPlayback"><button id="aPlay"></button><input aria-label="'+L('换色进度','Reveal progress')+'" type="range" min="0" max="1000" id="aTime"><button id="aReverse">'+L('卷回','Refold')+'</button></div><button id="aThere">'+L('剥开此处 ↗','Peel here ↗')+'</button></div><div id="aLoc"></div>'
  counts();$('aBack').onclick=()=>setTool(0)
  $('aDelta').oninput=e=>{threshold=+e.target.value;counts();drawSoon()}
  $('aTime').oninput=e=>{playing=false;progress=+e.target.value/1000;timeline();drawSoon()}
@@ -7171,7 +7171,7 @@ function flatReset(){
 }
 let prior=null
 function spreadOpen(showPoint=false){
- if(window.__clearMineSel)window.__clearMineSel();{const mt=document.getElementById('mineTip');if(mt){try{mt.hidePopover&&mt.hidePopover()}catch(e){}mt.remove()}}
+ window.__mineBlockUntil=Date.now()+3500;if(window.__clearMineSel)window.__clearMineSel();{const mt=document.getElementById('mineTip');if(mt){try{mt.hidePopover&&mt.hidePopover()}catch(e){}mt.remove()}}const ml=document.getElementById('mineLegend');if(ml)ml.style.display='none';
  if(locked)return
  if(tool===4||tool===3||tool===2)setTool(0)
  if(sc)scCancel()
@@ -7181,7 +7181,7 @@ function spreadOpen(showPoint=false){
  locked=true;tool=0;holding=false;releaseAt=cover=0;screen.style.pointerEvents='none';morph={t:performance.now(),open:true,showPoint};drawSoon()
 }
 function backToSphere(){
- if(window.__clearMineSel)window.__clearMineSel();{const mt=document.getElementById('mineTip');if(mt){try{mt.hidePopover&&mt.hidePopover()}catch(e){}mt.remove()}}
+ window.__mineBlockUntil=Date.now()+3500;if(window.__clearMineSel)window.__clearMineSel();{const mt=document.getElementById('mineTip');if(mt){try{mt.hidePopover&&mt.hidePopover()}catch(e){}mt.remove()}}const ml=document.getElementById('mineLegend');if(ml)ml.style.display='none';
  if(!initialized||locked)return
  let p=depthOn&&depthSample?depthSample.ll:loc?inverse(...loc):null
  if(!prior)prior={lon,lat,z,tool:0,light,site,spot}
@@ -7204,7 +7204,7 @@ function unfold(now){
  root.style.backgroundColor='rgb(246,239,217)'
  root.style.opacity=1-ease(.85,1)
  if(progress>=1){
- const {open,showPoint}=morph;locked=false;morph=null;screen.style.pointerEvents='';if(window.__clearMineSel)window.__clearMineSel();{const mt=document.getElementById('mineTip');if(mt){try{mt.hidePopover&&mt.hidePopover()}catch(e){}mt.remove()}}
+ const {open,showPoint}=morph;locked=false;morph=null;screen.style.pointerEvents='';if(window.__clearMineSel)window.__clearMineSel();{const mt=document.getElementById('mineTip');if(mt){try{mt.hidePopover&&mt.hidePopover()}catch(e){}mt.remove()}}const ml=document.getElementById('mineLegend');if(ml)ml.style.display='none';
  if(open){
   root.hidden=true;body.classList.remove('cosmos');flatEnabled(true);resize()
   if(showPoint){const i=dominant(soil,pxPicked);enterDepth(proj(...prior.spot),Math.max(0,i))}else if(!window.__pendingTheme&&prior.spot){try{loc=proj(...prior.spot);$('sample').hidden=true;queue()}catch(e){}}
@@ -7513,7 +7513,7 @@ Nb:['pipeline steel','carbonatites']};
 const mineCountryZh={"Argentina": "阿根廷", "Australia": "澳大利亚", "Bosnia and Herzegovina": "波斯尼亚和黑塞哥维那", "Brazil": "巴西", "Canada": "加拿大", "Chile": "智利", "China": "中国", "Cote d'Ivoire": "科特迪瓦", "DR Congo": "刚果民主共和国", "Finland": "芬兰", "Ghana": "加纳", "Guinea": "几内亚", "Guyana": "圭亚那", "India": "印度", "Indonesia": "印度尼西亚", "Ireland": "爱尔兰", "Jamaica": "牙买加", "Kazakhstan": "哈萨克斯坦", "Liberia": "利比里亚", "Mali": "马里", "Mauritania": "毛里塔尼亚", "Mexico": "墨西哥", "Namibia": "纳米比亚", "Poland": "波兰", "Portugal": "葡萄牙", "Russian Federation": "俄罗斯", "Sierra Leone": "塞拉利昂", "South Africa": "南非", "Spain": "西班牙", "Suriname": "苏里南", "Sweden": "瑞典", "Tajikistan": "塔吉克斯坦", "Tanzania": "坦桑尼亚", "Ukraine": "乌克兰", "United States of America": "美国", "Zambia": "赞比亚", "Zimbabwe": "津巴布韦"};
 function minePass(m){return !minesFilter||m.code===minesFilter}
 fetch('assets/mines.json').then(r=>r.json()).then(d=>{minesData=d.mines.map(m=>{const p=proj(m[1],m[2]);return{name:m[0],lon:m[1],lat:m[2],code:m[3],country:m[4],u:p[0],v:p[1]}});mineLegend();queue();try{GemAtlas.drawSoon()}catch(e){}}).catch(()=>{});
-function mineLegend(){
+function mineLegend(){if(document.body.classList.contains('cosmos')){const e0=document.getElementById('mineLegend');if(e0)e0.style.display='none';return}
  let el=document.getElementById('mineLegend');
  if(!el){el=document.createElement('div');el.id='mineLegend';
   el.style.cssText='position:fixed;left:10px;bottom:max(215px,25vh);z-index:55;background:rgba(251,244,229,.88);border:1px solid #b09461;border-radius:10px;padding:5px 8px;font-size:11px;line-height:1.65;color:#2d4147;max-width:min(200px,52vw);max-height:44vh;overflow:auto;backdrop-filter:blur(4px);box-shadow:0 2px 10px rgba(20,30,40,.18)';
@@ -7544,7 +7544,7 @@ function drawMines(g){
  for(const [mm,col,lw] of [[minesHover,'#fff3cf',2.4],[minesSel,'#a14128',2.4]]){if(mm){const x=X+K*mm.u,y=Y+K*mm.v;g.beginPath();g.arc(x,y,r+6,0,2*Math.PI);g.strokeStyle=col;g.lineWidth=lw;g.stroke();g.beginPath();g.arc(x,y,r+6,0,2*Math.PI);g.strokeStyle='rgba(15,25,38,.55)';g.lineWidth=1;g.stroke()}}
  g.restore();
 }
-function mineTip(m,cx,cy){
+function mineTip(m,cx,cy){if(m&&window.__mineBlockUntil&&Date.now()<window.__mineBlockUntil)return;
  let el=document.getElementById('mineTip');
  const canPopover='showPopover' in HTMLElement.prototype;
  const canAnchor=canPopover&&window.CSS&&CSS.supports&&CSS.supports('position-area: top');
@@ -8235,12 +8235,12 @@ document.addEventListener('pointerup',e=>{
    if(s&&s.join(',')!==before){clearInterval(iv);reveal(s)}else if(tries>=10){clearInterval(iv);show('<p class="playNote">'+L('所选位置没有表土估算（海洋或缺测），不计分、不消耗本轮，请点有颜色的陆地重新判读。','No topsoil estimate there (ocean or gap) — no score, round not used. Select coloured land again.')+'</p>'+(guess.clueHtml||''));guess.awaiting=true}},350);
 },true);
 function reveal(s){
- const gc0=!window.__dataReady?null:comp(kOf(s[0],s[1]));
+ const gc0=(!window.__dataReady||window.__frK<0)?null:comp(window.__frK);
  if(!gc0){show('<p class="playNote">'+L('所选位置没有表土估算（海洋或缺测），不计分、不消耗本轮，请点有颜色的陆地重新判读。','No topsoil estimate there (ocean or gap) — no score, round not used. Select coloured land again.')+'</p>'+(guess.clueHtml||''));guess.awaiting=true;return}
  guess.awaiting=false;const t=guess.target,km=hav(s[0],s[1],t.lo,t.la);
  const pts=km<300?100:km<800?80:km<1500?60:km<3000?40:km<6000?20:5;
  guess.score+=pts;
- const gc=comp(kOf(s[0],s[1]));
+ const gc=comp(window.__frK);
  let why;
  if(!gc)why=L('所选位置没有表土估算（海洋或缺测），请选择有颜色的陆地。','The selected point has no topsoil estimate (ocean or gap); please choose coloured land.');
  else{let bj=0;for(let j=1;j<8;j++)if(Math.abs(t.c[j]-gc[j])>Math.abs(t.c[bj]-gc[bj]))bj=j;
@@ -8269,7 +8269,7 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
  header .en{max-width:300px;white-space:normal}
  nav{margin-left:24px;margin-right:24px}
  .gbrand em{font-size:9px;letter-spacing:.12em;white-space:nowrap}
- #aBack{position:fixed!important;top:170px!important;left:24px!important;z-index:220!important}
+ #aBack{position:fixed!important;top:180px!important;left:24px!important;z-index:220!important}
  #redQuest{padding-right:54px!important}
  #redQuestClose{display:flex!important;align-items:center;justify-content:center;position:absolute!important;top:8px!important;right:8px!important;float:none!important;margin:0!important;width:34px;height:34px;z-index:99!important}
  #gemWorld:not(.theme-open) #mStart,body:not([data-theme-user="1"]) #gemWorld #mStart{display:none!important}
