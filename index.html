@@ -1602,6 +1602,19 @@ footer{padding-bottom:calc(10px + var(--sab))}
 /* entry motion via @starting-style; display transition keeps close graceful where supported */
 #gInspect{transition:opacity .25s ease,transform .25s ease,display .25s allow-discrete}
 @starting-style{#gInspect:not([hidden]){opacity:0;transform:translateY(10px)}}
+
+/* testfix 2026-12-24 */
+.noteToc{position:sticky;top:-30px;z-index:5;background:#fbf5e8;padding:10px 0 8px;margin-top:-6px;box-shadow:0 6px 12px -10px #5c341f66}
+@media(max-width:750px){.noteToc{top:-20px}}
+#zoomHome{position:absolute;left:50%;bottom:calc(3% + var(--sab,0px));transform:translateX(-50%);z-index:31;background:rgba(16,24,38,.86);color:#f3e9d2;border:1px solid #c9a45c;border-radius:999px;padding:7px 16px;font-size:13px;letter-spacing:.08em;box-shadow:0 3px 14px #0005;cursor:pointer}
+#zoomHome:hover{background:rgba(40,34,24,.94)}
+@media(max-width:750px){#zoomHome{bottom:calc(96px + var(--sab,0px));font-size:12.5px;padding:6px 13px}}
+.menu{gap:clamp(16px,1.7vw,30px)}
+#mineLegend{font-size:12.5px!important;max-width:min(268px,62vw)!important;line-height:1.55!important;padding:7px 9px!important}
+#mineLegend .mineGrid{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:5px}
+#mineLegend .mineGrid button{display:flex;align-items:center;gap:5px;text-align:left;padding:4px 7px!important;margin:0!important;font-size:12.5px;border-radius:8px!important;background:#fff8e866}
+#mineLegend .mineGrid button[aria-pressed="true"]{background:#f3ddba;box-shadow:inset 0 0 0 1px #a14128}
+#mineLegend .mineDot{flex:0 0 auto;width:11px!important;height:11px!important;border:1.5px solid #fff!important;box-shadow:0 0 0 1.5px #173344;margin:0!important}
 #mineTip{position:fixed;z-index:70;background:rgba(16,24,38,.92);color:#f3e9d2;padding:8px 12px;border:0;border-radius:8px;font-size:13px;line-height:1.55;pointer-events:none;max-width:260px;box-shadow:0 4px 18px #0005;margin:0;inset:auto;transition:opacity .18s ease,transform .18s ease,display .18s allow-discrete,overlay .18s allow-discrete}
 @starting-style{#mineTip{opacity:0;transform:translateY(4px)}}
 #mineAnchor{position:fixed;width:1px;height:1px;pointer-events:none;anchor-name:--mine-tip}
@@ -1645,7 +1658,7 @@ footer{padding-bottom:calc(10px + var(--sab))}
 <div id="divider" hidden><span id="leftName">底色</span><div id="sliderGrip" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M9 8 3 14 9 20M19 8 25 14 19 20M14 4V24"/></svg></div><span id="rightName">岩彩</span></div>
 <div id="finder" hidden aria-hidden="true"><canvas id="glass" width="312" height="312"></canvas><div><b id="glean"></b><small id="findCoord"></small></div></div><div id="scale"   hidden></div><div id="changeText" role="status" hidden></div><div id="pathPrompt" hidden role="status"></div><div id="places"><button class="quiet" id="travel" aria-expanded="false">局部细看　⌃</button><div id="stops" hidden></div></div>
 <div class="mapbuttons"><button id="mineToggle" type="button" class="petal" aria-pressed="false" title="矿区图层 Mines" aria-label="矿区图层 Mines" style="font-size:13px">⛏ 矿区</button><button id="foldUp" type="button" class="petal" title="切换到3D地球" aria-label="切换到3D地球">3D</button><button class="petal" id="plus" aria-label="放大" title="放大"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button class="petal" id="minus" aria-label="缩小" title="缩小"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button><button class="petal" id="home" aria-label="回到世界" title="回到世界"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3 12h18"/></svg></button><button class="petal" id="fsBtn" type="button" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
-<div id="caption" hidden></div>
+<button id="zoomHome" type="button" hidden>回到世界视图</button><div id="caption" hidden></div>
 <div id="washBar" class="wash" hidden><label for="size">笔径</label><input type="range" id="size" min="22" max="235" value="112"><button id="undo">撤销</button><button id="clear">重画</button><button id="done">显出全图</button></div><div id="ring" hidden></div>
 <section id="redQuest" hidden aria-label="两种红探索"><button id="redQuestClose" type="button" aria-label="关闭主题卡 Close">×</button><small id="rqTag"></small><p id="rqQ"></p><span id="rqSub"></span><div class="rqBtns"><button id="themeRed"></button><button id="themeLat"></button><button id="themeDepth"></button><button id="redQuestSkip"></button></div></section><section id="redCompare" hidden aria-live="polite"><button id="redCompareClose" aria-label="关闭对照">×</button><h3 id="rcTitle"></h3><p class="rcQ" id="rcQ"></p><div class="rcGrid" id="rcGrid"></div><div class="rcFoot" id="rcFoot"></div><button id="redSame"></button><button id="redCustom"></button></section><aside id="sample" hidden aria-label="当地矿物色签" aria-live="polite"><button aria-label="收起色签" class="close" id="hideSample">×</button><div class="en">LOCAL PALETTE</div><div id="coord"></div><div id="lens" hidden><button id="zoomHere"><canvas id="slice" width="240" height="240"></canvas></button><div><small id="brushKind"></small><b id="decal"></b><span id="mineral"></span><button id="collectNow"></button></div></div><div id="records"></div><div id="mixProof"></div><p id="pickNote"></p><button id="digHere"></button></aside>
 <button id="leave" class="petal" title="退出净览" aria-label="退出净览" hidden><svg viewBox="0 0 24 24"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg></button>
@@ -1986,7 +1999,7 @@ function printPlate(draw,choice={mode:0,who:0,j:-1}){
 const $=id=>document.getElementById(id),cv=$('land'),ctx=cv.getContext('2d',{desynchronized:true,willReadFrequently:false}),body=document.body,views=[...document.querySelectorAll('nav [data-view]')];
 const palettes=[null,[soilNames,soilColors],[emitNames,emitColors]],tiny=['','表土矿物','卫星矿物图'];
 let W,H,K,X,Y,ratio,zoom=1,mx=0,my=0,queued=false,ready=false,anim=0,peek=false,clean=false,images,em,soil,terrain,landmask;
-let mode=0,who=0,j=-1,mono=null,lastKey='',loc=null,painting=false,lastSoilComp=null,sampleMotif=null,digComp=null,leadSoilComp=null,redQuestOff=matchMedia("(max-width:750px)").matches,mask=null,maskCtx=null,strokes=[],brush=null,art=null,defTint,paintCanvas,paintCtx;
+let mode=0,who=0,j=-1,mono=null,lastKey='',loc=null,painting=false,paintReveal=false,lastSoilComp=null,sampleMotif=null,digComp=null,leadSoilComp=null,redQuestOff=matchMedia("(max-width:750px)").matches,mask=null,maskCtx=null,strokes=[],brush=null,art=null,defTint,paintCanvas,paintCtx;
 let indexPrefix=new Uint32Array(hh+1);
 const bits=new Uint8Array(256);for(let i=1;i<256;i++)bits[i]=bits[i>>1]+(i&1);
 body.style.backgroundImage='url('+grainTile.toDataURL()+')';
@@ -2268,7 +2281,7 @@ function pigmentSingle(){
 function palette(){return j>=0?[mono]:mode===0?[images[0],images[1]]:mode===1?[images[0]]:[images[2],images[3]]}
 function rawDraw(g,u,ignore=false){
  g.imageSmoothingEnabled=true;
- let show=peek&&!ignore?[images[2]]:painting?[images[2],paintCanvas]:litLayers();
+ let show=peek&&!ignore?[images[2]]:painting?(paintReveal?litLayers():[images[2],paintCanvas]):litLayers();
  if(g===ctx&&!peek&&!painting&&j<0&&zoom<1.6){
   const ck=mode+'|'+lightAngle+'|'+shineKey;
   if(compKey!==ck){if(!compCanvas)compCanvas=surface(ww,hh);const cg=compCanvas.getContext('2d');cg.clearRect(0,0,ww,hh);for(let im of show)cg.drawImage(im,0,0);compKey=ck}
@@ -2298,7 +2311,7 @@ function baseSize(){
 function camera(){
  K=baseSize()*zoom;
  if(zoom<=1.00001){zoom=1;mx=0;my=0}
- const boundX=Math.max(0,1-Math.min(W/(2*K),1/zoom)*.84),boundY=Math.max(0,AR*(1-.84/zoom));
+ const boundX=Math.max(0,1-Math.min(W/(2*K),1/zoom)*.93),boundY=Math.max(0,AR*(1-.93/zoom));
  mx=MIN(mx,-boundX,boundX);my=MIN(my,-boundY,boundY);
  X=W/2-K*mx;Y=H/2-K*my
 }
@@ -2481,7 +2494,7 @@ function redraw(){
   ctx.translate(X-sc*snapCam.X,Y-sc*snapCam.Y);ctx.scale(sc,sc);
   ctx.imageSmoothingQuality='high';ctx.drawImage(snapBmp,0,0,W,H);
   cv.classList.toggle('zoom',zoom>1);body.classList.toggle('zoomed',zoom>1);
-  $('minus').disabled=zoom<=1;$('plus').disabled=zoom>=320;return;
+  $('minus').disabled=zoom<=1;$('plus').disabled=zoom>=320;{const zh=$('zoomHome');if(zh){zh.hidden=!(zoom>1.4&&!clean&&!depthOn);zh.textContent=tr('Back to world view','回到世界视图')}}return;
  }
  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);
  ctx.imageSmoothingQuality='high';
@@ -2494,7 +2507,7 @@ function redraw(){
    ctx.save();ctx.beginPath();ctx.arc(x,y,12,0,2*pi);ctx.strokeStyle='#121b2a';ctx.lineWidth=4;ctx.stroke();ctx.lineWidth=2;ctx.strokeStyle='#fff6d2';ctx.stroke();
    ctx.restore()
  }
- cv.classList.toggle('zoom',zoom>1);body.classList.toggle('zoomed',zoom>1);$('minus').disabled=zoom<=1;$('plus').disabled=zoom>=320;
+ cv.classList.toggle('zoom',zoom>1);body.classList.toggle('zoomed',zoom>1);$('minus').disabled=zoom<=1;$('plus').disabled=zoom>=320;{const zh=$('zoomHome');if(zh){zh.hidden=!(zoom>1.4&&!clean&&!depthOn);zh.textContent=tr('Back to world view','回到世界视图')}}
  if(!camInteracting&&!grainsPending&&window.createImageBitmap){
   const seq=++snapSeq,cam={X,Y,K,W,H},key=stateKey();
   createImageBitmap(cv).then(b=>{if(seq===snapSeq){if(snapBmp&&snapBmp.close)snapBmp.close();snapBmp=b;snapCam=cam;snapKey=key}}).catch(()=>{});
@@ -2629,7 +2642,7 @@ function translatePage(){
  $('sample').setAttribute('aria-label',tr('Local palette','当地色签'));$('sample').querySelector('.en').textContent=tr('LOCAL PALETTE','当地色签');
  $('read').querySelector('span').textContent=tr('Notes','读图');$('save').querySelector('span').textContent=tr('Save','存画');$('pure').querySelector('span').textContent=tr('View','净览');
  $('washBar').querySelector('label').textContent=tr('Brush','笔径');
- set('clear',tr('Clear','重画'));set('undo',tr('Undo','撤销'));set('done',tr('Reveal all','显出全图'));
+ set('clear',tr('Clear','重画'));set('undo',tr('Undo','撤销'));set('done',paintReveal?tr('Keep painting','继续上色'):tr('Reveal all','显出全图'));
  atlasText();
  setupDabs();notes();routeLanguage();interfaceState();if(loc)inspect(...loc)
 }
@@ -2649,11 +2662,12 @@ function interfaceState(){
  if(j>=0){let [names,colors]=palettes[who];
  $('caption').innerHTML='<small>'+tiny[who]+'</small><h2>'+names[j]+'</h2><button id="restore">'+tr('Restore blend','恢复合色')+'</button><div style="margin-top:5px">'+tr('Low','弱')+'<kbd style="background:linear-gradient(90deg,#212e40,'+colors[j]+')"></kbd>'+tr('High','强')+'</div>';
  $('restore').onclick=()=>choose(0,-1)}
- let tip=painting?tr('Brush over land to reveal its pigments. Save to keep your strokes.','在陆地拖动画笔显色，存画可保留当前笔触。'):tr('Pick a chip to isolate a mineral','点石片看单种矿物');
+ let tip=painting&&paintReveal?tr('Full map for reference — your brush and strokes are kept.','全图对照中，画笔与笔触都保留着。'):painting?tr('Brush over land to reveal its pigments. Save to keep your strokes.','在陆地拖动画笔显色，存画可保留当前笔触。'):tr('Pick a chip to isolate a mineral','点石片看单种矿物');
  if(!painting&&j>=0)tip=tr('Select the chip again to restore the blend','再点石片恢复合色');
  splitText();depthLabels();$('hintText').innerHTML='<strong>'+tip+'</strong>'+(painting?'':'<em class="guideDot">　◆　</em><span class="hint2">'+tr('Select land to read','点陆地解色')+'</span>'+'<span class="optional"><em>　◆　</em>'+(j>=0?tr('Bare relief marks missing data','素色陆地表示缺测'):mode===0?tr('Turn light to catch the facets','转动光线看晶面明暗'):mode===1?tr('Estimates refer to the clay fraction','比例按表土黏粒计算'):tr('Each mineral has its own scale','各矿物单独拉伸显色'))+'</span>');
  $('paint').setAttribute('aria-pressed',painting);let t=painting?tr('Leave brush','退出上色'):tr('Paint','亲手上色');
  $('paint').querySelector('span').textContent=t;$('paint').title=painting?t:tr('Paint with local mineral colours','用画笔刷出当地的矿物颜色');$('paint').setAttribute('aria-label',t);
+ $('done').textContent=paintReveal?tr('Keep painting','继续上色'):tr('Reveal all','显出全图');
  $('washBar').hidden=!painting;$('undo').disabled=!strokes.length;cv.classList.toggle('drawing',painting);if(!painting)$('ring').hidden=true;
  const btn=$('trace'),caption=tracing?tr('Close transect','退出读图'):tr('Transect','沿线读图');
  btn.querySelector('span').textContent=caption;btn.setAttribute('aria-label',caption);btn.setAttribute('aria-pressed',tracing);btn.title=caption;
@@ -3322,7 +3336,8 @@ function depthLabels(){
  }
  $('depthDelta').textContent=idx<0?tr('Water · select land','水域 · 请点陆地'):!top||!low?tr('No paired estimates','此处缺少两层估算'):delta===0?tr('Same estimate in both layers','两层估算相同'):tr('Subsoil '+(delta>0?'+':'−')+Math.abs(delta).toFixed(1)+' pp','底土'+(delta>0?'高 ':'低 ')+Math.abs(delta).toFixed(1)+' 个百分点');
  $('depthDelta').title=tr('Difference in percentage points, subsoil minus topsoil. Approximate data.','底土占比减去表土占比，单位为百分点。数值经过取整。');
- $('depthQuestion').textContent=place===4&&depthComponent===7?tr('A modelled zero cannot rule out iron oxides. The red follows the EMIT hematite tone.','两层估算均为零，无法据此排除铁氧化物。红色取自卫星图的赤铁矿色阶。'):place===0&&depthComponent===0?tr('Kaolinite leads in both layers here. Iron oxides give the painting its red.','两层占比最高的都是高岭石。合绘中的红，取色自铁氧化物。'):place===1&&depthComponent===0?tr('Compare this increase with the decrease in Amazonia.','这里底土中的高岭石占比更高。切到亚马孙盆地，变化方向恰好相反。'):place===2&&depthComponent===0?tr('Compare kaolinite with the illite and mica group. Which one leads below?','再选伊利石与云母，比较两组矿物在表土和底土中的次序。'):tr('Same location, two soil horizons. Values describe clay, not the entire soil.','同一位置，两层土壤。比例按各层黏粒计算，无法推断整层土壤的矿物含量。');
+ const curMin=names[depthComponent];
+ $('depthQuestion').textContent=(difference?tr('Difference · '+curMin+': subsoil minus topsoil, in percentage points. ','差值 · '+curMin+'：底土减表土，单位百分点。'):tr('Now reading '+curMin+'. ','当前矿物：'+curMin+'。'))+(place===4&&depthComponent===7?tr('A modelled zero cannot rule out iron oxides. The red follows the EMIT hematite tone.','两层估算均为零，无法据此排除铁氧化物。红色取自卫星图的赤铁矿色阶。'):place===0&&depthComponent===0?tr('Kaolinite leads in both layers here. Iron oxides give the painting its red.','两层占比最高的都是高岭石。合绘中的红，取色自铁氧化物。'):place===1&&depthComponent===0?tr('Compare this increase with the decrease in Amazonia.','这里底土中的高岭石占比更高。切到亚马孙盆地，变化方向恰好相反。'):place===2&&depthComponent===0?tr('Compare kaolinite with the illite and mica group. Which one leads below?','再选伊利石与云母，比较两组矿物在表土和底土中的次序。'):tr('Same location, two soil horizons. Values describe clay, not the entire soil.','同一位置，两层土壤。比例按各层黏粒计算，无法推断整层土壤的矿物含量。'));
  $('riverHere').textContent=place<0?coord(...ll,1):tr(depthExamples[place][0],depthExamples[place][1]);
  $('riverTitle').textContent=tr('How does '+names[depthComponent].toLowerCase()+' vary with depth?',names[depthComponent]+'，在上下两层有何不同？');
  $('riverHelp').textContent=difference?tr('Difference in percentage points','底土减去表土 · 百分点'):tr('Drag across a continent to compare','拖动分界线，轻点陆地读取同一地点');
@@ -3336,7 +3351,7 @@ function depthLabels(){
  if(prof){const vals=i=>[top?soil[idx+i*nland]/2.5:null,low?deep[idx+i*nland]/2.5:null];
   const dom=arr=>{if(idx<0||!arr[8*nland+idx])return null;let k=0;for(let i=1;i<8;i++)if(arr[idx+i*nland]>arr[idx+k*nland])k=i;return k};
   const dt2=dom(soil),db2=dom(deep);
-  prof.innerHTML='<div class="profileSchematic"><div style="background:'+(dt2==null?'#ddd':soilColors[dt2]+'55')+'">'+tr('Topsoil · 0–30 cm / A horizon','表土 · 0–30 cm / A 层')+'<br><b>'+(dt2==null?tr('No estimate','无估算'):soilNames[dt2])+'</b></div><div style="background:'+(db2==null?'#ddd':soilColors[db2]+'55')+'">'+tr('Subsoil · below 30 cm / B horizon','底土 · 30 cm 以下 / B 层')+'<br><b>'+(db2==null?tr('No estimate','无估算'):soilNames[db2])+'</b></div><small>'+tr('Schematic only — not a continuous core.','剖面为示意，无法还原连续岩芯。')+'</small></div>'
+  prof.innerHTML='<div class="profileCurrent" style="font-weight:700;margin-bottom:4px">'+tr('Current mineral · ','当前矿物 · ')+names[depthComponent]+'　'+tr('Topsoil ','表土 ')+fmt(a)+' / '+tr('Subsoil ','底土 ')+fmt(b)+(difference&&a!=null&&b!=null?'　Δ '+(delta>0?'+':'−')+Math.abs(delta).toFixed(1)+' pp':'')+'</div><div class="profileSchematic"><div style="background:'+(dt2==null?'#ddd':soilColors[dt2]+'55')+'">'+tr('Topsoil · 0–30 cm / A horizon','表土 · 0–30 cm / A 层')+'<br><b>'+(dt2==null?tr('No estimate','无估算'):soilNames[dt2])+'</b></div><div style="background:'+(db2==null?'#ddd':soilColors[db2]+'55')+'">'+tr('Subsoil · below 30 cm / B horizon','底土 · 30 cm 以下 / B 层')+'<br><b>'+(db2==null?tr('No estimate','无估算'):soilNames[db2])+'</b></div><small>'+tr('Schematic only — not a continuous core.','剖面为示意，无法还原连续岩芯。')+'</small></div>'
   +'<div class="profileBars">'+soilNames.map((n,i)=>{let [x,y]=vals(i);return '<div><span>'+n+'</span><i><b style="width:'+(x||0)+'%;background:'+soilColors[i]+'"></b><u style="width:'+(y||0)+'%;background:#173344"></u></i><em>'+(x==null?'—':x.toFixed(0))+' / '+(y==null?'—':y.toFixed(0))+'%</em></div>'}).join('')+'</div>'}
  $('horizon').setAttribute('aria-label',tr('Soil layers','土层对照'));
  $('land').setAttribute('aria-label',tr('Click on land to read the selected mineral in both soil layers','点陆地读取上下两层的黏粒矿物占比'));
@@ -3635,7 +3650,7 @@ function updatePaint(){
 }
 function paintMode(on){
  if(on)quitCollect();
- if(!ready)return;abandon();closePlaces();closeSample();if(on&&tracing)switchTrace(false);painting=on;
+ if(!ready)return;abandon();closePlaces();closeSample();if(on&&tracing)switchTrace(false);painting=on;paintReveal=false;
  if(painting){initPaint();updatePaint()}
  interfaceState()
 }
@@ -3659,7 +3674,7 @@ function redrawMask(){
  refreshPatch();$('undo').disabled=!strokes.length
 }
 $('undo').onclick=()=>{strokes.pop();redrawMask()};$('clear').onclick=()=>{strokes=[];redrawMask()};
-$('paint').onclick=()=>paintMode(!painting);$('done').onclick=()=>paintMode(false);
+$('paint').onclick=()=>paintMode(!painting);$('done').onclick=()=>{if(!painting)return;paintReveal=!paintReveal;interfaceState();queue()};
 function pure(on){hideFinder();clean=on;body.classList.toggle('pure',on);$('leave').hidden=!on;closePlaces();closeSample();resize()}
 $('pure').onclick=()=>pure(true);$('leave').onclick=()=>pure(false);
 $('hideSample').onclick=closeSample;
@@ -3667,7 +3682,7 @@ $('read').onclick=()=>{closePlaces();$('book').showModal()};$('close').onclick=(
 $('book').addEventListener('click',e=>{if(e.target===$('book')){let r=$('book').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('book').close()}});
 views.forEach((el,k)=>el.addEventListener('click',()=>{if(depthOn)exitDepth();choose(0,-1,k)}));
 $('plus').onclick=()=>setZoom(zoom*1.5);$('minus').onclick=()=>setZoom(zoom/1.5);
-$('home').onclick=()=>fly(0,0,1);
+$('home').onclick=()=>fly(0,0,1);$('zoomHome').onclick=()=>fly(0,0,1);
 $('travel').onclick=()=>{let open=$('stops').hidden;$('stops').hidden=!open;$('travel').setAttribute('aria-expanded',String(open))};
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#places'))closePlaces()});
 let points=new Map(),drag=null,pinch,clickAt=0,lastTap=null;
@@ -3715,7 +3730,7 @@ cv.onpointerup=e=>{
  if(drag&&drag.touchStart)inkStroke(x,y,true);if(drag&&!drag.moved&&drag.pick){
   const now=performance.now();
   if(depthOn){depthRead((x-X)/K,(y-Y)/K);lastTap=null}else if(collecting&&!clean){hideFinder();addPick((x-X)/K,(y-Y)/K);lastTap=null}else if(drawing&&!clean){finishPoint((x-X)/K,(y-Y)/K);lastTap=null}else if(lastTap&&now-clickAt<330&&Math.hypot(x-lastTap[0],y-lastTap[1])<22){setZoom(zoom*1.9,x,y);lastTap=null}
-  else{inspect((x-X)/K,(y-Y)/K);clickAt=now;lastTap=[x,y]}
+  else if(window.__mineHitTest&&window.__mineHitTest(x,y,e.pointerType==='touch')){clickAt=now;lastTap=null}else{inspect((x-X)/K,(y-Y)/K);clickAt=now;lastTap=[x,y]}
  }
  drag=null;pinch=null;cv.classList.remove('moving');if(e.pointerType==='touch')ring(x,y,false)
 };
@@ -4003,7 +4018,7 @@ function gather(on){
  collecting=on;interfaceState();resize();
  if(on)sayPick(hintPick())
 }
-function quitCollect(){if(collecting){collecting=false;hideFinder();trayWords();const rc=$('redCompare');if(rc)rc.hidden=true}}
+function quitCollect(){if(collecting){collecting=false;hideFinder();trayWords();const rc=$('redCompare');if(rc)rc.hidden=true;interfaceState();resize()}}
 $('collect').onclick=()=>gather(!collecting);
 $('shelfBack').onclick=()=>gather(false);
 $('collectNow').onclick=()=>{if(loc){const [u,v]=loc;gather(true);addPick(u,v)}};
@@ -7190,7 +7205,7 @@ new ResizeObserver(resize).observe(document.querySelector('main'));start().then(
 
 
 // --- Global mines layer (FINEPRINT, CC BY 4.0) ---
-let minesOn=false,minesData=null,minesSel=null,minesFilter=null,minesLegendOpen=false;
+let minesOn=false,minesData=null,minesSel=null,minesHover=null,minesFilter=null,minesLegendOpen=false;
 const mineColors={Au:'#e8b923',Cu:'#c96f2e',Fe:'#8a4b3a',Zn:'#7d8fa3',Ni:'#4f9d7a',Al:'#b8a6c9',Ag:'#d9dee3',Li:'#e36ba8',REE:'#9b59d0',U:'#7ac74f',Co:'#3a6fd8',Pb:'#5a5a6e',Sn:'#a8b8b0',Mn:'#6e4a7a',Cr:'#2e8b8b',Pt:'#cfd8dc',Mo:'#4a7a9d',W:'#708090',Dia:'#aee6f5',P:'#c9a227',K:'#d97b8f',Nb:'#5f7adb'};
 const mineNames={Au:['Gold','金'],Cu:['Copper','铜'],Fe:['Iron','铁'],Zn:['Zinc','锌'],Ni:['Nickel','镍'],Al:['Aluminium/Bauxite','铝/铝土矿'],Ag:['Silver','银'],Li:['Lithium','锂'],REE:['Rare earths','稀土'],U:['Uranium','铀'],Co:['Cobalt','钴'],Pb:['Lead','铅'],Sn:['Tin','锡'],Mn:['Manganese','锰'],Cr:['Chromium','铬'],Pt:['Platinum group','铂族'],Mo:['Molybdenum','钼'],W:['Tungsten','钨'],Dia:['Diamond','钻石'],P:['Phosphate','磷'],K:['Potash','钾盐'],Nb:['Niobium','铌']};
 fetch('assets/mines.json').then(r=>r.json()).then(d=>{minesData=d.mines.map(m=>{const p=proj(m[1],m[2]);return{name:m[0],lon:m[1],lat:m[2],code:m[3],country:m[4],u:p[0],v:p[1]}});mineLegend();queue();try{GemAtlas.drawSoon()}catch(e){}}).catch(()=>{});
@@ -7204,24 +7219,25 @@ function mineLegend(){
  const codes=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
  el.style.display='block';
  const head='<button id="mineLegendHead" aria-expanded="'+minesLegendOpen+'" style="display:flex;align-items:center;gap:5px;width:100%;text-align:left;font:inherit;font-weight:700;color:inherit;padding:1px 2px"><span>⛏ '+(ch?'主要矿区':'Major mines')+' · '+minesData.length+(minesFilter?' · '+minesFilter:'')+'</span><span style="margin-left:auto;opacity:.65">'+(minesLegendOpen?'▾':'▸')+'</span></button>';
- el.innerHTML=minesLegendOpen?head+'<div style="margin-top:3px"><small style="opacity:.7">'+(ch?'点矿种筛选':'tap to filter')+'</small><br>'+codes.map(c=>'<button data-mine-code="'+c+'" aria-pressed="'+(minesFilter===c)+'" style="display:inline-block;margin:1px 2px;padding:1px 5px;border:1px solid '+(minesFilter===c?'#a14128':'transparent')+';border-radius:999px;opacity:'+(!minesFilter||minesFilter===c?1:.4)+'"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+(mineColors[c]||'#888')+';border:1px solid #3336;margin-right:3px"></span>'+(mineNames[c]?mineNames[c][ch?1:0]:c)+' '+c+' '+counts[c]+'</button>').join('')+'<br><small style="opacity:.75">Source: FINEPRINT (Jasansky et al. 2023, CC BY 4.0)</small></div>':head;
+ el.innerHTML=minesLegendOpen?head+'<div style="margin-top:3px"><small style="opacity:.75">'+(ch?'点矿种筛选 · 点矿点看详情':'tap to filter · tap a dot for details')+'</small><div class="mineGrid">'+codes.map(c=>'<button data-mine-code="'+c+'" aria-pressed="'+(minesFilter===c)+'" style="border:1px solid '+(minesFilter===c?'#a14128':'#b0946155')+';opacity:'+(!minesFilter||minesFilter===c?1:.78)+'"><span class="mineDot" style="display:inline-block;border-radius:50%;background:'+(mineColors[c]||'#888')+'"></span><span>'+(mineNames[c]?mineNames[c][ch?1:0]:c)+' '+c+' '+counts[c]+'</span></button>').join('')+'</div><small style="opacity:.75">Source: FINEPRINT (Jasansky et al. 2023, CC BY 4.0)</small></div>':head;
  el.querySelector('#mineLegendHead').onclick=()=>{minesLegendOpen=!minesLegendOpen;mineLegend()};
  el.querySelectorAll('[data-mine-code]').forEach(b=>b.onclick=()=>{minesFilter=minesFilter===b.dataset.mineCode?null:b.dataset.mineCode;mineLegend();queue();try{GemAtlas.drawSoon()}catch(e){}});
 }
 function drawMines(g){
  if(!minesOn||!minesData||depthOn||clean)return;
- const r=Math.max(2.2,Math.min(6,2.2+Math.log2(Math.max(1,zoom))*0.55));
+ const r=Math.max(3,Math.min(6.5,3+Math.log2(Math.max(1,zoom))*0.55));
  g.save();
  for(const m of minesData){
   if(minesFilter&&m.code!==minesFilter)continue;
   const x=X+K*m.u,y=Y+K*m.v;
   if(x<-10||x>W+10||y<-10||y>H+10)continue;
+  g.beginPath();g.arc(x,y,r+2.2,0,2*Math.PI);g.fillStyle='rgba(255,248,232,.9)';g.globalAlpha=.95;g.fill();
   g.beginPath();g.arc(x,y,r,0,2*Math.PI);
-  g.fillStyle=mineColors[m.code]||'#888';g.globalAlpha=.92;g.fill();
-  g.globalAlpha=1;g.lineWidth=1;g.strokeStyle='rgba(20,30,40,.75)';g.stroke();
+  g.fillStyle=mineColors[m.code]||'#888';g.globalAlpha=.96;g.fill();
+  g.globalAlpha=1;g.lineWidth=1.4;g.strokeStyle='rgba(15,25,38,.9)';g.stroke();
   if(zoom>=8){g.font='600 10px sans-serif';g.textAlign='left';g.textBaseline='middle';g.lineWidth=3;g.strokeStyle='rgba(246,240,224,.85)';g.strokeText(m.code,x+r+2,y);g.fillStyle='#173344';g.fillText(m.code,x+r+2,y)}
  }
- if(minesSel){const x=X+K*minesSel.u,y=Y+K*minesSel.v;g.beginPath();g.arc(x,y,r+5,0,2*Math.PI);g.strokeStyle='#a14128';g.lineWidth=2;g.stroke()}
+ for(const [mm,col,lw] of [[minesHover,'#fff3cf',2.4],[minesSel,'#a14128',2.4]]){if(mm){const x=X+K*mm.u,y=Y+K*mm.v;g.beginPath();g.arc(x,y,r+6,0,2*Math.PI);g.strokeStyle=col;g.lineWidth=lw;g.stroke();g.beginPath();g.arc(x,y,r+6,0,2*Math.PI);g.strokeStyle='rgba(15,25,38,.55)';g.lineWidth=1;g.stroke()}}
  g.restore();
 }
 function mineTip(m,cx,cy){
@@ -7248,32 +7264,38 @@ function mineTip(m,cx,cy){
  if(canPopover&&!el.matches(':popover-open')){try{el.showPopover()}catch(e){}}
 }
 let mineDown=null,mineHoverAt=0;
+function mineHit(mx,my,radius){
+ if(!minesOn||!minesData)return null;
+ let best=null,bd=radius;
+ for(const m of minesData){if(minesFilter&&m.code!==minesFilter)continue;const x=X+K*m.u,y=Y+K*m.v,d=Math.hypot(x-mx,y-my);if(d<bd){bd=d;best=m}}
+ return best
+}
+window.__mineHitTest=(x,y,touch)=>mineHit(x,y,touch?30:26);
 cv.addEventListener('pointermove',e=>{
  if(e.pointerType!=='mouse'||!minesOn||!minesData||points.size)return;
  const now=performance.now();if(now-mineHoverAt<50)return;mineHoverAt=now;
  const rect=cv.getBoundingClientRect(),mx=e.clientX-rect.left,my=e.clientY-rect.top;
- let best=null,bd=13;
- for(const m of minesData){if(minesFilter&&m.code!==minesFilter)continue;const x=X+K*m.u,y=Y+K*m.v,d=Math.hypot(x-mx,y-my);if(d<bd){bd=d;best=m}}
+ const best=mineHit(mx,my,22);
  cv.style.cursor=best?'pointer':'';
+ if(best!==minesHover){minesHover=best;queue()}
  if(best)mineTip(best,e.clientX,e.clientY);else if(!minesSel)mineTip(null)
 });
-cv.addEventListener('pointerleave',()=>{if(!minesSel)mineTip(null)});
+cv.addEventListener('pointerleave',()=>{minesHover=null;queue();if(!minesSel)mineTip(null)});
 cv.addEventListener('pointerdown',e=>{mineDown=[e.clientX,e.clientY]});
 cv.addEventListener('pointerup',e=>{
  if(!minesOn||!minesData||!mineDown)return;
  const moved=Math.hypot(e.clientX-mineDown[0],e.clientY-mineDown[1]);mineDown=null;
  if(moved>6)return;
  const rect=cv.getBoundingClientRect(),mx=e.clientX-rect.left,my=e.clientY-rect.top;
- let best=null,bd=18;
- for(const m of minesData){const x=X+K*m.u,y=Y+K*m.v,d=Math.hypot(x-mx,y-my);if(d<bd){bd=d;best=m}}
- minesSel=best;mineTip(best,e.clientX,e.clientY);queue();
+ const best=mineHit(mx,my,e.pointerType==='touch'?30:26);
+ minesSel=best;minesHover=best;mineTip(best,e.clientX,e.clientY);queue();
  if(best&&typeof inspect==='function')inspect(best.u,best.v)
 });
 function syncMineToggles(){for(const id of ['mineToggle','gMines']){const b=document.getElementById(id);if(b){b.setAttribute('aria-pressed',minesOn);b.style.opacity=minesOn?1:.45;b.innerHTML='⛏ '+(id==='gMines'?'<span>':'')+(ch?'矿区':'Mines')+(id==='gMines'?'</span>':'');b.title=ch?'矿区图层':'Mines layer';b.setAttribute('aria-label',b.title)}}}
 new MutationObserver(()=>{syncMineToggles();mineLegend()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 function toggleMines(){
  minesOn=!minesOn;syncMineToggles();
- if(!minesOn){minesSel=null;mineTip(null)} mineLegend();queue();try{GemAtlas.drawSoon()}catch(e){}
+ if(!minesOn){minesSel=null;minesHover=null;mineTip(null)} mineLegend();queue();try{GemAtlas.drawSoon()}catch(e){}
 }
 document.getElementById('mineToggle').addEventListener('click',toggleMines);
 const gMinesBtn=document.getElementById('gMines');if(gMinesBtn)gMinesBtn.addEventListener('click',toggleMines);
