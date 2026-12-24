@@ -1856,9 +1856,9 @@ body.play-open #gemWorld :is(#gStudy,#gDeepen,#gModeKey,#mStart,#gThemeFold){dis
  footer{padding-bottom:calc(16px + var(--sab,0px))}
  #guide{padding-bottom:4px}
  #shelf{padding-bottom:10px}
- #redQuest{max-height:calc(100dvh - 190px);overflow:auto;padding-right:42px}
- #redQuestClose{display:block!important;position:absolute;top:6px;right:8px;width:32px;height:32px;font:22px/1 Arial;color:#7a5c33;background:#fbf4e5;border:1px solid #ad8d5655;border-radius:50%;z-index:2;cursor:pointer}
- #aBack{top:calc(4.2vh + 54px)!important}
+ #redQuest{top:19%;max-height:calc(100dvh - 230px);overflow:auto;padding-right:18px}
+ #redQuestClose{display:block!important;position:sticky;float:right;top:0;margin:-6px -6px 0 8px;width:34px;height:34px;font:24px/1 Arial;color:#7a5c33;background:#fff8e8;border:1px solid #ad8d56;border-radius:50%;z-index:5;cursor:pointer;box-shadow:0 2px 8px #071c2933}
+ #aBack{top:calc(4.2vh + 92px)!important}
  #gPlace{word-break:keep-all;overflow-wrap:normal}
  #gCoords{word-break:keep-all}
  #gemWorld .gtools button span{display:inline!important}
@@ -7573,7 +7573,8 @@ function mineHit(mx,my,radius){
  return best
 }
 const mineBlocked=()=>painting||depthOn||drawing||clean||tracing;
-window.__clearMineSel=()=>{if(minesSel||minesHover){minesSel=null;minesHover=null;mineTip(null);queue();try{GemAtlas.drawSoon()}catch(e){}}};
+window.__clearMineSel=()=>{minesSel=null;minesHover=null;mineTip(null);try{queue()}catch(e){}try{GemAtlas.drawSoon()}catch(e){}};
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#gFlat,#foldUp,.gMode,#gOpen,#gPeel,#gLens,#gTrail'))window.__clearMineSel()},true);
 window.__mineHitTest=(x,y,touch)=>mineBlocked()?null:mineHit(x,y,touch?30:26);
 cv.addEventListener('pointermove',e=>{
  if(mineBlocked()){window.__clearMineSel();return}
@@ -7918,7 +7919,7 @@ document.getElementById('gToolsFold').onclick=function(){tog('tools-open',this)}
 var lf=document.getElementById('legendFold');if(lf)lf.onclick=function(){var on=document.body.classList.toggle('legend-open');this.setAttribute('aria-expanded',String(on));label()};
 new MutationObserver(label).observe(gw,{attributes:true,attributeFilter:['class']});
 new MutationObserver(label).observe(document.getElementById('gSide'),{attributes:true,subtree:true,attributeFilter:['aria-pressed']});
-label();setInterval(label,1500);})();
+if(innerWidth>750){gw.classList.remove('theme-open');document.getElementById('gThemeFold').setAttribute('aria-expanded','false')}label();setInterval(label,1500);})();
 </script>
 <script>
 /* freeroam 2026-12-24: place names, search, hover readout, A/B compare, deeper left card */
@@ -8214,7 +8215,7 @@ function startRound(){
   +'<p>'+L('线索（表土黏粒估算前三）','Clues (top three topsoil clay estimates)')+'：</p>'
   +t.map(d=>'<div class="playRow"><i style="--ore:'+soilColors[d.j]+'"></i><span>'+soilNames[d.j]+'</span><em>'+d.p.toFixed(1)+'%</em></div>').join('')
   +'<p class="playNote">'+L('在地球上点选你判读的位置。纹理为岩彩示意，百分比为估算。','Select the location you infer from the clues. The texture is artistic; percentages are estimates.')+'</p>');
- const tex=$('guessTex');
+ guess.clueHtml=$('playBody').innerHTML;const tex=$('guessTex');
  if(tex){const g=tex.getContext('2d');try{const p=pickPigment(...proj(guess.target.lo,guess.target.la));
    if(p){const c=document.createElement('canvas');c.width=c.height=480;chipAt(p,c);g.drawImage(c,0,0,220,140)}
    else throw 0}catch(e){g.fillStyle=soilColors[t[0].j];g.fillRect(0,0,220,140)}}
@@ -8229,11 +8230,11 @@ document.addEventListener('pointerup',e=>{
   const before=window.__frSpot?window.__frSpot.join(','):'';let tries=0;
   const iv=setInterval(()=>{tries++;const s=window.__frSpot;
    if(!guess.awaiting){clearInterval(iv);return}
-   if(s&&(s.join(',')!==before||tries>=10)){clearInterval(iv);reveal(s)}},350);
+   if(s&&s.join(',')!==before){clearInterval(iv);reveal(s)}else if(tries>=10){clearInterval(iv);show('<p class="playNote">'+L('所选位置没有表土估算（海洋或缺测），不计分、不消耗本轮，请点有颜色的陆地重新判读。','No topsoil estimate there (ocean or gap) — no score, round not used. Select coloured land again.')+'</p>'+(guess.clueHtml||''));guess.awaiting=true}},350);
 },true);
 function reveal(s){
  const gc0=comp(kOf(s[0],s[1]));
- if(!gc0){show('<h3>'+L('由土寻源','Locate the soil')+' · '+(guess.round+1)+' / 3</h3><p>'+L('所选位置没有表土估算（海洋或缺测），不计分、不消耗本轮，请点有颜色的陆地重新判读。','No topsoil estimate there (ocean or gap) — no score, round not used. Select coloured land again.')+'</p>');guess.awaiting=true;return}
+ if(!gc0){show('<p class="playNote">'+L('所选位置没有表土估算（海洋或缺测），不计分、不消耗本轮，请点有颜色的陆地重新判读。','No topsoil estimate there (ocean or gap) — no score, round not used. Select coloured land again.')+'</p>'+(guess.clueHtml||''));guess.awaiting=true;return}
  guess.awaiting=false;const t=guess.target,km=hav(s[0],s[1],t.lo,t.la);
  const pts=km<300?100:km<800?80:km<1500?60:km<3000?40:km<6000?20:5;
  guess.score+=pts;
