@@ -2,10 +2,9 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.__earlyAssets={};for(const u of['assets/soils.bin','assets/hue.webp','assets/gemRelief.bin','assets/lustre.bin','assets/top.webp','assets/spectra.bin','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:u.includes('soils')||u.includes('hue')||u.includes('gemRelief')?'high':'auto'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
+<script>window.__earlyAssets={};for(const u of['assets/hue2.webp','assets/gemRelief.bin','assets/top2.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="preload" href="assets/f48ba1fd4549.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="assets/2c1a6a3214f2.woff" as="font" type="font/woff" crossorigin>
 <style>
 *{box-sizing:border-box}body{margin:0;height:100dvh;background:#f6f0e0;color:#173344;--ink:#173344;--ser:"Noto Serif SC","Source Han Serif SC","Songti SC",SimSun,serif;--sans:"Microsoft YaHei","Pingfang SC",sans-serif;--gold:#98713f;--sep:#b094618a;--red:#a14128;font:14px var(--sans);overflow:hidden;overscroll-behavior:none;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 button,a{color:inherit;font:inherit}button{background:none;cursor:pointer;border:0;line-height:1.4;padding:0;-webkit-tap-highlight-color:transparent}button:hover,a:hover{color:var(--red)}button:disabled{opacity:.35;pointer-events:none}button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #ac4829;outline-offset:3px}button:active{transform:translateY(1px)}[hidden]{display:none!important}
@@ -570,6 +569,7 @@ header[inert],footer[inert]{opacity:.58;pointer-events:none}body:has(main[aria-b
 #gLoading{background:radial-gradient(ellipse at 60% 45%,#12333f,#050f18 68%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:19px;color:var(--gl);transition:opacity .56s}
 #gLoading span{font:600 45px var(--gs);letter-spacing:.2em}
 #gLoading small{letter-spacing:.29em}
+#dataPill{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:80;background:rgba(8,20,32,.82);color:#e8cf9e;border:1px solid rgba(216,185,138,.45);border-radius:999px;padding:5px 14px;font-size:12px;letter-spacing:.08em;pointer-events:none;backdrop-filter:blur(4px)}
 #gLoading .loadTrack{width:min(280px,64vw);height:2px;margin:2px auto 0;background:rgba(255,224,171,.18)}#gLoading .loadFill{background:linear-gradient(90deg,#c98a4b,#ffe0ab)}#gLoading .loadPct{color:#d8b98a;margin-top:-8px}
 #gemBook{padding:30px 38px;width:min(575px,92vw);max-height:87dvh;border:1px solid var(--gd);border-radius:12px;background:#0b1b24;line-height:1.75}
 #gemBook::backdrop{background:#030a10bf;backdrop-filter:blur(8px)}
@@ -1741,7 +1741,7 @@ footer{padding-bottom:calc(10px + var(--sab))}
 <div id="gModeKey"></div>
 </div>
 <button id="gReturn" hidden>退出净览</button>
-<div id="gLoading"><span>大地有色</span><div class="loadTrack"><span class="loadFill" id="gLoadFill"></span></div><div class="loadPct" id="gLoadPct">0%</div><small id="gLoadWord">正在铺展矿物与地形</small></div>
+<div id="dataPill" hidden></div><div id="gLoading"><span>大地有色</span><div class="loadTrack"><span class="loadFill" id="gLoadFill"></span></div><div class="loadPct" id="gLoadPct">0%</div><small id="gLoadWord">正在铺展矿物与地形</small></div>
 </div>
 <dialog id="gemBook"><button id="gClose">×</button><div id="gPages"></div></dialog><script>
 'use strict';
@@ -1996,8 +1996,17 @@ const sleepMs=ms=>new Promise(r=>setTimeout(r,ms));
 // verified, each attempt has a generous timeout, backoff grows with jitter,
 // and later attempts bypass the HTTP cache in case a cached copy is corrupt.
 // Real download progress for the first-screen assets (bytes received / total).
-const LOAD_SIZES={'hue.webp':3243712,'top.webp':542416,'spectra.bin':78299,'soils.bin':4601831,'lands.bin':49763,'lustre.bin':1546395,'gemRelief.bin':1809554};
-const LOAD_TOTAL=Object.values(LOAD_SIZES).reduce((a,b)=>a+b,0),loadGot={};
+const LOAD_SIZES={'hue2.webp':2612884,'top2.webp':468132,'gemRelief.bin':1809554,'lands.bin':49763};
+const LOAD_TOTAL=2612884+468132+1809554+49763,loadGot={};
+const DATA_SIZES={'soils.bin':4601831,'lustre.bin':1546395,'spectra.bin':78299};
+const DATA_TOTAL=Object.values(DATA_SIZES).reduce((a,b)=>a+b,0),dataGot={};let dataDone=false;
+function renderDataPill(){
+ const pill=document.getElementById('dataPill');if(!pill)return;
+ if(dataDone){pill.hidden=true;return}
+ const got=Object.values(dataGot).reduce((a,b)=>a+b,0);
+ pill.hidden=false;
+ pill.textContent=got>=DATA_TOTAL?tr('Decoding mineral data…','正在解码矿物数据…'):tr('Loading mineral data… ','矿物数据加载中…')+Math.min(99,Math.floor(got/DATA_TOTAL*100))+'%'
+}
 let loadDone=false;
 function renderLoadProgress(){
  const got=Object.values(loadGot).reduce((a,b)=>a+b,0);
@@ -2008,6 +2017,7 @@ function renderLoadProgress(){
 }
 function noteLoadBytes(url,n){
  const name=url.split('/').pop().split('?')[0];
+ if(name in DATA_SIZES){dataGot[name]=Math.max(dataGot[name]||0,Math.min(n,DATA_SIZES[name]));renderDataPill();return}
  if(!(name in LOAD_SIZES))return;
  loadGot[name]=Math.max(loadGot[name]||0,Math.min(n,LOAD_SIZES[name]));
  renderLoadProgress()
@@ -2056,7 +2066,7 @@ async function raster(id){
  let err;
  for(let i=0;i<3;i++){
   try{
-   const b=await fetchBlob('assets/'+id+'.webp',3,i>0);
+   const b=await fetchBlob('assets/'+id+'2.webp',3,i>0);
    let img;
    try{img=await createImageBitmap(b)}catch(e){
     img=new Image();img.src=URL.createObjectURL(b);
@@ -2195,15 +2205,24 @@ function litLayers(){if(j>=0)return palette();return [...palette(),lithicLight(m
 async function start(round=0){
  try{
   translatePage();
-  const loaded=await loadPool([()=>unpack('soils'),()=>raster('hue'),()=>unpack('gemRelief'),()=>unpack('lustre'),()=>raster('top'),()=>unpack('spectra'),()=>unpack('lands')],6);
-  window.__gemRelief=loaded[2];
-  let hueTop=[loaded[1],loaded[4]];soil=loaded[0];gleam=loaded[3];em=loaded[5];landmask=loaded[6];
-  images=[hueTop[0],hueTop[1],hueTop[0],hueTop[0]];deep=new Uint8Array(9*nland);
+  // Stage A (~4.9MB): enough to show the globe. Stage B (soils/lustre/spectra
+  // ~6.2MB) loads in the background and upgrades data textures when it lands.
+  const loaded=await loadPool([()=>raster('hue'),()=>unpack('gemRelief'),()=>raster('top'),()=>unpack('lands')],4);
+  window.__gemRelief=loaded[1];
+  soil=new Uint8Array(9*nland);gleam=new Uint8Array(4*nland);em=new Uint8Array(220*720*11);landmask=loaded[3];
+  images=[loaded[0],loaded[2],loaded[0],loaded[0]];deep=new Uint8Array(9*nland);
   for(let y=0,c=0;y<hh;y++){
    indexPrefix[y]=c;let p=y*512;for(let k=0;k<512;k++)c+=bits[landmask[p+k]]
   }
-  if(indexPrefix[hh-1]+landmask.slice(-512).reduce((a,b)=>a+bits[b],0)!==nland||em.length!==220*720*11||soil.length!==9*nland||gleam.length!==4*nland)throw Error('数据长度不匹配');
-  loadDone=true;renderLoadProgress();ready=true;body.classList.add('ready');initPerfWorker();
+  if(indexPrefix[hh-1]+landmask.slice(-512).reduce((a,b)=>a+bits[b],0)!==nland)throw Error('数据长度不匹配');
+  loadDone=true;renderLoadProgress();ready=true;body.classList.add('ready');
+  renderDataPill();
+  loadPool([()=>unpack('soils'),()=>unpack('lustre'),()=>unpack('spectra')],3).then(([so,lu,sp])=>{
+   if(so.length!==9*nland||lu.length!==4*nland||sp.length!==220*720*11)throw Error('数据长度不匹配');
+   soil=so;gleam=lu;em=sp;window.__dataReady=true;dataDone=true;renderDataPill();initPerfWorker();
+   compKey='';shineKey='';drawChips();queue();
+   try{GemAtlas.refreshData();GemAtlas.drawSoon()}catch(e){console.error(e)}
+  }).catch(e=>{console.error(e);const pill=$('dataPill');if(pill){pill.hidden=false;pill.textContent=tr('Mineral data failed to load — reload to retry','矿物数据加载失败，刷新重试')}});
   document.querySelector('main').setAttribute('aria-busy','false');
   for(const area of document.querySelectorAll('header,footer'))area.removeAttribute('inert');
   drawChips();$('wait').hidden=true;resize();interfaceState();
@@ -6352,6 +6371,7 @@ function dominant(arr,k){
  for(let j=1;j<8;j++)if(arr[j*nland+k]>arr[best*nland+k])best=j
  return best
 }
+let packTex=null,rawTex=null;
 function prepareGPU(){
  gl=screen.getContext('webgl2',{alpha:true,antialias:true,depth:true,preserveDrawingBuffer:false,powerPreference:'high-performance'})
  if(!gl)throw Error('WebGL 2')
@@ -6389,8 +6409,21 @@ function prepareGPU(){
   if(fmt!==3)gl.generateMipmap(gl.TEXTURE_2D)
   gl.uniform1i(loc(name),slot)
  }
- pack(0,'paint',images[0]);pack(1,'coating',images[1]);pack(2,'elev',reliefData,1)
+ packTex=pack;pack(0,'paint',images[0]);pack(1,'coating',images[1]);pack(2,'elev',reliefData,1)
  const buffer=new Uint8Array(ww*hh*4)
+ if(!window.__dataReady){
+  for(let i=0;i<N;i++){buffer[i*4]=128;buffer[i*4+1]=128}
+  pack(3,'marks',buffer,2);buffer.fill(0);pack(4,'composition',buffer,3);
+  const raw0=(unit,name,arr,wid,hei,rgba)=>{
+   gl.activeTexture(gl.TEXTURE0+unit);const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex)
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST)
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST)
+   gl.texImage2D(gl.TEXTURE_2D,0,rgba?gl.RGBA8:gl.R8,wid,hei,0,rgba?gl.RGBA:gl.RED,gl.UNSIGNED_BYTE,arr)
+   gl.uniform1i(loc(name),unit);return tex
+  };
+  rawTex=raw0;diffTex=raw0(10,'diffs',new Uint8Array(N).fill(255),ww,hh,false);
+  raw0(6,'tiling',new Uint8Array(198*136*16),198*4,136,true);
+ }else{
  const ax=[],ay=[]
  for(let i=0;i<256;i++){
   let r=i>>5,a=(i%32+.5)*pi/16;ax[i]=Math.cos(a)*r*18;ay[i]=Math.sin(a)*r*18
@@ -6430,7 +6463,7 @@ function prepareGPU(){
   gl.texImage2D(gl.TEXTURE_2D,0,rgba?gl.RGBA8:gl.R8,wid,hei,0,rgba?gl.RGBA:gl.RED,gl.UNSIGNED_BYTE,arr)
   gl.uniform1i(loc(name),unit);return tex
  }
- diffTex=raw(10,'diffs',changes,ww,hh,false) // unit 5 is reused by terrain oreValid; keep diffs on a free unit
+ rawTex=raw;diffTex=raw(10,'diffs',changes,ww,hh,false) // unit 5 is reused by terrain oreValid; keep diffs on a free unit
  const tiles=new Uint8Array(198*136*16)
  for(let row=0;row<136;row++)for(let col=0;col<198;col++){
    const x=Math.floor(col*21),y=Math.floor(row*15-.203634407)
@@ -6443,6 +6476,7 @@ function prepareGPU(){
    }
  }
  raw(6,'tiling',tiles,198*4,136,true)
+ }
  gl.activeTexture(gl.TEXTURE0+7);trueTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,trueTex)
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
@@ -6470,6 +6504,44 @@ function refreshDiffs(){
  if(tool===4)worldPanel()
  report();drawSoon()
 }
+function refreshData(){
+ // Stage-B data arrived after first paint: rebuild marks/composition/tiles.
+ if(!gl||!packTex||!rawTex)return;
+ gl.useProgram(program);window.__refreshCount=(window.__refreshCount||0)+1;
+ const buffer=new Uint8Array(ww*hh*4),ax=[],ay=[];
+ for(let i=0;i<256;i++){let r=i>>5,a=(i%32+.5)*pi/16;ax[i]=Math.cos(a)*r*18;ay[i]=Math.sin(a)*r*18}
+ for(let i=0;i<N;i++){buffer[i*4]=128;buffer[i*4+1]=128}
+ for(let k=0,vi=0;k<N;k++){
+  if(!(landmask[k>>3]&(1<<(k&7))))continue;
+  let info=gleam[2*nland+vi],s=(info&15)-1,e=(info>>4)-1,alpha=gleam[3*nland+vi];
+  let emit=e>=0&&alpha>0&&(alpha>=128||s<0),typ=styleKey[+emit][emit?e:s]??0;
+  let l=gleam[vi+(emit?nland:0)],at=k*4;
+  buffer[at]=128+ax[l];buffer[at+1]=128+ay[l];buffer[at+2]=typ*32+15;buffer[at+3]=255;vi++
+ }
+ packTex(3,'marks',buffer,2);buffer.fill(0);
+ for(let k=0,i=0;k<N;k++){
+  if(!(landmask[k>>3]&(1<<(k&7))))continue;
+  const a=dominant(soil,i),b=dominant(deep,i),p=k*4;
+  if(a>=0){buffer[p]=a+1;buffer[p+1]=soil[i+nland*a]}
+  if(b>=0){buffer[p+2]=b+1;buffer[p+3]=deep[i+nland*b]}
+  i++
+ }
+ packTex(4,'composition',buffer,3);
+ const tiles=new Uint8Array(198*136*16);
+ for(let row=0;row<136;row++)for(let col=0;col<198;col++){
+   const x=Math.floor(col*21),y=Math.floor(row*15-.203634407);
+   if(x>=ww||y>=hh||y<0||(col+row)%2===0)continue;
+   const i=index(y*ww+x);if(i<0)continue;
+   const o=(row*198+col)*16;
+   for(let j=0;j<8;j++){
+    if(soil[i+8*nland])tiles[o+j]=soil[i+nland*j];
+    if(deep[i+8*nland])tiles[o+8+j]=deep[i+nland*j]
+   }
+ }
+ rawTex(6,'tiling',tiles,198*4,136,true);
+ window.__refreshErr=gl.getError();refreshDiffs();report();drawSoon()
+}
+
 const resizeGem=()=>{
  if(sc)sc.cached=null
  if(root.hidden)return
@@ -7111,7 +7183,7 @@ async function init(){
   body.dataset.gem='ready';document.fonts.ready.then(()=>{report();drawSoon()});drawSoon()
  }catch(err){console.error(err);fail()}
 }
-return {init,fail,drawSoon,refreshDiffs,viewPos:ll=>viewPos(ll),globeTool:()=>tool,globeHidden:()=>root.hidden}
+return {init,fail,drawSoon,refreshDiffs,refreshData,viewPos:ll=>viewPos(ll),globeTool:()=>tool,globeHidden:()=>root.hidden}
 })()
 
 new ResizeObserver(resize).observe(document.querySelector('main'));start().then(()=>{if(ready)GemAtlas.init();else GemAtlas.fail()});
