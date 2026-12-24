@@ -1812,6 +1812,35 @@ html[lang="en"] .mapbuttons #frSearchBtn{width:122px;min-width:122px}
  body:has(#sample:not([hidden])) .mapbuttons{top:calc(96px + var(--sat,0px))!important;transform:none!important}
 }
 
+
+#playPanel{position:fixed;left:calc(var(--p,3.15vw) + var(--sal,0px));bottom:calc(3% + 92px + var(--sab,0px));z-index:230;width:min(380px,92vw);max-height:72dvh;overflow:auto;background:rgba(8,21,29,.94);border:1px solid #e9d49a66;border-radius:18px;padding:16px 18px;color:#f3e9d2;backdrop-filter:blur(10px);box-shadow:0 12px 40px #0008;font:13px/1.6 var(--sans)}
+#playPanel h3{margin:0 24px 8px 0;font-size:17px;color:#ffe4b2}
+#playPanel h4{margin:0 0 4px;color:#ffe4b2}
+#playPanel p{margin:6px 0}
+#playClose{position:absolute;top:8px;right:12px;background:none;border:0;color:#ffe4b2;font-size:20px;cursor:pointer}
+.playBig{font-size:19px;font-weight:700;color:#fff4d4}
+.playNote{font-size:11.5px;opacity:.78}
+.playRow{display:flex;align-items:center;gap:8px;margin:3px 0}
+.playRow i{width:14px;height:14px;border-radius:4px;background:var(--ore);flex:0 0 auto}
+.playRow em{margin-left:auto;font-style:normal}
+.playTwin{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:10px 0;text-align:center}
+.playSim b{display:block;font-size:26px;color:#f3cd8a}
+.playSim small{opacity:.75}
+.playBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.playBtns button,.playPill,#twinBtn{border:1px solid #f2c98863;background:#102431c9;color:#f9d496;padding:6px 16px;border-radius:24px;white-space:nowrap;cursor:pointer;font:600 13px var(--sans)}
+.playBtns button:hover,.playPill:hover,#twinBtn:hover{background:#f3cf92;color:#09131b}
+#guessTex{width:100%;height:140px;object-fit:cover;border-radius:12px;border:1px solid #e9d49a44}
+#playArc{position:fixed;inset:0;z-index:120;pointer-events:none}
+#twinSearchBtn{margin-top:8px;width:100%}
+@media(max-width:750px){#playPanel{left:3vw;bottom:calc(24% + var(--sab,0px));width:min(340px,94vw)}}
+
+.playBars{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.playBar{display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:6px;font-size:11px;margin:2px 0}
+.playBar i{display:block;height:8px;background:#22384a;border-radius:4px;overflow:hidden}
+.playBar i b{display:block;height:100%;border-radius:4px}
+.playBar em{font-style:normal;text-align:right}
+#twinTags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+#twinTags button{border:1px solid #e9d49a66;background:#102431c9;color:#f9d496;border-radius:16px;padding:3px 12px;cursor:pointer;font:600 12px var(--sans)}
 </style></head>
 <body data-src="0" class="cosmos">
 <header inert>
@@ -4538,7 +4567,7 @@ function fpOther(){if(!fpPair)return null;return pxPicked===fpPair.aK?{k:fpPair.
 function fpPlace(ll){
  loadPlaces();let best=null,bestKm=1e9
  for(const row of (placesData||atlasLabels)){
-  const q=placesData?{name:row[0]+(row[1]?', '+row[1]:''),lon:row[2],lat:row[3]}:{name:ch?row.cn:row.en,lon:row.lon,lat:row.lat}
+  const q=placesData?{name:ch?((row[4]||row[5]||'')+(row[4]&&row[5]?'，'+row[5]:'')):(row[0]+(row[1]?', '+row[1]:'')),lon:row[2],lat:row[3]}:{name:ch?row.cn:row.en,lon:row.lon,lat:row.lat}
   if(!Number.isFinite(q.lon)||!Number.isFinite(q.lat))continue
   const km=6371*distLL(ll,[q.lon,q.lat]);if(km<bestKm){bestKm=km;best=q}
  }
@@ -5730,7 +5759,7 @@ function nearestPlaceName(){
  const la1=lat*rad
  const candidates=placesData||atlasLabels
  for(const row of candidates){
-  const p=placesData?{name:row[0]+(row[1]?', '+row[1]:''),lon:row[2],lat:row[3]}:{name:ch?row.cn:row.en,lon:row.lon,lat:row.lat}
+  const p=placesData?{name:ch?((row[4]||row[5]||'')+(row[4]&&row[5]?'，'+row[5]:'')):(row[0]+(row[1]?', '+row[1]:'')),lon:row[2],lat:row[3]}:{name:ch?row.cn:row.en,lon:row.lon,lat:row.lat}
   if(!Number.isFinite(p.lon)||!Number.isFinite(p.lat)||Math.abs(p.lon)>180||Math.abs(p.lat)>90)continue
   const dla=(p.lat-lat)*rad,dlo=wrap(p.lon-lon)*rad,la2=p.lat*rad
   const a=Math.sin(dla/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin(dlo/2)**2
@@ -6844,7 +6873,7 @@ function marker(){
  if(!tool&&typeof minesOn!=='undefined'&&minesOn&&typeof minesData!=='undefined'&&minesData){
   const mr=Math.max(2,Math.min(4.5,2+z*.35));g.save();
   for(const m of minesData){
-   if(typeof minesFilter!=='undefined'&&minesFilter&&m.code!==minesFilter)continue;
+   if(typeof minesFilter!=='undefined'&&minesFilter&&!minePass(m))continue;
    const [mx,my,vis]=viewPos([m.lon,m.lat]);
    if(vis<.02)continue;
    g.globalAlpha=Math.min(.95,vis*2.4);
@@ -7150,7 +7179,7 @@ function unfold(now){
  const {open,showPoint}=morph;locked=false;morph=null;screen.style.pointerEvents=''
  if(open){
   root.hidden=true;body.classList.remove('cosmos');flatEnabled(true);resize()
-  if(showPoint){const i=dominant(soil,pxPicked);enterDepth(proj(...prior.spot),Math.max(0,i))}else if(!window.__pendingTheme&&prior.spot){try{inspect(...proj(...prior.spot))}catch(e){}}
+  if(showPoint){const i=dominant(soil,pxPicked);enterDepth(proj(...prior.spot),Math.max(0,i))}else if(!window.__pendingTheme&&prior.spot){try{loc=proj(...prior.spot);$('sample').hidden=true;queue()}catch(e){}}
   $('foldUp').focus({preventScroll:true});
   if(window.__pendingTheme){const t=window.__pendingTheme;window.__pendingTheme=0;setTimeout(()=>window.__runTheme&&window.__runTheme(t),60)}
  }else{
@@ -7407,6 +7436,54 @@ new ResizeObserver(resize).observe(document.querySelector('main'));start().then(
 let minesOn=false,minesData=null,minesSel=null,minesHover=null,minesFilter=null,minesLegendOpen=false;
 const mineColors={Au:'#e8b923',Cu:'#c96f2e',Fe:'#8a4b3a',Zn:'#7d8fa3',Ni:'#4f9d7a',Al:'#b8a6c9',Ag:'#d9dee3',Li:'#e36ba8',REE:'#9b59d0',U:'#7ac74f',Co:'#3a6fd8',Pb:'#5a5a6e',Sn:'#a8b8b0',Mn:'#6e4a7a',Cr:'#2e8b8b',Pt:'#cfd8dc',Mo:'#4a7a9d',W:'#708090',Dia:'#aee6f5',P:'#c9a227',K:'#d97b8f',Nb:'#5f7adb'};
 const mineNames={Au:['Gold','金'],Cu:['Copper','铜'],Fe:['Iron','铁'],Zn:['Zinc','锌'],Ni:['Nickel','镍'],Al:['Aluminium/Bauxite','铝/铝土矿'],Ag:['Silver','银'],Li:['Lithium','锂'],REE:['Rare earths','稀土'],U:['Uranium','铀'],Co:['Cobalt','钴'],Pb:['Lead','铅'],Sn:['Tin','锡'],Mn:['Manganese','锰'],Cr:['Chromium','铬'],Pt:['Platinum group','铂族'],Mo:['Molybdenum','钼'],W:['Tungsten','钨'],Dia:['Diamond','钻石'],P:['Phosphate','磷'],K:['Potash','钾盐'],Nb:['Niobium','铌']};
+
+
+const mineHooks={Au:['手机主板触点、央行储备','热液沿断裂把金沉淀下来'],
+Cu:['电路、电机与电网','俯冲带上方的斑岩系统'],
+Fe:['钢铁、高铁与桥梁','大氧化事件沉下的条带状铁建造'],
+Zn:['镀锌防锈、电池','海底热液与碳酸盐岩层'],
+Ni:['电池正极、不锈钢','超基性岩风化的红土'],
+Al:['手机中框、飞机、易拉罐','湿热淋滤留下的铝土矿'],
+Ag:['光伏银浆、导电触点','常与铅锌铜矿伴生'],
+Sn:['焊锡、马口铁','花岗岩热液的锡石脉'],
+Pt:['催化器、燃料电池','布什维尔德层状岩浆岩'],
+Mn:['炼钢、电池','浅海沉积的锰矿层'],
+Pb:['蓄电池、防辐射','与锌同源的铅锌矿'],
+Cr:['不锈钢','层状超基性岩的铬铁矿层'],
+Co:['电池稳定剂','中非铜钴带'],
+Dia:['切割工具、珠宝','金伯利岩筒带上地幔碳'],
+U:['核电燃料','砂岩氧化还原界面沉淀'],
+Li:['锂电池','伟晶岩脉与盐湖'],
+REE:['电机磁体','碱性岩与碳酸岩'],
+Mo:['高温合金','斑岩铜矿副产'],
+W:['硬质合金','花岗岩接触带'],
+P:['磷肥','古代浅海磷块岩'],
+K:['钾肥','古代海水蒸发盐层'],
+Nb:['管线钢','碳酸岩']};
+const mineHooksEn={Au:['phone board contacts, central-bank reserves','hydrothermal fluids along faults'],
+Cu:['circuits, motors and grids','porphyry systems above subduction zones'],
+Fe:['steel, railways and bridges','banded iron formations from the Great Oxidation Event'],
+Zn:['galvanised steel, batteries','seafloor hydrothermal and carbonate hosts'],
+Ni:['battery cathodes, stainless steel','laterite over ultramafic rock'],
+Al:['phone frames, aircraft, cans','bauxite left by tropical leaching'],
+Ag:['solar silver paste, contacts','usually with lead-zinc-copper ores'],
+Sn:['solder, tinplate','cassiterite veins from granite fluids'],
+Pt:['catalysts, fuel cells','Bushveld layered igneous complex'],
+Mn:['steelmaking, batteries','shallow-marine manganese beds'],
+Pb:['batteries, radiation shielding','lead-zinc ores from the same fluids'],
+Cr:['stainless steel','chromitite layers in ultramafic intrusions'],
+Co:['battery stabiliser','Central African Copperbelt'],
+Dia:['cutting tools, jewellery','kimberlite pipes carrying mantle carbon'],
+U:['nuclear fuel','redox fronts in sandstone'],
+Li:['lithium batteries','pegmatite veins and salt lakes'],
+REE:['motor magnets','alkaline rocks and carbonatites'],
+Mo:['high-temperature alloys','porphyry copper by-product'],
+W:['hard alloys','granite contact zones'],
+P:['phosphate fertiliser','ancient shallow-sea phosphorite'],
+K:['potash fertiliser','evaporated ancient seas'],
+Nb:['pipeline steel','carbonatites']};
+const mineCountryZh={"Argentina": "阿根廷", "Australia": "澳大利亚", "Bosnia and Herzegovina": "波斯尼亚和黑塞哥维那", "Brazil": "巴西", "Canada": "加拿大", "Chile": "智利", "China": "中国", "Cote d'Ivoire": "科特迪瓦", "DR Congo": "刚果民主共和国", "Finland": "芬兰", "Ghana": "加纳", "Guinea": "几内亚", "Guyana": "圭亚那", "India": "印度", "Indonesia": "印度尼西亚", "Ireland": "爱尔兰", "Jamaica": "牙买加", "Kazakhstan": "哈萨克斯坦", "Liberia": "利比里亚", "Mali": "马里", "Mauritania": "毛里塔尼亚", "Mexico": "墨西哥", "Namibia": "纳米比亚", "Poland": "波兰", "Portugal": "葡萄牙", "Russian Federation": "俄罗斯", "Sierra Leone": "塞拉利昂", "South Africa": "南非", "Spain": "西班牙", "Suriname": "苏里南", "Sweden": "瑞典", "Tajikistan": "塔吉克斯坦", "Tanzania": "坦桑尼亚", "Ukraine": "乌克兰", "United States of America": "美国", "Zambia": "赞比亚", "Zimbabwe": "津巴布韦"};
+function minePass(m){return !minesFilter||m.code===minesFilter}
 fetch('assets/mines.json').then(r=>r.json()).then(d=>{minesData=d.mines.map(m=>{const p=proj(m[1],m[2]);return{name:m[0],lon:m[1],lat:m[2],code:m[3],country:m[4],u:p[0],v:p[1]}});mineLegend();queue();try{GemAtlas.drawSoon()}catch(e){}}).catch(()=>{});
 function mineLegend(){
  let el=document.getElementById('mineLegend');
@@ -7420,14 +7497,14 @@ function mineLegend(){
  const head='<button id="mineLegendHead" aria-expanded="'+minesLegendOpen+'" style="display:flex;align-items:center;gap:5px;width:100%;text-align:left;font:inherit;font-weight:700;color:inherit;padding:1px 2px"><span>⛏ '+(ch?'主要矿区':'Major mines')+' · '+minesData.length+(minesFilter?' · '+minesFilter:'')+'</span><span style="margin-left:auto;opacity:.65">'+(minesLegendOpen?'▾':'▸')+'</span></button>';
  el.innerHTML=minesLegendOpen?head+'<div style="margin-top:3px"><small style="opacity:.75">'+(ch?'点矿种筛选 · 点矿点看详情':'tap to filter · tap a dot for details')+'</small><div class="mineGrid">'+codes.map(c=>'<button data-mine-code="'+c+'" aria-pressed="'+(minesFilter===c)+'" style="border:1px solid '+(minesFilter===c?'#a14128':'#b0946155')+';opacity:'+(!minesFilter||minesFilter===c?1:.78)+'"><span class="mineDot" style="display:inline-block;border-radius:50%;background:'+(mineColors[c]||'#888')+'"></span><span>'+(mineNames[c]?mineNames[c][ch?1:0]:c)+' '+c+' '+counts[c]+'</span></button>').join('')+'</div><small style="opacity:.75">Source: FINEPRINT (Jasansky et al. 2023, CC BY 4.0)</small></div>':head;
  el.querySelector('#mineLegendHead').onclick=()=>{minesLegendOpen=!minesLegendOpen;mineLegend()};
- el.querySelectorAll('[data-mine-code]').forEach(b=>b.onclick=()=>{minesFilter=minesFilter===b.dataset.mineCode?null:b.dataset.mineCode;if(minesFilter){if(minesSel&&minesSel.code!==minesFilter){minesSel=null;mineTip(null)}if(minesHover&&minesHover.code!==minesFilter)minesHover=null}mineLegend();queue();try{GemAtlas.drawSoon()}catch(e){}});
+ el.querySelectorAll('[data-mine-code]').forEach(b=>b.onclick=()=>{minesFilter=minesFilter===b.dataset.mineCode?null:b.dataset.mineCode;if(minesFilter){if(minesSel&&!minePass(minesSel)){minesSel=null;mineTip(null)}if(minesHover&&!minePass(minesHover))minesHover=null}mineLegend();queue();try{GemAtlas.drawSoon()}catch(e){}});
 }
 function drawMines(g){
  if(!minesOn||!minesData||depthOn||clean)return;
  const r=Math.max(3,Math.min(6.5,3+Math.log2(Math.max(1,zoom))*0.55));
  g.save();
  for(const m of minesData){
-  if(minesFilter&&m.code!==minesFilter)continue;
+  if(!minePass(m))continue;
   const x=X+K*m.u,y=Y+K*m.v;
   if(x<-10||x>W+10||y<-10||y>H+10)continue;
   g.beginPath();g.arc(x,y,r+2.2,0,2*Math.PI);g.fillStyle='rgba(255,248,232,.9)';g.globalAlpha=.95;g.fill();
@@ -7452,7 +7529,7 @@ function mineTip(m,cx,cy){
   if(canPopover&&el.matches(':popover-open')){try{el.hidePopover()}catch(e){}}
   el.style.display='none';return}
  const nm=mineNames[m.code]||[m.code,m.code];
- el.innerHTML='<b>'+m.name+'</b><br>'+nm[0]+' · '+nm[1]+' ('+m.code+')<br>'+m.country+' · '+Math.abs(m.lat).toFixed(2)+'°'+(m.lat>=0?'N':'S')+', '+Math.abs(m.lon).toFixed(2)+'°'+(m.lon>=0?'E':'W')+'<br><small style="opacity:.8">'+(ch?'表土矿物为模型估算，不表示矿床或储量。':'Topsoil minerals are model estimates; they do not indicate ore or reserves.')+'</small>';
+ el.innerHTML='<b>'+m.name+'</b><br>'+(ch?nm[1]:nm[0])+' ('+m.code+')<br>'+(ch?(mineCountryZh[m.country]||''):m.country)+' · '+Math.abs(m.lat).toFixed(2)+'°'+(m.lat>=0?'N':'S')+', '+Math.abs(m.lon).toFixed(2)+'°'+(m.lon>=0?'E':'W')+((ch?mineHooks[m.code]:mineHooksEn[m.code])?'<br>'+(ch?'日常去处：':'Everyday use: ')+(ch?mineHooks[m.code][0]:mineHooksEn[m.code][0])+'<br>'+(ch?'地质密码：':'Geology: ')+(ch?mineHooks[m.code][1]:mineHooksEn[m.code][1]):'')+'<br><small style="opacity:.8">'+(ch?'表土矿物为模型估算，不表示矿床或储量。':'Topsoil minerals are model estimates; they do not indicate ore or reserves.')+'</small>';
  if(canAnchor){
   anchor.style.left=cx+'px';anchor.style.top=cy+'px';
   el.style.left=el.style.top='';
@@ -7466,7 +7543,7 @@ let mineDown=null,mineHoverAt=0;
 function mineHit(mx,my,radius){
  if(!minesOn||!minesData)return null;
  let best=null,bd=radius;
- for(const m of minesData){if(minesFilter&&m.code!==minesFilter)continue;const x=X+K*m.u,y=Y+K*m.v,d=Math.hypot(x-mx,y-my);if(d<bd){bd=d;best=m}}
+ for(const m of minesData){if(!minePass(m))continue;const x=X+K*m.u,y=Y+K*m.v,d=Math.hypot(x-mx,y-my);if(d<bd){bd=d;best=m}}
  return best
 }
 const mineBlocked=()=>painting||depthOn||collecting||drawing||clean||tracing;
@@ -7513,7 +7590,7 @@ gemScreen.addEventListener('pointermove',e=>{
   if(GemAtlas.globeHidden()||GemAtlas.globeTool()!==0)return;
   let best=null,bd=22;
   for(const m of minesData){
-   if(minesFilter&&m.code!==minesFilter)continue;
+   if(!minePass(m))continue;
    const [mx,my,vis]=GemAtlas.viewPos([m.lon,m.lat]);
    if(vis<.05)continue;
    const d=Math.hypot(mx-e.clientX,my-e.clientY);
@@ -7533,7 +7610,7 @@ gemScreen.addEventListener('pointerup',e=>{
   if(GemAtlas.globeHidden()||GemAtlas.globeTool()!==0)return;
   let best=null,bd=22;
   for(const m of minesData){
-   if(minesFilter&&m.code!==minesFilter)continue;
+   if(!minePass(m))continue;
    const [mx,my,vis]=GemAtlas.viewPos([m.lon,m.lat]);
    if(vis<.05)continue;
    const d=Math.hypot(mx-e.clientX,my-e.clientY);
@@ -7833,13 +7910,13 @@ function nearest(lo,la){
   const km=12742*Math.asin(Math.min(1,Math.sqrt(a)));
   if(km<bk){bk=km;best=r;bb=(Math.atan2(Math.sin(dlo)*Math.cos(la2),Math.cos(la1)*Math.sin(la2)-Math.sin(la1)*Math.cos(la2)*Math.cos(dlo))/rad+360)%360}}
  const dirs=en()?['north','northeast','east','southeast','south','southwest','west','northwest']:['北','东北','东','东南','南','西南','西','西北'];
- return{name:best[0],country:best[1]||'',lon:best[2],lat:best[3],km:bk,dir:dirs[Math.round(bb/45)%8]};
+ return{name:best[0],country:best[1]||'',zhName:best[4]||'',zhCountry:best[5]||'',lon:best[2],lat:best[3],km:bk,dir:dirs[Math.round(bb/45)%8]};
 }
 function placeText(lo,la){
  const n=nearest(lo,la);if(!n)return '';
  const d=n.km<10?n.km.toFixed(1):String(Math.round(n.km));
  return en()?('Nearest settlement: '+n.name+(n.country?', '+n.country:'')+' · about '+d+' km '+n.dir)
-           :('最近居民点：'+n.name+(n.country?'，'+n.country:'')+' · 向'+n.dir+'约 '+d+' km');
+           :('最近居民点：'+(n.zhName?n.zhName+(n.zhCountry?'，'+n.zhCountry:''):n.zhCountry)+' · 向'+n.dir+'约 '+d+' km');
 }
 function top3(arr,k){
  if(k<0||!arr||!arr[8*nland+k])return null;
@@ -7875,7 +7952,7 @@ $('frInput').addEventListener('input',e=>{
  if(m){const la=+m[1],lo=+m[2];
   if(Math.abs(la)<=90&&Math.abs(lo)<=180){const b=document.createElement('button');b.textContent=(en()?'Go to ':'前往 ')+coord(lo,la,2);b.onclick=()=>goPlace(lo,la);box.append(b);return}}
  const ql=q.toLowerCase();let hits=[];
- for(const r of (places||[])){if(String(r[0]).toLowerCase().includes(ql)||String(r[1]||'').toLowerCase().includes(ql))hits.push({label:r[0]+(r[1]?', '+r[1]:''),lon:r[2],lat:r[3]});if(hits.length>=8)break}
+ for(const r of (places||[])){if(String(r[0]).toLowerCase().includes(ql)||String(r[1]||'').toLowerCase().includes(ql)||String(r[4]||'').includes(q)||String(r[5]||'').includes(q))hits.push({label:en()?(r[0]+(r[1]?', '+r[1]:'')):((r[4]||r[5]||'')+(r[4]&&r[5]?'，'+r[5]:'')),lon:r[2],lat:r[3]});if(hits.length>=8)break}
  if(hits.length<8)for(const r of atlasLabels){if(!Array.isArray(r))continue;if(String(r[0]).includes(q)||String(r[1]||'').toLowerCase().includes(ql))hits.push({label:(en()?r[1]:r[0])+' · '+coord(r[2],r[3],1),lon:r[2],lat:r[3]});if(hits.length>=8)break}
  if(!hits.length){box.innerHTML='<p class="frBlank">'+(en()?'No match in the local place data.':'本地地名数据里没有找到。')+'</p>';return}
  for(const h of hits){const b=document.createElement('button');b.textContent=h.label;b.onclick=()=>goPlace(h.lon,h.lat);box.append(b)}
@@ -7893,7 +7970,7 @@ if(cvEl){
   const u=(x-X)/K,v=(y-Y)/K,ll=inverse(u,v);
   if(!ll){hov.hidden=true;return}
   const k=llIndex(ll[0],ll[1]),dom=k>=0?domOf(soil,k):-1,n=nearest(ll[0],ll[1]);
-  hov.textContent=coord(ll[0],ll[1],1)+(n?' · '+n.name+(n.country?', '+n.country:''):'')+' · '+(dom>=0?(en()?'led by ':'首位 ')+soilNames[dom]+' '+(soil[k+dom*nland]/2.5).toFixed(1)+'%':(en()?'ocean / no estimate':'海洋或无估算'));
+  hov.textContent=coord(ll[0],ll[1],1)+(n?' · '+(en()?(n.name+(n.country?', '+n.country:'')):(n.zhName?(n.zhName+(n.zhCountry?'，'+n.zhCountry:'')):n.zhCountry)):'')+' · '+(dom>=0?(en()?'led by ':'首位 ')+soilNames[dom]+' '+(soil[k+dom*nland]/2.5).toFixed(1)+'%':(en()?'ocean / no estimate':'海洋或无估算'));
   hov.hidden=false;
  });
  cvEl.addEventListener('pointerleave',()=>hov.hidden=true);
@@ -7911,7 +7988,7 @@ function abWords(){$('frSetA').textContent=en()?'Set as A':'设为 A 点';$('frC
 abWords();
 function abCol(title,lo,la){
  const k=llIndex(lo,la),n=nearest(lo,la);
- return '<div class="frCol"><h4>'+title+'</h4><p>'+(n?n.name+(n.country?', '+n.country:''):'')+'<br>'+coord(lo,la,1)+'</p><h5>'+(en()?'Topsoil':'表土')+'</h5>'+top3Html(soil,k)+'<h5>'+(en()?'Subsoil':'底土')+'</h5>'+top3Html(deep,k)+'</div>';
+ return '<div class="frCol"><h4>'+title+'</h4><p>'+(n?(en()?(n.name+(n.country?', '+n.country:'')):(n.zhName?(n.zhName+(n.zhCountry?'，'+n.zhCountry:'')):n.zhCountry)):'')+'<br>'+coord(lo,la,1)+'</p><h5>'+(en()?'Topsoil':'表土')+'</h5>'+top3Html(soil,k)+'<h5>'+(en()?'Subsoil':'底土')+'</h5>'+top3Html(deep,k)+'</div>';
 }
 $('frSetA').onclick=()=>{const ll=curLL();if(ll){abA=ll;abWords();$('frSetA').textContent=(en()?'A set ✓ ':'A 已设 ✓ ')+coord(ll[0],ll[1],1)}};
 $('frCompare').onclick=()=>{const ll=curLL();if(!ll||!abA)return;
@@ -7939,12 +8016,217 @@ function deepenUpdate(){
  if(deepen.innerHTML!==html)deepen.innerHTML=html;
  /* self-picked place name */
  const spot=window.__frSpot;if(window.__frSite<0&&spot){const n=nearest(spot[0],spot[1]);
-  if(n){const gp=$('gPlace'),want=n.name+(n.country?', '+n.country:'');
+  if(n){const gp=$('gPlace'),want=en()?(n.name+(n.country?', '+n.country:'')):(n.zhName?(n.zhName+(n.zhCountry?'，'+n.zhCountry:'')):n.zhCountry);
    if(gp&&gp.textContent!==want)gp.textContent=want;
    const gc=$('gCoords'),want2=coord(spot[0],spot[1],1)+' · '+(en()?'nearest settlement ':'最近居民点 ')+Math.round(n.km)+' km';
    if(gc&&gc.textContent!==want2)gc.textContent=want2;}}
 }
 setInterval(()=>{searchWords();abWords();samplePlace();deepenUpdate()},900);
+})();
+</script>
+<script>
+/* play3 v2 2026-12-24: geological twin (cosine, >2000km, top3) / guess-the-soil.
+   Entries only in search panel + left card bottom; result card in left info zone;
+   guess entry in theme row, question card in left info zone. */
+(function(){
+const $=id=>document.getElementById(id);
+const en=()=>!ch;
+const L=(zh,e)=>en()?e:zh;
+let places=null;
+fetch('assets/places.json').then(r=>r.json()).then(rows=>places=rows.filter(r=>r&&isFinite(r[2])&&isFinite(r[3]))).catch(()=>places=[]);
+function hav(lo1,la1,lo2,la2){const r=Math.PI/180,dla=(la2-la1)*r,dlo=(lo2-lo1)*r;
+ const a=Math.sin(dla/2)**2+Math.cos(la1*r)*Math.cos(la2*r)*Math.sin(dlo/2)**2;
+ return 12742*Math.asin(Math.min(1,Math.sqrt(a)))}
+function nearest(lo,la){if(!places||!places.length)return null;let best=null,bk=1e9;
+ for(const r of places){const km=hav(lo,la,r[2],r[3]);if(km<bk){bk=km;best=r}}
+ return{name:best[0],country:best[1]||'',zhName:best[4]||'',zhCountry:best[5]||'',lon:best[2],lat:best[3],km:bk}}
+function kOf(lo,la){try{const [u,v]=proj(lo,la),x=Math.max(0,Math.min(4095,Math.floor((u+1)*2048))),y=Math.max(0,Math.min(hh-1,Math.floor((v+AR)*2048)));return index(ww*y+x)}catch(e){return -1}}
+function comp(k){if(k<0||!soil||!soil[8*nland+k])return null;return Array.from({length:8},(_,j)=>soil[j*nland+k]/2.5)}
+function topOf(c,n){return c.map((p,j)=>({j,p})).sort((a,b)=>b.p-a.p).slice(0,n||3)}
+const trad=['瓷土白','暖褐泥','金褐片','绢云灰','青灰石绿','浅砂黄','砖红铝土','赭土红'];
+const tradEn=['porcelain white','warm brown mud','golden-brown flakes','sericite grey','blue-grey stone green','pale sand yellow','brick-red bauxite','ochre red'];
+function placeName(lo,la){const n=nearest(lo,la);if(!n)return coord(lo,la,1);return en()?(n.name+(n.country?', '+n.country:'')):(n.zhName?(n.zhName+(n.zhCountry?'，'+n.zhCountry:'')):n.zhCountry)}
+function bars(c){return c.map((p,j)=>'<div class="playBar"><span>'+soilNames[j]+'</span><i><b style="width:'+Math.min(100,p*2)+'%;background:'+soilColors[j]+'"></b></i><em>'+p.toFixed(1)+'%</em></div>').join('')}
+function interpret(c){
+ const s=j=>c[j];
+ if(s(0)+s(6)+s(7)>=45)return L('高岭石、三水铝石与铁氧化物占优——一般对应湿热强风化：雨水带走易溶成分，留下耐风化的残余矿物。','Kaolinite, gibbsite and iron oxides lead — typically intense humid weathering, where rain removes soluble parts and leaves resistant residues.');
+ if(s(3)+s(4)>=45)return L('伊利石与绿泥石占优——一般对应低温、较年轻的风化，母岩信号保存得更多。','Illite and chlorite lead — typically cooler, younger weathering with more parent-rock signal preserved.');
+ if(s(1)+s(2)>=30)return L('蒙皂石与蛭石较多——一般见于半干旱、干湿交替的环境，胀缩性黏土容易保存。','Smectite and vermiculite are prominent — typically semi-arid, seasonally wet-dry settings.');
+ if(s(5)>=25)return L('石英占比较高——石英耐磨耐风化，常在搬运与筛洗后相对富集。','Quartz is prominent — hard and weathering-resistant, it concentrates after transport and winnowing.');
+ return L('八组较均衡，没有单一组分压倒性占优，成因解读需结合当地气候与母岩，不宜单点断言。','The eight groups are fairly balanced; interpretation needs local climate and parent rock, not a single-point verdict.');
+}
+/* shared result/question card: left info zone */
+const panel=document.createElement('section');panel.id='playPanel';panel.hidden=true;
+panel.innerHTML='<button id="playClose" type="button" aria-label="Close">×</button><div id="playBody"></div>';
+document.body.append(panel);
+$('playClose').onclick=()=>{panel.hidden=true;guess.on=false;clearArc()};
+function show(html){$('playBody').innerHTML=html;panel.hidden=false}
+const arc=document.createElement('canvas');arc.id='playArc';arc.hidden=true;document.body.append(arc);
+function clearArc(){arc.hidden=true}
+function drawArc(a,b){
+ arc.width=innerWidth;arc.height=innerHeight;arc.hidden=false;const g=arc.getContext('2d');
+ try{const pa=GemAtlas.viewPos(a),pb=GemAtlas.viewPos(b);
+  g.strokeStyle='#f3cd8a';g.lineWidth=3;g.setLineDash([8,6]);g.beginPath();
+  g.moveTo(pa[0],pa[1]);g.quadraticCurveTo((pa[0]+pb[0])/2,Math.min(pa[1],pb[1])-140,pb[0],pb[1]);g.stroke();
+  for(const[p,col]of[[pa,'#ff8a5c'],[pb,'#7fe0b2']]){g.setLineDash([]);g.beginPath();g.arc(p[0],p[1],8,0,7);g.fillStyle=col;g.fill();g.strokeStyle='#0b1c28';g.stroke()}
+ }catch(e){}
+}
+/* ---------- geological twin ---------- */
+let twinBusy=false,twinData=null;
+function overview(lo,la){
+ const c0=comp(kOf(lo,la));
+ if(window.__frGo)window.__frGo(lo,la);
+ if(!c0&&(overview._t=(overview._t||0)+1)<=4){show('<h3>'+L('寻找土壤类比地','Mineral Twin')+'</h3><p>'+L('矿物数据加载中，稍候自动继续…','Mineral data loading; this will continue automatically…')+'</p>');setTimeout(()=>overview(lo,la),1500);return}
+ overview._t=0;
+ if(!c0){show('<h3>'+L('寻找土壤类比地','Mineral Twin')+'</h3><p>'+L('这里没有表土估算（海洋或缺测）。试试搜一座内陆城市，如北京、拉萨、杭州。缺测不填零。','No topsoil estimate here (ocean or gap). Try an inland city such as Beijing, Lhasa or Hangzhou. Gaps are never filled with zero.')+'</p>');return}
+ const t=topOf(c0,3);
+ show('<h3>'+L('起点概览','Starting point')+'</h3><p class="playBig">'+placeName(lo,la)+'</p><p>'+coord(lo,la,1)+'</p>'
+  +t.map(d=>'<div class="playRow"><i style="--ore:'+soilColors[d.j]+'"></i><span>'+soilNames[d.j]+' · 「'+(en()?tradEn[d.j]:trad[d.j])+'」</span><em>'+d.p.toFixed(1)+'%</em></div>').join('')
+  +'<p class="playNote">'+L('表土八组黏粒估算前三；传统矿彩名为对应示意。下一步在 2000 km 外用余弦相似度找成分最像的土。','Top three of eight topsoil clay estimates; pigment names are correspondences. Next: cosine similarity beyond 2000 km.')+'</p>'
+  +'<div class="playBtns"><button id="twinGo" type="button">'+L('开始寻找类比地','Find analogue')+'</button></div>');
+ $('twinGo').onclick=()=>searchTwin(lo,la,c0);
+}
+async function searchTwin(lo,la,c0){
+ if(twinBusy)return;twinBusy=true;clearArc();
+ show('<h3>'+L('正在找土壤类比地…','Searching for a soil analogue…')+'</h3><p id="twinProg">0%</p><p class="playNote">'+L('表土八组余弦相似度，过滤 2000 km 内邻近格网与缺测。','Cosine similarity over eight topsoil groups, excluding cells within 2000 km and gaps.')+'</p>');
+ const n0=Math.hypot(...c0),cands=[];let valid=0;
+ const rows=[];for(let la2=-58;la2<=76;la2+=0.5)rows.push(la2);
+ for(let ri=0;ri<rows.length;ri++){
+  const la2=rows[ri],step=0.5/Math.max(.35,Math.cos(la2*Math.PI/180));
+  for(let lo2=-180;lo2<180;lo2+=step){
+   if(Math.abs(la2-la)<19&&hav(lo,la,lo2,la2)<2000)continue;
+   const kk=kOf(lo2,la2);if(kk<0||!soil[8*nland+kk])continue;valid++;
+   let dot=0,n2=0;for(let j=0;j<8;j++){const v=soil[j*nland+kk]/2.5;dot+=v*c0[j];n2+=v*v}
+   const sim=dot/(n0*Math.sqrt(n2));
+   if(cands.length>=40&&sim<=cands[cands.length-1].sim)continue;const c=comp(kk);
+   if(cands.length<40||sim>cands[cands.length-1].sim){cands.push({lo:lo2,la:la2,c,sim});cands.sort((a,b)=>b.sim-a.sim);if(cands.length>40)cands.pop()}
+  }
+  if(ri%16===0){const p=$('twinProg');if(p)p.textContent=Math.round(ri/rows.length*100)+'%';
+   await new Promise(r=>setTimeout(r,0))}
+ }
+ twinBusy=false;
+ const top=[];
+ for(const c of cands){if(top.every(t=>hav(t.lo,t.la,c.lo,c.la)>500))top.push(c);if(top.length>=3)break}
+ if(!top.length){show('<h3>'+L('没找到','No match')+'</h3><p>'+L('2000 km 外没有可比格网，试试搜内陆城市。','No comparable cell beyond 2000 km — try an inland city.')+'</p>');return}
+ twinData={lo,la,c0,top,rank:0,valid};
+ renderTwin(true);
+}
+function renderTwin(fly){
+ const{lo,la,c0,top,rank,valid}=twinData,b=top[rank],sim=b.sim*100;
+ show('<h3>'+L('土壤类比地','Mineral Twin')+(rank?' · '+L('第','No.')+(rank+1)+L('名',''):'')+'</h3>'
+  +'<div class="playTwin"><div><h4>'+placeName(lo,la)+'</h4><p>'+coord(lo,la,1)+'</p></div>'
+  +'<div class="playSim"><b>'+sim.toFixed(2)+'%</b><small>'+L('余弦相似度','cosine similarity')+'</small></div>'
+  +'<div><h4>'+placeName(b.lo,b.la)+'</h4><p>'+coord(b.lo,b.la,1)+'<br>'+L('相距约','about')+' '+Math.round(hav(lo,la,b.lo,b.la)).toLocaleString()+' km</p></div></div>'
+  +'<div class="playBars"><div>'+bars(c0)+'</div><div>'+bars(b.c)+'</div></div>'
+  +'<p>'+interpret(c0)+'</p>'
+  +'<p class="playNote">'+L('在 0.5° 格网、','Searched ')+valid.toLocaleString()+L(' 个有效表土格中按余弦相似度排序，已过滤 2000 km 内与缺测；成分相像不等于成因相同。',' valid cells on a 0.5° grid by cosine similarity, excluding gaps and cells within 2000 km; similar composition does not prove the same origin.')+'</p>'
+  +'<div class="playBtns">'
+  +(rank<top.length-1?'<button id="twinNext" type="button">'+L('换下一个类比地（第'+(rank+2)+'名）','Next analogue (No.'+(rank+2)+')')+'</button>':'')
+  +'<button id="twinBack" type="button">'+L('飞回起点','Back to start')+'</button>'
+  +'<button id="twinSave" type="button">'+L('存成类比卡片','Save analogue card')+'</button></div>');
+ if(fly&&window.__frGo)window.__frGo(b.lo,b.la);
+ setTimeout(()=>drawArc([lo,la],[b.lo,b.la]),fly?1200:60);
+ const nx=$('twinNext');if(nx)nx.onclick=()=>{twinData.rank++;renderTwin(true)};
+ $('twinBack').onclick=()=>{clearArc();if(window.__frGo)window.__frGo(lo,la)};
+ $('twinSave').onclick=saveTwinCard;
+}
+function saveTwinCard(){
+ if(!twinData)return;const{lo,la,c0,top,rank}=twinData,b=top[rank],sim=b.sim*100;
+ const cv=document.createElement('canvas');cv.width=1400;cv.height=900;const g=cv.getContext('2d');
+ g.fillStyle='#0b1c28';g.fillRect(0,0,1400,900);g.strokeStyle='#c9a45c';g.lineWidth=3;g.strokeRect(28,28,1344,844);
+ g.fillStyle='#f3e9d2';g.textAlign='center';g.font='700 54px serif';
+ g.fillText(L('土壤类比卡片','Mineral Twin Card'),700,105);
+ g.font='32px sans-serif';
+ g.fillText(placeName(lo,la)+'  ↔  '+placeName(b.lo,b.la),700,175);
+ g.font='700 92px serif';g.fillStyle='#f3cd8a';g.fillText(sim.toFixed(2)+'%',700,300);
+ g.font='26px sans-serif';g.fillStyle='#f3e9d2';g.fillText(L('表土八组余弦相似度 · 相距约 ','cosine similarity · about ')+Math.round(hav(lo,la,b.lo,b.la)).toLocaleString()+' km',700,350);
+ const drawBars=(c,x)=>{c.forEach((p,j)=>{const y=410+j*46;
+   g.textAlign='left';g.font='24px sans-serif';g.fillStyle='#f3e9d2';g.fillText(soilNames[j],x,y);
+   g.fillStyle='#22384a';g.fillRect(x+150,y-16,300,20);g.fillStyle=soilColors[j];g.fillRect(x+150,y-16,Math.min(300,p*6),20);
+   g.fillStyle='#f3e9d2';g.fillText(p.toFixed(1)+'%',x+462,y)})};
+ drawBars(c0,90);drawBars(b.c,760);
+ g.textAlign='center';g.font='24px sans-serif';g.fillStyle='#cbbfa5';
+ g.fillText(interpret(c0).slice(0,64),700,812);
+ g.fillText(L('大地有色 Earth in Color · 表土黏粒估算，缺测不填零','Earth in Color · topsoil clay estimates'),700,850);
+ const a=document.createElement('a');a.download=L('土壤类比卡片.png','mineral-twin.png');a.href=cv.toDataURL('image/png');a.click();
+}
+/* entries: left card bottom + search panel only */
+const twinBtn=document.createElement('button');twinBtn.id='twinBtn';twinBtn.type='button';
+function twinWords(){twinBtn.textContent=L('寻找土壤类比地 →','Find a soil analogue →')}
+twinWords();setInterval(twinWords,1500);
+(function place(){const acts=$('gActs');if(acts&&twinBtn.parentNode!==acts)acts.append(twinBtn)})();
+twinBtn.onclick=()=>{const s=window.__frSpot;if(s)overview(s[0],s[1])};
+const presets=[[L('北京','Beijing'),116.4,39.9],[L('拉萨','Lhasa'),91.1,29.65],[L('杭州','Hangzhou'),120.15,30.25]];
+setInterval(()=>{
+ const sp=$('frSearch');if(!sp||$('twinSearchBtn'))return;
+ const b=document.createElement('button');b.id='twinSearchBtn';b.type='button';b.className='playPill';
+ b.textContent=L('寻找土壤类比地','Find a soil analogue');
+ b.onclick=()=>{sp.hidden=true;const s=window.__frSpot;if(s)overview(s[0],s[1])};
+ const tags=document.createElement('div');tags.id='twinTags';
+ tags.innerHTML='<small>'+L('示例：','Examples: ')+'</small>'+presets.map((p,i)=>'<button type="button" data-twin-tag="'+i+'">'+p[0]+'</button>').join('');
+ sp.append(b,tags);
+ tags.querySelectorAll('[data-twin-tag]').forEach(btn=>btn.onclick=()=>{sp.hidden=true;const p=presets[+btn.dataset.twinTag];overview(p[1],p[2])});
+ const inp=$('frInput');
+ if(inp)inp.addEventListener('input',()=>{tags.style.display=inp.value.trim()?'none':'flex'});
+},1000);
+/* ---------- guess the soil ---------- */
+const guess={on:false,round:0,score:0,target:null,awaiting:false};
+const gBtn=document.createElement('button');gBtn.id='guessSoilBtn';gBtn.type='button';
+function guessWords(){gBtn.textContent=L('由土寻源','Locate the soil')}
+guessWords();setInterval(guessWords,1500);
+(function place(){const m=$('mStart');if(m&&gBtn.parentNode!==m)m.append(gBtn)})();
+function randomTarget(){
+ for(let i=0;i<400;i++){const lo=Math.random()*360-180,la=Math.asin(Math.random()*1.7-.85)*180/Math.PI;
+  const c=comp(kOf(lo,la));if(c&&topOf(c,1)[0].p>=12)return{lo,la,c}}
+ return{lo:81,la:21,c:comp(kOf(81,21))};
+}
+function startRound(){
+ guess.target=randomTarget();guess.awaiting=true;clearArc();
+ const t=topOf(guess.target.c,3);
+ show('<h3>'+L('由土寻源','Locate the soil')+' · '+(guess.round+1)+' / 3</h3>'
+  +'<canvas id="guessTex" width="220" height="140"></canvas>'
+  +'<p>'+L('线索（表土黏粒估算前三）','Clues (top three topsoil clay estimates)')+'：</p>'
+  +t.map(d=>'<div class="playRow"><i style="--ore:'+soilColors[d.j]+'"></i><span>'+soilNames[d.j]+'</span><em>'+d.p.toFixed(1)+'%</em></div>').join('')
+  +'<p class="playNote">'+L('在地球上点选你判读的位置。纹理为岩彩示意，百分比为估算。','Select the location you infer from the clues. The texture is artistic; percentages are estimates.')+'</p>');
+ const tex=$('guessTex');
+ if(tex){const g=tex.getContext('2d');try{const p=pickPigment(...proj(guess.target.lo,guess.target.la));
+   if(p){const c=document.createElement('canvas');c.width=c.height=480;chipAt(p,c);g.drawImage(c,0,0,220,140)}
+   else throw 0}catch(e){g.fillStyle=soilColors[t[0].j];g.fillRect(0,0,220,140)}}
+}
+gBtn.onclick=()=>{guess.on=true;guess.round=0;guess.score=0;startRound()};
+let downAt=null;
+document.addEventListener('pointerdown',e=>downAt=[e.clientX,e.clientY],true);
+document.addEventListener('pointerup',e=>{
+  if(!guess.on||!guess.awaiting||!downAt)return;
+  if(e.target.closest&&e.target.closest('#playPanel,#side,#themeRow,button,input,select,a,#searchPanel'))return;
+  if(Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>6)return;
+  const before=window.__frSpot?window.__frSpot.join(','):'';let tries=0;
+  const iv=setInterval(()=>{tries++;const s=window.__frSpot;
+   if(!guess.awaiting){clearInterval(iv);return}
+   if(s&&(s.join(',')!==before||tries>=10)){clearInterval(iv);reveal(s)}},350);
+},true);
+function reveal(s){
+ guess.awaiting=false;const t=guess.target,km=hav(s[0],s[1],t.lo,t.la);
+ const pts=km<300?100:km<800?80:km<1500?60:km<3000?40:km<6000?20:5;
+ guess.score+=pts;
+ const gc=comp(kOf(s[0],s[1]));
+ let why;
+ if(!gc)why=L('所选位置没有表土估算（海洋或缺测），请选择有颜色的陆地。','The selected point has no topsoil estimate (ocean or gap); please choose coloured land.');
+ else{let bj=0;for(let j=1;j<8;j++)if(Math.abs(t.c[j]-gc[j])>Math.abs(t.c[bj]-gc[bj]))bj=j;
+  why=L('差别最大的是','Biggest difference: ')+soilNames[bj]+L('：真产地 ',' — true site ')+t.c[bj].toFixed(1)+'%'+L('，所选处 ',' vs selected point ')+gc[bj].toFixed(1)+'%。'
+   +L('一般规律上，矿物组合随风化与排水条件变化，拿它当线索而不是断言。','In general, mineral mixes shift with weathering and drainage — a clue, not a verdict.')}
+ drawArc([s[0],s[1]],[t.lo,t.la]);
+ const last=guess.round>=2;
+ show('<h3>'+(km<300?L('判读准确','Well located'):L('揭晓','Reveal'))+'</h3>'
+  +'<p class="playBig">'+placeName(t.lo,t.la)+'</p><p>'+coord(t.lo,t.la,1)+' · '+L('距所选位置约','about')+' '+Math.round(km).toLocaleString()+' km · +'+pts+L(' 分',' pts')+'</p>'
+  +'<p>'+why+'</p><p>'+L('总分','Score')+' '+guess.score+' / 300</p>'
+  +'<div class="playBtns">'+(last?'<button id="guessAgain" type="button">'+L('再判读一组','Another set')+'</button>'
+    :'<button id="guessNext" type="button">'+L('下一处','Next site')+'</button>')+'</div>');
+ const nx=$('guessNext');if(nx)nx.onclick=()=>{guess.round++;startRound()};
+ const ag=$('guessAgain');if(ag)ag.onclick=()=>{guess.round=0;guess.score=0;startRound()};
+ if(window.__frGo&&km>=300)setTimeout(()=>{if(guess.on)window.__frGo(t.lo,t.la)},600);
+}
+window.__play3={overview,startGuess:()=>gBtn.click(),guess};
 })();
 </script>
 </body></html>
