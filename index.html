@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.__build="2026.12.25-2";window.__earlyAssets={};for(const u of['assets/hue2.webp','assets/gemRelief.bin','assets/top2.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
+<script>window.__build="2026.12.25-3";window.__earlyAssets={};for(const u of['assets/hue2.webp','assets/gemRelief.bin','assets/top2.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
 <style>
@@ -1905,7 +1905,7 @@ body.cosmos #mineLegend{display:none!important}
 <div class="mapbuttons"><button id="mineToggle" type="button" class="petal" aria-pressed="false" title="矿区图层 Mines" aria-label="矿区图层 Mines" style="font-size:13px">⛏ 矿区</button><button id="foldUp" type="button" class="petal" title="切换到3D地球" aria-label="切换到3D地球">3D</button><button class="petal" id="plus" aria-label="放大" title="放大"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg><span class="tbWord">放大</span></button><button class="petal" id="minus" aria-label="缩小" title="缩小"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg><span class="tbWord">缩小</span></button><button class="petal" id="home" aria-label="回到世界" title="回到世界"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3 12h18"/></svg><span class="tbWord">回到世界</span></button><button class="petal" id="fsBtn" type="button" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="tbWord">全屏</span></button></div>
 <button id="zoomHome" type="button" hidden>回到世界视图</button><div id="caption" hidden></div>
 <div id="washBar" class="wash" hidden><label for="size">笔径</label><input type="range" id="size" min="22" max="235" value="112"><button id="undo">撤销</button><button id="clear">重画</button><button id="done">显出全图</button></div><div id="ring" hidden></div>
-<section id="redQuest" hidden aria-label="两种红探索"><button id="redQuestClose" type="button" aria-label="关闭主题卡 Close" style="display:flex!important;align-items:center;justify-content:center;position:absolute!important;top:8px!important;right:8px!important;width:36px;height:36px;font:700 24px/1 Arial;color:#fff6e3;background:#a94127;border:2px solid #7a2c18;border-radius:50%;z-index:999!important;cursor:pointer;box-shadow:0 2px 10px #071c294d">×</button><small id="rqTag"></small><p id="rqQ"></p><span id="rqSub"></span><div class="rqBtns"><button id="themeRed"></button><button id="themeLat"></button><button id="themeDepth"></button><button id="redQuestSkip"></button></div></section><section id="redCompare" hidden aria-live="polite"><button id="redCompareClose" aria-label="关闭对照">×</button><h3 id="rcTitle"></h3><p class="rcQ" id="rcQ"></p><div class="rcGrid" id="rcGrid"></div><div class="rcFoot" id="rcFoot"></div><button id="redSame"></button><button id="redCustom"></button></section><aside id="sample" hidden aria-label="当地矿物色签" aria-live="polite"><button aria-label="收起色签" class="close" id="hideSample">×</button><div class="en">LOCAL PALETTE</div><div id="coord"></div><div id="lens" hidden><button id="zoomHere"><canvas id="slice" width="240" height="240"></canvas></button><div><small id="brushKind"></small><b id="decal"></b><span id="mineral"></span><button id="collectNow"></button></div></div><div id="records"></div><div id="mixProof"></div><p id="pickNote"></p><button id="digHere"></button></aside>
+<section id="redQuest" hidden aria-label="两种红探索"><button id="redQuestClose" type="button" aria-label="关闭主题卡 Close" style="display:none;align-items:center;justify-content:center;position:absolute!important;top:8px!important;right:8px!important;width:36px;height:36px;font:700 24px/1 Arial;color:#fff6e3;background:#a94127;border:2px solid #7a2c18;border-radius:50%;z-index:999!important;cursor:pointer;box-shadow:0 2px 10px #071c294d">×</button><small id="rqTag"></small><p id="rqQ"></p><span id="rqSub"></span><div class="rqBtns"><button id="themeRed"></button><button id="themeLat"></button><button id="themeDepth"></button><button id="redQuestSkip"></button></div></section><section id="redCompare" hidden aria-live="polite"><button id="redCompareClose" aria-label="关闭对照">×</button><h3 id="rcTitle"></h3><p class="rcQ" id="rcQ"></p><div class="rcGrid" id="rcGrid"></div><div class="rcFoot" id="rcFoot"></div><button id="redSame"></button><button id="redCustom"></button></section><aside id="sample" hidden aria-label="当地矿物色签" aria-live="polite"><button aria-label="收起色签" class="close" id="hideSample">×</button><div class="en">LOCAL PALETTE</div><div id="coord"></div><div id="lens" hidden><button id="zoomHere"><canvas id="slice" width="240" height="240"></canvas></button><div><small id="brushKind"></small><b id="decal"></b><span id="mineral"></span><button id="collectNow"></button></div></div><div id="records"></div><div id="mixProof"></div><p id="pickNote"></p><button id="digHere"></button></aside>
 <button id="leave" class="petal" title="退出净览" aria-label="退出净览" hidden><svg viewBox="0 0 24 24"><path d="M3 9h6V3M21 9h-6V3M3 15h6v6M21 15h-6v6"/></svg></button>
 </main>
 <footer inert><section id="horizon" hidden aria-label="Soil horizons">
@@ -1921,7 +1921,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.25-2</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.25-3</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H2V17H8M12 3H18V17H12M10 1V19M12 8 17 3M12 12 17 7M12 16 17 11"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -8297,7 +8297,7 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
  // theme: only user toggle may open
  const tf=$('gThemeFold'); if(tf)tf.addEventListener('click',()=>{document.body.dataset.themeUser='1'},true);
  if(innerWidth>750){const gw=$('gemWorld');
-  const shut=()=>{if(document.body.dataset.themeUser!=='1'){gw&&gw.classList.remove('theme-open');tf&&tf.setAttribute('aria-expanded','false');const sp=tf&&tf.querySelector('span');if(sp)sp.textContent=en()?'Themes':'主题探索'}};
+  const shut=()=>{if(document.body.dataset.themeUser==='1'||!gw||!gw.classList.contains('theme-open'))return;gw.classList.remove('theme-open');if(tf&&tf.getAttribute('aria-expanded')!=='false')tf.setAttribute('aria-expanded','false');const sp=tf&&tf.querySelector('span'),tx=en()?'Themes':'主题探索';if(sp&&sp.textContent!==tx)sp.textContent=tx};
   shut();addEventListener('pageshow',shut);
   if(gw)new MutationObserver(shut).observe(gw,{attributes:true,attributeFilter:['class']});
  }
@@ -8334,14 +8334,17 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
 (function(){
  const card=document.getElementById('redQuest'),btn=document.getElementById('redQuestClose');
  if(!card||!btn)return;
- const mq=matchMedia('(min-width:751px)');
+ const mq=matchMedia('(min-width:751px)');let lastCss='';
  function sync(){
-  if(!mq.matches){if(btn.parentNode!==card)card.prepend(btn);btn.style.position='absolute';return}
+  if(!mq.matches){if(btn.parentNode!==card)card.prepend(btn);btn.style.position='absolute';btn.style.display='';lastCss='';return}
   if(btn.parentNode!==document.body)document.body.appendChild(btn);
-  const r=card.getBoundingClientRect(),show=!card.hidden&&r.width>0;
-  btn.style.cssText='display:'+(show?'flex':'none')+'!important;align-items:center;justify-content:center;position:fixed!important;top:'+(r.top+8)+'px!important;left:'+(r.right-44)+'px!important;width:36px;height:36px;font:700 24px/1 Arial;color:#fff6e3;background:#a94127;border:2px solid #7a2c18;border-radius:50%;z-index:9999!important;cursor:pointer;box-shadow:0 2px 10px #071c294d';
+  const r=card.getBoundingClientRect();
+  const show=!card.hidden&&r.width>0&&document.body.classList.contains('ready')&&!document.body.classList.contains('cosmos')&&getComputedStyle(card).opacity!=='0';
+  const css='display:'+(show?'flex':'none')+'!important;align-items:center;justify-content:center;position:fixed!important;top:'+(r.top+8)+'px!important;left:'+(r.right-44)+'px!important;width:36px;height:36px;font:700 24px/1 Arial;color:#fff6e3;background:#a94127;border:2px solid #7a2c18;border-radius:50%;z-index:9999!important;cursor:pointer;box-shadow:0 2px 10px #071c294d';
+  if(css!==lastCss){lastCss=css;btn.style.cssText=css}
  }
  new MutationObserver(sync).observe(card,{attributes:true,attributeFilter:['hidden','style','class']});
+ new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
  addEventListener('resize',sync);setInterval(sync,400);sync();
 })();
 </script>
