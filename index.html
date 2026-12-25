@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.__build="2026.12.25-12";window.__earlyAssets={};for(const u of['assets/hue2.webp','assets/gemRelief.bin','assets/top2.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
+<script>window.__build="2026.12.25-13";window.__earlyAssets={};for(const u of['assets/hue2.webp','assets/gemRelief.bin','assets/top2.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
 <style>
@@ -1923,7 +1923,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.25-12</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.25-13</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H2V17H8M12 3H18V17H12M10 1V19M12 8 17 3M12 12 17 7M12 16 17 11"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -3231,9 +3231,9 @@ function inspect(u,v){
  if(!ll||!ready||clean)return;
  let x=Math.floor((1+u)*2048),y=Math.floor((AR+v)*2048);
  if(x<0||x>=ww||y<0||y>=hh)return;let vi=index(ww*y+x);
- if(vi<0){loc=[u,v];if(!dataDone){$('coord').textContent=coord(...ll,1);$('sample').hidden=false;$('sample').classList.toggle('right',X+K*u<W*.5);$('lens').hidden=true;$('mixProof').hidden=true;$('digHere').hidden=true;$('records').innerHTML='<p role="status">'+tr('Mineral data is still loading — this is not ocean or missing data yet.','矿物数据仍在加载——现在还不能判断是海洋还是缺测。')+'</p>';$('pickNote').textContent=tr('Loading…','加载中…');queue();return}$('coord').textContent=coord(...ll,1);$('sample').hidden=false;$('sample').classList.toggle('right',X+K*u<W*.5);$('lens').hidden=true;$('mixProof').hidden=true;$('digHere').hidden=true;$('records').innerHTML='<p>'+tr('Ocean or no soil estimate here.','此处为海洋或无土壤估算。')+'</p>';$('pickNote').textContent='';queue();return}
- loc=[u,v];specimen(vi);let w=spectrumIndex(ww*y+x),hasE=dataDone&&w>=0&&em[w]>0,hasS=dataDone&&!!soil[vi+8*nland];if(!dataDone){$('coord').textContent=coord(...ll,1);$('sample').hidden=false;$('sample').classList.toggle('right',X+K*u<W*.5);$('lens').hidden=true;$('mixProof').hidden=true;$('digHere').hidden=true;$('records').innerHTML='<p role="status">'+tr('Mineral data is still loading — no estimate shown yet.','矿物数据仍在加载——暂不显示估算。')+'</p>';$('pickNote').textContent=tr('Loading…','加载中…');queue();return}
- $('coord').textContent=coord(...ll,1);if(!$('redQuest').hidden){redQuestOff=true;$('redQuest').hidden=true}$('sample').hidden=false;$('sample').classList.toggle('right',X+K*u<W*.5);
+ if(vi<0){loc=[u,v];if(!dataDone){$('coord').textContent=coord(...ll,1);$('sample').hidden=false;$('sample').classList.add('right');$('lens').hidden=true;$('mixProof').hidden=true;$('digHere').hidden=true;$('records').innerHTML='<p role="status">'+tr('Mineral data is still loading — this is not ocean or missing data yet.','矿物数据仍在加载——现在还不能判断是海洋还是缺测。')+'</p>';$('pickNote').textContent=tr('Loading…','加载中…');queue();return}$('coord').textContent=coord(...ll,1);$('sample').hidden=false;$('sample').classList.add('right');$('lens').hidden=true;$('mixProof').hidden=true;$('digHere').hidden=true;$('records').innerHTML='<p>'+tr('Ocean or no soil estimate here.','此处为海洋或无土壤估算。')+'</p>';$('pickNote').textContent='';queue();return}
+ loc=[u,v];specimen(vi);let w=spectrumIndex(ww*y+x),hasE=dataDone&&w>=0&&em[w]>0,hasS=dataDone&&!!soil[vi+8*nland];if(!dataDone){$('coord').textContent=coord(...ll,1);$('sample').hidden=false;$('sample').classList.add('right');$('lens').hidden=true;$('mixProof').hidden=true;$('digHere').hidden=true;$('records').innerHTML='<p role="status">'+tr('Mineral data is still loading — no estimate shown yet.','矿物数据仍在加载——暂不显示估算。')+'</p>';$('pickNote').textContent=tr('Loading…','加载中…');queue();return}
+ $('coord').textContent=coord(...ll,1);if(!$('redQuest').hidden){redQuestOff=true;$('redQuest').hidden=true}$('sample').hidden=false;$('sample').classList.add('right');
  const holder=$('records');holder.replaceChildren();
  for(let a=1;a<=2;a++){
   let div=document.createElement('div');div.className='break';holder.append(div);
@@ -8548,4 +8548,10 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
  new MutationObserver(place).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
+<style id="fix13-sample-fixed">
+@media(min-width:751px){
+ /* yang 2026-12-25: sample card fixed right, never swaps sides or jumps */
+ #sample,#sample.right{left:auto!important;right:3vw!important;top:96px!important;transform:none!important;max-height:calc(100dvh - 230px)!important}
+}
+</style>
 </body></html>
