@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.__build="2026.12.25-14";window.__earlyAssets={};for(const u of['assets/hue2.webp','assets/gemRelief.bin','assets/top2.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
+<script>window.__build="2026.12.25-15";window.__earlyAssets={};for(const u of['assets/hue2.webp','assets/gemRelief.bin','assets/top2.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
 <style>
@@ -1923,7 +1923,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.25-14</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.25-15</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H2V17H8M12 3H18V17H12M10 1V19M12 8 17 3M12 12 17 7M12 16 17 11"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -8558,4 +8558,34 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
  body:has(#sample.right:not([hidden])) #scale{right:var(--scaleRight,3vw)!important}
 }
 </style>
+<style id="fix15-sample-drag">
+#sample .en,#sample #coord{cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
+#sample.dragging{transition:none!important;box-shadow:0 14px 48px #071c2955}
+#sample .en::after{content:" ⠿";opacity:.45;letter-spacing:0}
+</style>
+<script id="fix15-sample-drag-js">
+(function(){
+ const sm=document.getElementById('sample');if(!sm)return;
+ const KEY='earthSamplePosV1';let pos=null;
+ try{pos=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+ function clamp(x,y){const r=sm.getBoundingClientRect();const w=r.width||340,h=Math.min(r.height||300,innerHeight-16);
+  return{x:Math.max(4,Math.min(x,Math.max(4,innerWidth-w-4))),y:Math.max(4,Math.min(y,Math.max(4,innerHeight-Math.min(h,120)-4)))}}
+ function apply(){if(!pos||sm.hidden)return;const c=clamp(pos.x,pos.y);pos=c;
+  sm.style.setProperty('left',c.x+'px','important');sm.style.setProperty('top',c.y+'px','important');
+  sm.style.setProperty('right','auto','important');sm.style.setProperty('bottom','auto','important');
+  sm.style.setProperty('transform','none','important');
+  if(innerWidth>750)sm.style.setProperty('max-height',Math.max(180,innerHeight-c.y-16)+'px','important');}
+ let drag=null;
+ function down(e){if(e.target.closest('button,a,input,select,textarea,details,summary'))return;
+  const r=sm.getBoundingClientRect();drag={id:e.pointerId,dx:e.clientX-r.left,dy:e.clientY-r.top};
+  sm.classList.add('dragging');try{sm.setPointerCapture(e.pointerId)}catch(err){}e.preventDefault()}
+ function move(e){if(!drag||e.pointerId!==drag.id)return;pos=clamp(e.clientX-drag.dx,e.clientY-drag.dy);apply();e.preventDefault()}
+ function up(e){if(!drag||e.pointerId!==drag.id)return;drag=null;sm.classList.remove('dragging');
+  try{localStorage.setItem(KEY,JSON.stringify(pos))}catch(err){}}
+ for(const sel of['.en','#coord']){const h=sm.querySelector(sel);if(h)h.addEventListener('pointerdown',down)}
+ sm.addEventListener('pointermove',move);sm.addEventListener('pointerup',up);sm.addEventListener('pointercancel',up);
+ new MutationObserver(()=>{if(!sm.hidden)requestAnimationFrame(apply)}).observe(sm,{attributes:true,attributeFilter:['hidden']});
+ addEventListener('resize',apply);apply();
+})();
+</script>
 </body></html>
