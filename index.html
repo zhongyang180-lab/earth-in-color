@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.__build="2026.12.25-6";window.__earlyAssets={};for(const u of['assets/hue2.webp','assets/gemRelief.bin','assets/top2.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
+<script>window.__build="2026.12.25-7";window.__earlyAssets={};for(const u of['assets/hue2.webp','assets/gemRelief.bin','assets/top2.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
 <style>
@@ -1921,7 +1921,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.25-6</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.25-7</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H2V17H8M12 3H18V17H12M10 1V19M12 8 17 3M12 12 17 7M12 16 17 11"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -2905,7 +2905,7 @@ function interfaceState(){
  for(let q of document.querySelectorAll('.pick'))q.setAttribute('aria-pressed',who===+q.dataset.a&&j===+q.dataset.b);
  $('places').hidden=j>=0||painting;$('caption').hidden=j<0||painting;
  if(j>=0){let [names,colors]=palettes[who];
- $('caption').innerHTML='<small>'+tiny[who]+'</small><h2>'+names[j]+'</h2><button id="restore">'+tr('Restore blend','恢复合色')+'</button><div class="quantLegend"><span>'+(who===1?'0%':tr('Relative low','相对弱'))+'</span><kbd style="background:linear-gradient(90deg,#212e40,'+colors[j]+')"></kbd><span>'+(who===1?Math.round(soilMax[j]/2)+'%':'')+'</span><span>'+(who===1?soilMax[j]+'%':tr('Relative high · not %','相对强 · 非百分比'))+'</span></div><div class="legendNote">'+(who===1?tr('Share of clay; right value is the display max where colour saturates.','黏粒占比；右端为显示上限，颜色在此饱和。'):tr('EMIT relative tone, 0.5° published-map scale. Not abundance %, not comparable across minerals; no observation ≠ zero.','EMIT 相对色阶，0.5°公开图刻度。非丰度百分比、不可跨矿物比较；无观测≠零。'))+'</div>';
+ $('caption').innerHTML='<small>'+tiny[who]+'</small><h2>'+names[j]+'</h2><button id="restore">'+tr('Restore blend','恢复合色')+'</button><div class="quantLegend"><span>'+(who===1?'0%':tr('Rel. low','相对弱'))+'</span><kbd style="background:linear-gradient(90deg,#212e40,'+colors[j]+')"></kbd><span>'+(who===1?Math.round(soilMax[j]/2)+'%':'')+'</span><span>'+(who===1?soilMax[j]+'%':tr('Rel. high · not %','相对强 · 非百分比'))+'</span></div><div class="legendNote">'+(who===1?tr('Share of clay; right value is the display max where colour saturates.','黏粒占比；右端为显示上限，颜色在此饱和。'):tr('EMIT relative tone, 0.5° published-map scale. Not abundance %, not comparable across minerals; no observation ≠ zero.','EMIT 相对色阶，0.5°公开图刻度。非丰度百分比、不可跨矿物比较；无观测≠零。'))+'</div>';
  $('restore').onclick=()=>choose(0,-1)}
  let tip=painting&&paintReveal?tr('Full map for reference — your brush and strokes are kept.','全图对照中，画笔与笔触都保留着。'):painting?tr('Brush over land to reveal its pigments. Save to keep your strokes.','在陆地拖动画笔显色，存画可保留当前笔触。'):tr('Pick a chip to isolate a mineral','点石片看单种矿物');
  if(!painting&&j>=0)tip=tr('Select the chip again to restore the blend','再点石片恢复合色');
@@ -8220,7 +8220,7 @@ function startRound(){
  const t=topOf(guess.target.c,3);
  show('<h3>'+L('由土寻源','Locate the soil')+' · '+(guess.round+1)+' / 3</h3>'
   +'<canvas id="guessTex" width="220" height="140"></canvas>'
-  +'<p>'+L('线索（表土黏粒估算前三）：','Clues (top three topsoil clay estimates)')+'：</p>'
+  +'<p>'+L('线索（表土黏粒估算前三）：','Clues (top three topsoil clay estimates):')+'</p>'
   +t.map(d=>'<div class="playRow"><i style="--ore:'+soilColors[d.j]+'"></i><span>'+soilNames[d.j]+'</span><em>'+d.p.toFixed(1)+'%</em></div>').join('')
   +'<p class="playNote">'+L('在地球上点选你判读的位置。纹理为岩彩示意，百分比为估算。','Select the location you infer from the clues. The texture is artistic; percentages are estimates.')+'</p>');
  const tex=$('guessTex');
@@ -8494,6 +8494,33 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
  }
  sweep(document.body);
  new MutationObserver(ms=>{if(busy)return;for(const m of ms){if(m.type==='characterData')sweep(m.target.parentNode);else m.addedNodes.forEach(n=>{if(n.nodeType===1)sweep(n);else if(n.nodeType===3)sweep(n.parentNode)})}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<style id="fix8">
+@media(min-width:751px){
+ /* P1 scale bar: right edge anchored to foldUp actual left edge (var set by fix8-js) */
+ #scale{right:var(--scaleRight,calc(3.15vw + 170px))!important;transition:right .25s}
+ body:has(#sample.right:not([hidden])) #scale{right:var(--scaleRight,calc(3vw + 372px))!important}
+ /* P1 EMIT legend: fit inside caption card at 1366/1920 */
+ #caption .quantLegend{gap:5px;font-size:10.5px;max-width:100%}
+ #caption .quantLegend kbd{min-width:40px}
+ #caption .quantLegend span{white-space:nowrap}
+ /* P2 caption avoids left sample panel */
+ body:has(#sample:not(.right):not([hidden])) #caption{left:calc(3vw + 356px)}
+}
+</style>
+<script id="fix8-js">
+(function(){
+ function place(){
+  if(innerWidth<=750)return;
+  const b=document.getElementById('foldUp');if(!b)return;
+  const r=b.getBoundingClientRect();if(!r.width)return;
+  document.documentElement.style.setProperty('--scaleRight',Math.max(8,innerWidth-r.left+12)+'px');
+ }
+ place();addEventListener('resize',place);setInterval(place,200);
+ const sm=document.getElementById('sample');
+ if(sm)new MutationObserver(()=>{place();setTimeout(place,280)}).observe(sm,{attributes:true,attributeFilter:['hidden','class']});
+ new MutationObserver(place).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 </body></html>
