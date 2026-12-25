@@ -1427,7 +1427,7 @@ body:not(.ready) :is(#light,#places,.mapbuttons,#caption,#redQuest){opacity:0!im
 #gemWorld.tour-off #gBar{display:none!important}
 #gTune{position:absolute;right:calc(3.15vw + 102px);bottom:150px;z-index:61;border:1px solid #e7b97888;border-radius:16px;padding:5px 13px;color:#ffe4b2;background:#08151daa;font:600 12.5px var(--sans);pointer-events:auto;cursor:pointer}
 #gReliefWhy{display:block;max-width:230px;font-size:11px;line-height:1.45;color:#d8c9a8}
-#aBack{position:fixed;top:180px;left:24px;z-index:220;border:1px solid #e7b978;border-radius:20px;padding:7px 16px;color:#21190e;background:#e7b978;font:700 13.5px var(--sans);pointer-events:auto;cursor:pointer;box-shadow:0 4px 16px #0007}
+#aBack{position:fixed;top:var(--aBackTop,180px);left:var(--aBackLeft,24px);z-index:220;border:1px solid #e7b978;border-radius:20px;padding:7px 16px;color:#21190e;background:#e7b978;font:700 13.5px var(--sans);pointer-events:auto;cursor:pointer;box-shadow:0 4px 16px #0007}
 @media(max-width:750px){#gemWorld #gSide .gMode,#gemWorld #gMoreBtn{min-width:78px;height:31px;padding:0 9px;font-size:11.5px}#gTune{left:2.2%;right:auto;top:43%;bottom:auto}#aBack{top:8.5%;left:4vw}}
 
 #gemWorld #mStart{position:fixed;left:var(--p);bottom:10.5%;z-index:6;max-width:min(36vw,520px);flex-wrap:wrap;background:#050f18a6;border:1px solid #e9d49a2b;border-radius:20px;padding:9px 12px;backdrop-filter:blur(8px)}
@@ -1921,7 +1921,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.25-3</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.25-4</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H2V17H8M12 3H18V17H12M10 1V19M12 8 17 3M12 12 17 7M12 16 17 11"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -4989,7 +4989,7 @@ function readWorld(){
 }
 function worldPanel(){
  document.querySelectorAll('body>#aBack').forEach(e=>e.remove());
- ensureStats();$('gWorld').innerHTML='<button id="aBack" type="button" style="position:fixed!important;top:180px!important;left:24px!important;z-index:220!important">'+L('← 返回地球','← Back to globe')+'</button><div id="aKicker">'+L('双层地球　/　全球换色','EARTH IN COLOR　/　GLOBAL REVEAL')+'</div><h2>'+L('同一片大地，两种答案','One Earth, two answers')+'</h2><div id="aLegend"></div><div id="aData">'+(paired>0?num(paired)+L(' 个有效图格　·　占比按图格统计',' paired pixels · shares by count'):L('此处暂无可比对的两层估算，地图留白不是数据损坏','No paired two-layer estimates available; blank areas are not broken data'))+'</div><div id="aControls"><label for="aDelta">'+L('单项差阈值','Cutoff')+' <b id="aThreshold"></b></label><input id="aDelta" type="range" min="1" max="30" step="1" value="'+threshold+'"><div id="aPlayback"><button id="aPlay"></button><input aria-label="'+L('换色进度','Reveal progress')+'" type="range" min="0" max="1000" id="aTime"><button id="aReverse">'+L('卷回','Refold')+'</button></div><button id="aThere">'+L('剥开此处 ↗','Peel here ↗')+'</button></div><div id="aLoc"></div>'
+ ensureStats();$('gWorld').innerHTML='<button id="aBack" type="button" style="position:fixed!important;top:var(--aBackTop,180px)!important;left:var(--aBackLeft,24px)!important;z-index:220!important">'+L('← 返回地球','← Back to globe')+'</button><div id="aKicker">'+L('双层地球　/　全球换色','EARTH IN COLOR　/　GLOBAL REVEAL')+'</div><h2>'+L('同一片大地，两种答案','One Earth, two answers')+'</h2><div id="aLegend"></div><div id="aData">'+(paired>0?num(paired)+L(' 个有效图格　·　占比按图格统计',' paired pixels · shares by count'):L('此处暂无可比对的两层估算，地图留白不是数据损坏','No paired two-layer estimates available; blank areas are not broken data'))+'</div><div id="aControls"><label for="aDelta">'+L('单项差阈值','Cutoff')+' <b id="aThreshold"></b></label><input id="aDelta" type="range" min="1" max="30" step="1" value="'+threshold+'"><div id="aPlayback"><button id="aPlay"></button><input aria-label="'+L('换色进度','Reveal progress')+'" type="range" min="0" max="1000" id="aTime"><button id="aReverse">'+L('卷回','Refold')+'</button></div><button id="aThere">'+L('剥开此处 ↗','Peel here ↗')+'</button></div><div id="aLoc"></div>'
  counts();document.body.appendChild($('aBack'));$('aBack').hidden=false;$('aBack').onclick=()=>setTool(0)
  $('aDelta').oninput=e=>{threshold=+e.target.value;counts();drawSoon()}
  $('aTime').oninput=e=>{playing=false;progress=+e.target.value/1000;timeline();drawSoon()}
@@ -7023,9 +7023,9 @@ function report(){
  for(let [title,data] of [[L('表土','Top'),soil],[L('底土','Sub'),deep]]){
   let j=dominant(data,k)
   const text=!window.__dataReady?L('数据加载中','Loading data'):j<0?L('暂无估算','No estimate'):soilNames[j]
-  rows.push('<div class="gline"><small>'+title+'</small><b><i style="--ore:'+(soilColors[j]||'#667078')+'"></i>'+text+'</b><em>'+(j<0?'—':(data[k+j*nland]/2.5).toFixed(1)+'%')+'</em></div>')
+  rows.push('<div class="gline"><small>'+title+'</small><b><i style="--ore:'+(soilColors[j]||'#667078')+'"></i>'+text+'</b><em>'+(!window.__dataReady?'…':j<0?'—':(data[k+j*nland]/2.5).toFixed(1)+'%')+'</em></div>')
  }
- $('gEvidence').innerHTML=rows.join('')+'<div class="gmore"><span>'+L('黏土里含量最高的一种（占比按黏粒算）','Most abundant in the clay fraction')+'</span><span>'+L('明细 ↗','Data ↗')+'</span></div>'
+ $('gEvidence').innerHTML=rows.join('')+'<div class="gmore"><span>'+(!window.__dataReady?L('矿物数据加载中，暂不判断海洋或缺测','Mineral data loading — no ocean or gap verdict yet'):L('黏土里含量最高的一种（占比按黏粒算）','Most abundant in the clay fraction'))+'</span><span>'+L('明细 ↗','Data ↗')+'</span></div>'
  const cue=[
  modeTiles&&z>3.7?L('点晶体读数　·　上表土，下底土','Select a tile · Top above, sub below'):L('岩彩合绘　·　放大进入地形','Composite · Zoom into terrain'),
  L('外层表土　·　内层底土','Outer topsoil  ·  Inner subsoil'),
@@ -7954,6 +7954,7 @@ function top3(arr,k){
  return [0,1,2,3,4,5,6,7].sort((a,b)=>arr[b*nland+k]-arr[a*nland+k]).slice(0,3).map(j=>({j,pct:arr[k+j*nland]/2.5})).filter(d=>d.pct>0);
 }
 function top3Html(arr,k){
+ if(!window.__dataReady)return '<p class="frBlank" role="status">'+(en()?'Mineral data loading — no verdict yet.':'矿物数据加载中，暂不判断。')+'</p>';
  const t=top3(arr,k);if(!t||!t.length)return '<p class="frBlank">'+(en()?'No estimate here — blank is normal, not broken data.':'此处无估算，留白是正常的，不是数据损坏。')+'</p>';
  return t.map(d=>'<div class="frRow"><i style="--ore:'+soilColors[d.j]+'"></i><span>'+soilNames[d.j]+'</span><em>'+d.pct.toFixed(1)+'%</em></div>').join('');
 }
@@ -8001,7 +8002,7 @@ if(cvEl){
   const u=(x-X)/K,v=(y-Y)/K,ll=inverse(u,v);
   if(!ll){hov.hidden=true;return}
   const k=llIndex(ll[0],ll[1]),dom=k>=0?domOf(soil,k):-1,n=nearest(ll[0],ll[1]);
-  hov.textContent=coord(ll[0],ll[1],1)+(n?' · '+(en()?(n.name+(n.country?', '+n.country:'')):(n.zhName?(n.zhName+(n.zhCountry?'，'+n.zhCountry:'')):n.zhCountry)):'')+' · '+(dom>=0?(en()?'led by ':'首位 ')+soilNames[dom]+' '+(soil[k+dom*nland]/2.5).toFixed(1)+'%':(en()?'ocean / no estimate':'海洋或无估算'));
+  hov.textContent=coord(ll[0],ll[1],1)+(n?' · '+(en()?(n.name+(n.country?', '+n.country:'')):(n.zhName?(n.zhName+(n.zhCountry?'，'+n.zhCountry:'')):n.zhCountry)):'')+' · '+(!window.__dataReady?(en()?'mineral data loading':'矿物数据加载中'):dom>=0?(en()?'led by ':'首位 ')+soilNames[dom]+' '+(soil[k+dom*nland]/2.5).toFixed(1)+'%':(en()?'ocean / no estimate':'海洋或无估算'));
   hov.hidden=false;
  });
  cvEl.addEventListener('pointerleave',()=>hov.hidden=true);
@@ -8037,9 +8038,11 @@ const deepen=document.createElement('div');deepen.id='gDeepen';
 const gActs=$('gActs');if(gActs)gActs.after(deepen);
 function deepenUpdate(){
  const gw=$('gemWorld');if(!gw||gw.hidden||gw.classList.contains('mountain-view'))return;
- const k=window.__frK,t=top3(soil,k);
+ const k=window.__frK,t=window.__dataReady?top3(soil,k):null;
  let html='';
- if(t&&t.length){
+ if(!window.__dataReady){
+  html='<p class="frBlank" role="status">'+(en()?'Mineral data is still loading — this sample is not judged ocean or missing yet.':'矿物数据仍在加载——暂不判断此处是海洋还是缺测。')+'</p>'
+ }else if(t&&t.length){
   html='<div class="frTop">'+t.map(d=>'<span><i style="--ore:'+soilColors[d.j]+'"></i>'+soilNames[d.j]+' '+d.pct.toFixed(1)+'%</span>').join('')+'</div>';
   html+='<p class="frWhy">'+(en()?'Colour is led by '+soilNames[t[0].j].toLowerCase()+' in the topsoil clay estimate; shading also comes from terrain and light, so this is a data cue, not a soil photograph.':'颜色主要由表土黏粒估算中首位的'+soilNames[t[0].j]+'决定，明暗还来自地形与光影，所以这是数据提示，不是土壤原色照片。')+'</p>'
  }else html='<p class="frBlank">'+(en()?'Ocean or no paired estimate here — blank is normal.':'此处为海洋或无配对估算，留白是正常的。')+'</p>';
@@ -8219,10 +8222,12 @@ function startRound(){
   +'<p>'+L('线索（表土黏粒估算前三）','Clues (top three topsoil clay estimates)')+'：</p>'
   +t.map(d=>'<div class="playRow"><i style="--ore:'+soilColors[d.j]+'"></i><span>'+soilNames[d.j]+'</span><em>'+d.p.toFixed(1)+'%</em></div>').join('')
   +'<p class="playNote">'+L('在地球上点选你判读的位置。纹理为岩彩示意，百分比为估算。','Select the location you infer from the clues. The texture is artistic; percentages are estimates.')+'</p>');
- guess.clueHtml=$('playBody').innerHTML;const tex=$('guessTex');
+ const tex=$('guessTex');
  if(tex){const g=tex.getContext('2d');try{const p=pickPigment(...proj(guess.target.lo,guess.target.la));
    if(p){const c=document.createElement('canvas');c.width=c.height=480;chipAt(p,c);g.drawImage(c,0,0,220,140)}
    else throw 0}catch(e){g.fillStyle=soilColors[t[0].j];g.fillRect(0,0,220,140)}}
+ guess.clueHtml=$('playBody').innerHTML;
+ try{const url=tex?tex.toDataURL():'';if(url)guess.clueHtml=guess.clueHtml.replace(/<canvas id="guessTex"[^>]*><\/canvas>/,'<img id="guessTex" alt="" src="'+url+'">')}catch(e){}
 }
 gBtn.onclick=()=>{guess.on=true;guess.round=0;guess.score=0;if(window.__pauseSpin)window.__pauseSpin();startRound()};
 let downAt=null;
@@ -8272,7 +8277,7 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
  header .en{max-width:300px;white-space:normal}
  nav{margin-left:24px;margin-right:24px}
  .gbrand em{font-size:9px;letter-spacing:.12em;white-space:nowrap}
- #aBack{position:fixed!important;top:180px!important;left:24px!important;z-index:220!important}
+ #aBack{position:fixed!important;top:var(--aBackTop,180px)!important;left:var(--aBackLeft,24px)!important;z-index:220!important}
  #redQuest{padding-right:54px!important}
  #redQuestClose{display:flex!important;align-items:center;justify-content:center;position:absolute!important;top:8px!important;right:8px!important;float:none!important;margin:0!important;width:34px;height:34px;z-index:99!important}
  #gemWorld:not(.theme-open) #mStart,body:not([data-theme-user="1"]) #gemWorld #mStart{display:none!important}
@@ -8339,13 +8344,47 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
   if(!mq.matches){if(btn.parentNode!==card)card.prepend(btn);btn.style.position='absolute';btn.style.display='';lastCss='';return}
   if(btn.parentNode!==document.body)document.body.appendChild(btn);
   const r=card.getBoundingClientRect();
-  const show=!card.hidden&&r.width>0&&document.body.classList.contains('ready')&&!document.body.classList.contains('cosmos')&&getComputedStyle(card).opacity!=='0';
+  const show=!card.hidden&&r.width>0&&document.body.classList.contains('ready')&&!document.body.classList.contains('cosmos')&&!document.getElementById('flatWait')&&getComputedStyle(card).opacity!=='0';
   const css='display:'+(show?'flex':'none')+'!important;align-items:center;justify-content:center;position:fixed!important;top:'+(r.top+8)+'px!important;left:'+(r.right-44)+'px!important;width:36px;height:36px;font:700 24px/1 Arial;color:#fff6e3;background:#a94127;border:2px solid #7a2c18;border-radius:50%;z-index:9999!important;cursor:pointer;box-shadow:0 2px 10px #071c294d';
   if(css!==lastCss){lastCss=css;btn.style.cssText=css}
  }
  new MutationObserver(sync).observe(card,{attributes:true,attributeFilter:['hidden','style','class']});
  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+ new MutationObserver(sync).observe(document.body,{childList:true});
  addEventListener('resize',sync);setInterval(sync,400);sync();
 })();
 </script>
+
+<style id="fix5-1366">
+/* fix5 2026-12-25 build-4: 1366x768 desktop only, mobile untouched */
+@media(min-width:751px){
+ :root{--aBackTop:92px;--aBackLeft:calc(4.25vw + var(--sal,0px))}
+ /* P1-5 theme row: tighten so English fits 1366 without horizontal scroll */
+ #gemWorld.theme-open #mStart{gap:5px;max-width:calc(100vw - var(--p,3.15vw) - 330px)}
+ #gemWorld.theme-open #mStart button{padding:0 10px;font-size:12.5px;letter-spacing:0}
+ #gemWorld.english.theme-open #mStart button{padding:0 8px;font-size:11.5px}
+ #gemWorld.english.theme-open #mStart button svg{display:none}
+ /* P2-8 footer guide single line, build never wraps, proj line yields at <=1500 */
+ #guide{flex-wrap:nowrap}
+ #buildVer{white-space:nowrap;flex:0 0 auto}
+ #guide button{white-space:nowrap;flex:0 0 auto}
+ #hintText{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media(min-width:751px) and (max-width:1500px){
+ #projLine{display:none}
+ /* P1-7 2D hover hint above footer, inside map safe area */
+ body:not(.cosmos) #frHover{bottom:150px}
+}
+@media(min-width:751px) and (max-height:850px){
+ /* P0-3 left info column reserves bottom theme-bar height, deepen scrolls internally */
+ #gemWorld #gemIntro{top:13%;max-height:calc(100dvh - 186px);overflow-y:auto;scrollbar-width:thin;padding-right:6px;box-sizing:border-box}
+ #gemWorld #gemIntro::-webkit-scrollbar{width:4px}
+ #gemWorld #gLead{margin-top:1.4vh}
+ #scienceLine{margin-top:6px;font-size:12px;line-height:1.45}
+ #gemWorld #gStudy{margin-top:2vh}
+ #gemWorld #gActs{margin-top:1.2vh}
+ #gDeepen{max-height:13dvh;overflow-y:auto;scrollbar-width:thin;padding-right:4px;margin-top:.8vh}
+ #gemWorld.theme-open #gDeepen{max-height:11dvh}
+}
+</style>
 </body></html>
