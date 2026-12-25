@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.__build="2026.12.25-7";window.__earlyAssets={};for(const u of['assets/hue2.webp','assets/gemRelief.bin','assets/top2.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
+<script>window.__build="2026.12.25-8";window.__earlyAssets={};for(const u of['assets/hue2.webp','assets/gemRelief.bin','assets/top2.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
 <style>
@@ -1676,7 +1676,7 @@ footer{padding-bottom:calc(10px + var(--sab))}
 #frResults button:hover{background:#e7b978;color:#21190e}
 #frHover{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:210;pointer-events:none;background:#08151dd9;color:#fff4d4;border:1px solid #e9d49a44;border-radius:14px;padding:6px 12px;font:12px var(--sans);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 #samplePlace{font-size:12px;opacity:.85;margin:2px 0 6px}
-#frABBar{display:flex;gap:8px;margin-top:8px}
+#frABBar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#frABStatus{flex:1 0 100%;margin:0;font-size:11.5px;opacity:.85}
 #frABBar button{flex:1;border:1px solid #b98d4f88;border-radius:14px;padding:6px 8px;background:#fff8;color:inherit;font:600 12px var(--sans);cursor:pointer}
 #frABBar button:disabled{opacity:.45;cursor:default}
 #frAB{position:fixed;left:16px;bottom:16px;z-index:230;width:min(520px,94vw);max-height:82vh;overflow:auto;background:#08151df5;color:#fff4d4;border:1px solid #e9d49a55;border-radius:18px;padding:14px 16px;backdrop-filter:blur(10px)}
@@ -1921,7 +1921,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.25-7</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.25-8</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H2V17H8M12 3H18V17H12M10 1V19M12 8 17 3M12 12 17 7M12 16 17 11"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -8010,29 +8010,39 @@ if(cvEl){
 }
 /* --- 2D sample place line + A/B --- */
 const sample=$('sample');
-let abA=null;
+let abA=null,abB=null;
 const abBar=document.createElement('div');abBar.id='frABBar';
-abBar.innerHTML='<button id="frSetA" type="button"></button><button id="frCompare" type="button"></button>';
+abBar.innerHTML='<p id="frABStatus" role="status"></p><button id="frSetA" type="button"></button><button id="frCompare" type="button"></button>';
 const abPanel=document.createElement('div');abPanel.id='frAB';abPanel.hidden=true;
 document.body.append(abPanel);
 if(sample)sample.append(abBar);
 function curLL(){try{return loc?inverse(loc[0],loc[1]):null}catch(e){return null}}
-function abWords(){$('frSetA').textContent=en()?'Set as A':'设为 A 点';$('frCompare').textContent=en()?'Compare with A':'与 A 对比';$('frCompare').disabled=!abA}
+const abSame=ll=>!!(ll&&abA&&Math.abs(ll[0]-abA[0])<.05&&Math.abs(ll[1]-abA[1])<.05);
+function abWords(){const ll=curLL(),same=abSame(ll);
+ $('frSetA').textContent=abA?(same?(en()?'A set ✓':'A 已设 ✓'):(en()?'Replace A with here':'换为 A 点')):(en()?'Set as A':'设为 A 点');
+ $('frCompare').textContent=en()?'Compare with A':'与 A 对比';
+ $('frCompare').disabled=!abA||same;
+ $('frCompare').title=!abA?(en()?'Set A first':'先设 A 点'):same?(en()?'This is A — pick another place':'已是 A 点，换个地点再对比'):'';
+ $('frABStatus').textContent=!abA?(en()?'Set this place as A, then pick another place to compare.':'先把此处设为 A 点，再选另一地点对比。')
+  :same?(en()?'A: ':'A：')+coord(abA[0],abA[1],1)+(en()?' · pick another place, then compare.':' · 再选另一地点，点与 A 对比。')
+  :(en()?'A: ':'A：')+coord(abA[0],abA[1],1)+(en()?' · current place becomes B.':' · 当前地点将作为 B 点。');}
 abWords();
 function abCol(title,lo,la){
  const k=llIndex(lo,la),n=nearest(lo,la);
  return '<div class="frCol"><h4>'+title+'</h4><p>'+(n?(en()?(n.name+(n.country?', '+n.country:'')):(n.zhName?(n.zhName+(n.zhCountry?'，'+n.zhCountry:'')):n.zhCountry)):'')+'<br>'+coord(lo,la,1)+'</p><h5>'+(en()?'Topsoil':'表土')+'</h5>'+top3Html(soil,k)+'<h5>'+(en()?'Subsoil':'底土')+'</h5>'+top3Html(deep,k)+'</div>';
 }
-$('frSetA').onclick=()=>{const ll=curLL();if(ll){abA=ll;abWords();$('frSetA').textContent=(en()?'A set ✓ ':'A 已设 ✓ ')+coord(ll[0],ll[1],1)}};
-$('frCompare').onclick=()=>{const ll=curLL();if(!ll||!abA)return;
- abPanel.innerHTML='<button id="frABClose" type="button" aria-label="Close">×</button><h3>'+(en()?'A / B comparison':'A / B 两点对比')+'</h3><div class="frGrid">'+abCol('A',abA[0],abA[1])+abCol('B',ll[0],ll[1])+'</div><p class="frBlank">'+(en()?'Estimated clay shares; missing layers are stated, never filled with zero.':'黏粒估算占比；缺测层明说，绝不填零。')+'</p>';
- abPanel.hidden=false;$('frABClose').onclick=()=>abPanel.hidden=true};
+function renderAB(ll){abB=ll.slice();
+ abPanel.innerHTML='<button id="frABClose" type="button" aria-label="Close">×</button><h3>'+(en()?'A / B comparison':'A / B 两点对比')+'</h3><div class="frGrid">'+abCol('A',abA[0],abA[1])+abCol('B',abB[0],abB[1])+'</div><p class="frBlank">'+(en()?'Estimated clay shares; missing layers are stated, never filled with zero.':'黏粒估算占比；缺测层明说，绝不填零。')+'</p>';
+ abPanel.hidden=false;$('frABClose').onclick=()=>abPanel.hidden=true}
+$('frSetA').onclick=()=>{const ll=curLL();if(!ll)return;abA=ll.slice();abPanel.hidden=true;abB=null;abWords()};
+$('frCompare').onclick=()=>{const ll=curLL();if(!ll||!abA||abSame(ll)){abWords();return}renderAB(ll)};
 function samplePlace(){
  if(!sample||sample.hidden)return;
  const ll=curLL();if(!ll)return;
  let el=$('samplePlace');
  if(!el){el=document.createElement('div');el.id='samplePlace';$('coord').after(el)}
  const t=placeText(ll[0],ll[1]);if(el.textContent!==t)el.textContent=t;
+ if(!abPanel.hidden&&abA&&!abSame(ll)&&(!abB||Math.abs(ll[0]-abB[0])>.001||Math.abs(ll[1]-abB[1])>.001))renderAB(ll);
 }
 /* --- 3D left card deepen + legend --- */
 const deepen=document.createElement('div');deepen.id='gDeepen';
