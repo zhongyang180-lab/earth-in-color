@@ -1682,6 +1682,8 @@ footer{padding-bottom:calc(10px + var(--sab))}
 #frAB{position:fixed;left:16px;bottom:16px;z-index:230;width:min(520px,94vw);max-height:82vh;overflow:auto;background:#08151df5;color:#fff4d4;border:1px solid #e9d49a55;border-radius:18px;padding:14px 16px;backdrop-filter:blur(10px)}
 #frAB h3{margin:0 24px 8px 0;font-size:15px}
 #frABClose{position:absolute;top:8px;right:10px;border:0;background:none;color:#ffe4b2;font-size:20px;cursor:pointer}
+.frABMark{position:fixed;z-index:35;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 13px var(--sans);color:#fff8dc;border:2px solid #fff6d2;box-shadow:0 2px 8px #071c2966;pointer-events:none}
+.frABMark.a{background:#b8860b}.frABMark.b{background:#0f766e}
 .frGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .frCol h4{margin:0 0 4px}.frCol h5{margin:8px 0 4px;opacity:.8}.frCol p{margin:0;font-size:12px;opacity:.9}
 .frRow{display:flex;align-items:center;gap:7px;font-size:12.5px;padding:2px 0}
@@ -8016,6 +8018,19 @@ abBar.innerHTML='<p id="frABStatus" role="status"></p><button id="frSetA" type="
 const abPanel=document.createElement('div');abPanel.id='frAB';abPanel.hidden=true;
 document.body.append(abPanel);
 if(sample)sample.append(abBar);
+const abMarkA=document.createElement('div');abMarkA.className='frABMark a';abMarkA.textContent='A';abMarkA.hidden=true;
+const abMarkB=document.createElement('div');abMarkB.className='frABMark b';abMarkB.textContent='B';abMarkB.hidden=true;
+document.body.append(abMarkA,abMarkB);
+let abMarkRun=false;
+function abMarks(){if(abMarkRun)return;abMarkRun=true;
+ const step=()=>{const gw=$('gemWorld'),flat=!gw||gw.hidden;
+ const put=(el,ll,show)=>{if(!show||!ll||!flat){el.hidden=true;return}
+  try{const [u,v]=proj(ll[0],ll[1]),x=X+K*u,y=Y+K*v;
+   if(x<-20||y<-20||x>innerWidth+20||y>innerHeight+20){el.hidden=true;return}
+   el.hidden=false;el.style.left=x+'px';el.style.top=y+'px'}catch(e){el.hidden=true}};
+ put(abMarkA,abA,!!abA);put(abMarkB,abB,!abPanel.hidden&&!!abB);
+ if(abA)requestAnimationFrame(step);else abMarkRun=false};
+ step()}
 function curLL(){try{return loc?inverse(loc[0],loc[1]):null}catch(e){return null}}
 const abSame=ll=>!!(ll&&abA&&Math.abs(ll[0]-abA[0])<.05&&Math.abs(ll[1]-abA[1])<.05);
 function abWords(){const ll=curLL(),same=abSame(ll);
@@ -8033,8 +8048,8 @@ function abCol(title,lo,la){
 }
 function renderAB(ll){abB=ll.slice();
  abPanel.innerHTML='<button id="frABClose" type="button" aria-label="Close">×</button><h3>'+(en()?'A / B comparison':'A / B 两点对比')+'</h3><div class="frGrid">'+abCol('A',abA[0],abA[1])+abCol('B',abB[0],abB[1])+'</div><p class="frBlank">'+(en()?'Estimated clay shares; missing layers are stated, never filled with zero.':'黏粒估算占比；缺测层明说，绝不填零。')+'</p>';
- abPanel.hidden=false;$('frABClose').onclick=()=>abPanel.hidden=true}
-$('frSetA').onclick=()=>{const ll=curLL();if(!ll)return;abA=ll.slice();abPanel.hidden=true;abB=null;abWords()};
+ abPanel.hidden=false;$('frABClose').onclick=()=>{abPanel.hidden=true;abMarks()};abMarks()}
+$('frSetA').onclick=()=>{const ll=curLL();if(!ll)return;abA=ll.slice();abPanel.hidden=true;abB=null;abWords();abMarks()};
 $('frCompare').onclick=()=>{const ll=curLL();if(!ll||!abA||abSame(ll)){abWords();return}renderAB(ll)};
 function samplePlace(){
  if(!sample||sample.hidden)return;
