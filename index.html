@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.__earlyAssets={};for(const u of['assets/hue2.webp','assets/gemRelief.bin','assets/top2.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
+<script>window.__build="2026.12.25-2";window.__earlyAssets={};for(const u of['assets/hue2.webp','assets/gemRelief.bin','assets/top2.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
 <style>
@@ -1789,7 +1789,7 @@ html[lang="en"] .mapbuttons #frSearchBtn{width:122px;min-width:122px}
 /* theme-dock 2026-12-24: bottom row aligned with collapse button */
 #gemWorld #gSide #frSearchBtn,body .mapbuttons #frSearchBtn{line-height:1}
 @media(min-width:751px){
-#gemWorld.theme-open #mStart{position:fixed;left:calc(var(--p,3.15vw) + var(--sal,0px) + 138px);bottom:calc(3% + var(--sab,0px));width:auto;max-width:calc(100vw - var(--p,3.15vw) - 330px);flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;align-items:center;gap:7px;background:none;border:0;padding:0;margin:0;backdrop-filter:none;z-index:62}
+#gemWorld.theme-open #mStart{position:fixed;left:calc(var(--p,3.15vw) + var(--sal,0px) + 138px);bottom:calc(3% + var(--sab,0px));width:auto;max-width:calc(100vw - var(--p,3.15vw) - 390px);flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;align-items:center;gap:7px;background:none;border:0;padding:0;margin:0;backdrop-filter:none;z-index:62}
 #gemWorld.theme-open #mStart::-webkit-scrollbar{display:none}
 #gemWorld.theme-open #mStart button{flex:0 0 auto}
 }
@@ -1921,7 +1921,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.25-2</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H2V17H8M12 3H18V17H12M10 1V19M12 8 17 3M12 12 17 7M12 16 17 11"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -1970,7 +1970,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
 </section>
 <div id="gemHeader">
- <div class="gbrand"><svg viewBox="0 0 50 52" aria-hidden="true"><path d="M25 1 47 13V39L25 51 3 39V13ZM3 13 25 26 47 13M25 26V51M14 7 36 20V45M14 45V20L36 7M3 39 14 33M36 33 47 39"/></svg><span id="gBrand">大地有色</span><i></i><em>A GLOBAL ATLAS OF MINERAL COLOURS</em></div>
+ <div class="gbrand"><svg viewBox="0 0 50 52" aria-hidden="true"><path d="M25 1 47 13V39L25 51 3 39V13ZM3 13 25 26 47 13M25 26V51M14 7 36 20V45M14 45V20L36 7M3 39 14 33M36 33 47 39"/></svg><span id="gBrand">大地有色</span><i></i><em>A GLOBAL MINERAL ATLAS</em></div>
  <div class="gtools">
 <button id="gArchive"><svg viewBox="0 0 24 24"><path d="M3 6H21V21H3ZM2 2H22V6H2ZM9 10H15"/></svg><span></span><b id="gCount">0</b></button>
 <button id="gFlat" title="切换到2D平面图" aria-label="切换到2D平面图"><span>2D</span><small>平面图册</small></button><button id="gGuide"><svg viewBox="0 0 24 24"><path d="M12 6Q6 2 2 5V20Q7 17 12 21Q17 17 22 20V5Q17 2 12 6V21"/></svg><span>读图</span></button><button id="gCapture"><svg viewBox="0 0 24 24"><path d="M3 7H7L9 4H15L17 7H21V20H3Z"/><circle cx="12" cy="13" r="4"/></svg><span>存画</span></button><button id="gFocus"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></svg><span>净览</span></button><button id="gMines" type="button" aria-pressed="false" title="矿区图层 Mines" aria-label="矿区图层 Mines">⛏<span>矿区</span></button><button id="gToolsFold" type="button" aria-expanded="false"><span>工具</span></button><button id="gLang">EN</button></div>
@@ -2870,7 +2870,7 @@ function translatePage(){
  document.documentElement.lang=ch?'zh-CN':'en';
  document.title=tr('Earth in Color · Seeing Earth Through Its Minerals','大地有色 · 从矿物组成重新看地球');
  document.querySelector('h1').textContent=tr('Earth in Color','大地有色');
- document.querySelector('header .en').textContent=tr('A GLOBAL ATLAS OF MINERAL COLOURS','从矿物组成重新看地球');
+ document.querySelector('header .en').textContent=tr('A GLOBAL MINERAL ATLAS','从矿物组成重新看地球');
  document.querySelector('nav').setAttribute('aria-label',tr('Map layers','颜料来源'));
  const set=(id,s)=>{$(id).textContent=s},label=(id,s)=>{$(id).title=s;$(id).setAttribute('aria-label',s)};
  soilNames.splice(0,8,...(ch?soilCN:soilEN));emitNames.splice(0,10,...(ch?emCN:emEN));
@@ -8267,6 +8267,7 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
 @media(min-width:751px){
  #sample{width:340px;min-width:320px;max-width:360px;max-height:calc(100dvh - 150px);overflow-y:auto;z-index:95;box-sizing:border-box}
  body:has(#sample.right:not([hidden])) .mapbuttons{right:calc(3vw + 356px)!important;transition:right .25s}
+ #sample{z-index:40}
  body:has(#sample:not(.right):not([hidden])) .mapbuttons{transition:right .25s}
  header .en{max-width:300px;white-space:normal}
  nav{margin-left:24px;margin-right:24px}
