@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.__build="2026.12.25-15";window.__earlyAssets={};for(const u of['assets/hue2.webp','assets/gemRelief.bin','assets/top2.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
+<script>window.__build="2026.12.25-17";window.__earlyAssets={};for(const u of['assets/hue2.webp','assets/gemRelief.bin','assets/top2.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
 <style>
@@ -1923,7 +1923,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.25-15</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.25-17</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H2V17H8M12 3H18V17H12M10 1V19M12 8 17 3M12 12 17 7M12 16 17 11"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -8026,7 +8026,7 @@ function abMarks(){if(abMarkRun)return;abMarkRun=true;
  const cvR=cvEl?cvEl.getBoundingClientRect():{left:0,top:0};
  const put=(el,ll,show)=>{if(!show||!ll||!flat){el.hidden=true;return}
   try{const [u,v]=proj(ll[0],ll[1]),x=cvR.left+X+K*u,y=cvR.top+Y+K*v;
-   if(x<-20||y<-20||x>innerWidth+20||y>innerHeight+20){el.hidden=true;return}
+   if(x<-20||y<-20||x>innerWidth+20||y>innerHeight+20){el.hidden=true;return}const sr=sample&&!sample.hidden?sample.getBoundingClientRect():null;if(sr&&x>sr.left-14&&x<sr.right+14&&y>sr.top-14&&y<sr.bottom+14){el.hidden=true;return}
    el.hidden=false;el.style.left=x+'px';el.style.top=y+'px'}catch(e){el.hidden=true}};
  put(abMarkA,abA,!!abA);put(abMarkB,abB,!abPanel.hidden&&!!abB);
  if(abA)requestAnimationFrame(step);else abMarkRun=false};
@@ -8046,12 +8046,13 @@ function abCol(title,lo,la){
  const k=llIndex(lo,la),n=nearest(lo,la);
  return '<div class="frCol"><h4>'+title+'</h4><p>'+(n?(en()?(n.name+(n.country?', '+n.country:'')):(n.zhName?(n.zhName+(n.zhCountry?'，'+n.zhCountry:'')):n.zhCountry)):'')+'<br>'+coord(lo,la,1)+'</p><h5>'+(en()?'Topsoil':'表土')+'</h5>'+top3Html(soil,k)+'<h5>'+(en()?'Subsoil':'底土')+'</h5>'+top3Html(deep,k)+'</div>';
 }
-function renderAB(ll){abB=ll.slice();
+function renderAB(ll,keepScroll){abB=ll.slice();const _st=sample?sample.scrollTop:0;
  abPanel.innerHTML='<button id="frABClose" type="button" aria-label="Close">×</button><h3>'+(en()?'A / B comparison':'A / B 两点对比')+'</h3><div class="frGrid">'+abCol('A',abA[0],abA[1])+abCol('B',abB[0],abB[1])+'</div>';
- abPanel.hidden=false;$('frABClose').onclick=()=>{abPanel.hidden=true;abMarks()};abMarks();if(sample)sample.scrollTo({top:abPanel.offsetTop-8,behavior:'smooth'})}
+ abPanel.hidden=false;$('frABClose').onclick=()=>{abPanel.hidden=true;abMarks()};abMarks();if(sample)sample.scrollTo({top:keepScroll?_st:abPanel.offsetTop-8,behavior:keepScroll?'auto':'smooth'})}
 $('frSetA').onclick=()=>{const ll=curLL();if(!ll)return;abA=ll.slice();abPanel.hidden=true;abB=null;abWords();abMarks()};
 $('frCompare').onclick=()=>{const ll=curLL();if(!ll||!abA||abSame(ll)){abWords();return}renderAB(ll)};
-function samplePlace(){
+let abLang=null;function samplePlace(){
+ if(abLang!==null&&abLang!==en()&&!abPanel.hidden&&abB)renderAB(abB,true);abLang=en();
  if(!sample||sample.hidden)return;
  const ll=curLL();if(!ll)return;
  let el=$('samplePlace');
@@ -8558,34 +8559,53 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
  body:has(#sample.right:not([hidden])) #scale{right:var(--scaleRight,3vw)!important}
 }
 </style>
-<style id="fix15-sample-drag">
+<style id="fix16-sample-drag">
+@media(min-width:751px){
 #sample .en,#sample #coord{cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
+#sample .en{position:sticky;top:-13px;z-index:2;background:#fbf4e5;padding:6px 0 2px}
 #sample.dragging{transition:none!important;box-shadow:0 14px 48px #071c2955}
 #sample .en::after{content:" ⠿";opacity:.45;letter-spacing:0}
+#sample .close{z-index:3}
+}
 </style>
-<script id="fix15-sample-drag-js">
+<script id="fix16-sample-drag-js">
 (function(){
  const sm=document.getElementById('sample');if(!sm)return;
- const KEY='earthSamplePosV1';let pos=null;
- try{pos=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
- function clamp(x,y){const r=sm.getBoundingClientRect();const w=r.width||340,h=Math.min(r.height||300,innerHeight-16);
-  return{x:Math.max(4,Math.min(x,Math.max(4,innerWidth-w-4))),y:Math.max(4,Math.min(y,Math.max(4,innerHeight-Math.min(h,120)-4)))}}
- function apply(){if(!pos||sm.hidden)return;const c=clamp(pos.x,pos.y);pos=c;
+ const KEY='earthSamplePosV2';let pos=null;
+ try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Number.isFinite(v.x)&&Number.isFinite(v.y))pos=v}catch(e){}
+ function desktop(){return innerWidth>750}
+ function clearInline(){for(const k of['left','top','right','bottom','transform','max-height'])sm.style.removeProperty(k)}
+ function clamp(x,y){const r=sm.getBoundingClientRect();const w=Math.min(r.width||340,innerWidth-8);
+  return{x:Math.max(4,Math.min(x,Math.max(4,innerWidth-w-4))),y:Math.max(4,Math.min(y,Math.max(4,innerHeight-140)))}}
+ function apply(){if(!desktop()){clearInline();return}if(!pos||sm.hidden)return;const c=clamp(pos.x,pos.y);pos=c;
   sm.style.setProperty('left',c.x+'px','important');sm.style.setProperty('top',c.y+'px','important');
   sm.style.setProperty('right','auto','important');sm.style.setProperty('bottom','auto','important');
   sm.style.setProperty('transform','none','important');
-  if(innerWidth>750)sm.style.setProperty('max-height',Math.max(180,innerHeight-c.y-16)+'px','important');}
+  sm.style.setProperty('max-height',Math.max(160,innerHeight-c.y-16)+'px','important')}
  let drag=null;
- function down(e){if(e.target.closest('button,a,input,select,textarea,details,summary'))return;
-  const r=sm.getBoundingClientRect();drag={id:e.pointerId,dx:e.clientX-r.left,dy:e.clientY-r.top};
+ function down(e){if(!desktop()||e.button>0&&e.pointerType==='mouse')return;if(e.target.closest('button,a,input,select,textarea,details,summary'))return;
+  const r=sm.getBoundingClientRect();drag={id:e.pointerId,dx:e.clientX-r.left,dy:e.clientY-r.top,moved:false};
   sm.classList.add('dragging');try{sm.setPointerCapture(e.pointerId)}catch(err){}e.preventDefault()}
- function move(e){if(!drag||e.pointerId!==drag.id)return;pos=clamp(e.clientX-drag.dx,e.clientY-drag.dy);apply();e.preventDefault()}
- function up(e){if(!drag||e.pointerId!==drag.id)return;drag=null;sm.classList.remove('dragging');
-  try{localStorage.setItem(KEY,JSON.stringify(pos))}catch(err){}}
- for(const sel of['.en','#coord']){const h=sm.querySelector(sel);if(h)h.addEventListener('pointerdown',down)}
- sm.addEventListener('pointermove',move);sm.addEventListener('pointerup',up);sm.addEventListener('pointercancel',up);
+ function move(e){if(!drag||e.pointerId!==drag.id)return;drag.moved=true;pos=clamp(e.clientX-drag.dx,e.clientY-drag.dy);apply();e.preventDefault()}
+ function up(e){if(!drag||e.pointerId!==drag.id)return;const moved=drag.moved;drag=null;sm.classList.remove('dragging');
+  if(moved&&pos)try{localStorage.setItem(KEY,JSON.stringify(pos))}catch(err){}}
+ for(const sel of['.en','#coord']){const h=sm.querySelector(sel);if(h){h.addEventListener('pointerdown',down);
+  h.addEventListener('dblclick',()=>{pos=null;try{localStorage.removeItem(KEY)}catch(e){}clearInline()})}}
+ sm.addEventListener('pointermove',move);sm.addEventListener('pointerup',up);sm.addEventListener('pointercancel',up);sm.addEventListener('lostpointercapture',up);
  new MutationObserver(()=>{if(!sm.hidden)requestAnimationFrame(apply)}).observe(sm,{attributes:true,attributeFilter:['hidden']});
  addEventListener('resize',apply);apply();
 })();
 </script>
+<style id="fix17-codex-card">
+@media(min-width:751px){#sample,#sample.right{max-height:min(calc(100dvh - 402px),calc(100dvh - 210px))!important}}
+@media(max-width:750px){
+ #sample,#sample.right{z-index:60!important;width:93vw!important;left:3.5vw!important;right:auto!important;bottom:0!important;top:auto!important;max-height:72dvh!important;overflow-y:auto!important}
+ .mapbuttons{z-index:20!important}
+ body:has(#sample:not([hidden])) .mapbuttons{top:88px!important;bottom:auto!important;transform:none!important}
+ .frABMark{z-index:25}
+ #scienceLine{margin-top:14px!important;line-height:1.5!important;max-width:92vw}
+ #gemWorld #gCollect,#gemWorld #gGuess{white-space:nowrap!important;word-break:keep-all;min-width:86px}
+ #gActs{display:flex;gap:8px;flex-wrap:nowrap}
+}
+</style>
 </body></html>
