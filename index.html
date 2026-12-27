@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.__build="2026.12.27-50";window.__earlyAssets={};for(const u of['assets/hue2p.webp','assets/gemReliefP.bin','assets/top2p.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
+<script>window.__build="2026.12.27-51";window.__earlyAssets={};for(const u of['assets/hue2p.webp','assets/gemReliefP.bin','assets/top2p.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
 <style>
@@ -1925,7 +1925,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-50</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-51</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M10 3h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17h-6z" style="fill:currentColor;stroke:none"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -4944,7 +4944,7 @@ function printLine(){
  c.textAlign='center';c.fillText(L('深蓝为海洋或缺测','Navy = ocean or gaps'),1600,1707)
  outputPicture(out,'Earth-in-Color_Ribbon.png',false)
 }
-function cardName(s){return s.i<0?L('自选位置','Selected site'):presets[s.i][ch?2:3]}
+function cardName(s){return s.i<0?((s.n&&(ch?s.n.zh:s.n.en))||L('自选位置','Selected site')):presets[s.i][ch?2:3]}
 function printDrawer(){
  if(!drawer.length)return
  let [out,c]=posterBase(L('我的大地标本','My mineral collection'),L('晶面面积表示组分占比　·　数字为各层占比最高的一组','Facet area shows fractions   /   The labels identify each leader'))
@@ -4976,7 +4976,7 @@ function collectWord(){
 function collectGem(){
  if(!hasPair(pxPicked))return
  if(drawer.length>=5||drawer.some(a=>a.k===pxPicked)){openDrawer();return}
- drawer.push({p:[...spot],k:pxPicked,i:site});collectWord()
+ drawer.push({p:[...spot],k:pxPicked,i:site,n:window.__frNearestName?window.__frNearestName(spot[0],spot[1]):null});collectWord()
  if(drawer.length===5)openDrawer()
 }
 function openDrawer(){
@@ -8188,7 +8188,7 @@ function deepenUpdate(){
    const gc=$('gCoords'),want2=coord(spot[0],spot[1],1)+' · '+(en()?'nearest settlement ':'最近居民点 ')+Math.round(n.km)+' km';
    if(gc&&gc.textContent!==want2)gc.textContent=want2;}}
 }
-window.__deepenUpdate=deepenUpdate;setInterval(()=>{searchWords();abWords();samplePlace();deepenUpdate()},900);const _coordEl=$('coord');if(_coordEl)new MutationObserver(()=>{samplePlace();abWords()}).observe(_coordEl,{childList:true,characterData:true,subtree:true});new MutationObserver(()=>{searchWords();deepenUpdate()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+window.__deepenUpdate=deepenUpdate;window.__frNearestName=(lo,la)=>{const n=nearest(lo,la);return n?{zh:(n.zhName?(n.zhName+(n.zhCountry?'，'+n.zhCountry:'')):n.zhCountry),en:(n.name+(n.country?', '+n.country:''))}:null};setInterval(()=>{searchWords();abWords();samplePlace();deepenUpdate()},900);const _coordEl=$('coord');if(_coordEl)new MutationObserver(()=>{samplePlace();abWords()}).observe(_coordEl,{childList:true,characterData:true,subtree:true});new MutationObserver(()=>{searchWords();deepenUpdate()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 <script>
