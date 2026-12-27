@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.__build="2026.12.28-56";window.__earlyAssets={};for(const u of['assets/hue2p.webp','assets/gemReliefP.bin','assets/top2p.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
+<script>window.__build="2026.12.28-57";window.__earlyAssets={};for(const u of['assets/hue2p.webp','assets/gemReliefP.bin','assets/top2p.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
 <style>
@@ -1925,7 +1925,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.28-56</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.28-57</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M10 3h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17h-6z" style="fill:currentColor;stroke:none"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -8221,9 +8221,10 @@ function placeName(lo,la){const n=nearest(lo,la);if(!n)return coord(lo,la,1);ret
 function bars(c){const rest=Math.max(0,100-c.reduce((a,b)=>a+b,0));return c.map((p,j)=>'<div class="playBar"><span>'+soilNames[j]+'</span><i><b style="width:'+Math.min(100,p*2)+'%;background:'+soilColors[j]+'"></b></i><em>'+p.toFixed(1)+'%</em></div>').join('')+'<div class="playBar"><span>'+L('未列组分','Unlisted')+'</span><i><b style="width:'+Math.min(100,rest*2)+'%;background:#535e6f"></b></i><em>'+rest.toFixed(1)+'%</em></div>'}
 function interpret(c){
  const s=j=>c[j];
- if(s(0)+s(6)+s(7)>=45)return L('高岭石、三水铝石与铁氧化物占优——这类组合常见于强风化土壤，雨水带走易溶成分、留下耐风化的残余矿物；也可能继承自母岩或古风化，不必然代表当地当前湿热。','Kaolinite, gibbsite and iron oxides lead — a combination common in strongly weathered soils, where rain removes soluble parts and leaves resistant residues; it can also be inherited from parent rock or past weathering and does not by itself prove a humid climate today.');
- if(s(3)+s(4)>=45)return L('伊利石与绿泥石占优——一般对应低温、较年轻的风化，母岩信号保存得更多。','Illite and chlorite lead — typically cooler, younger weathering with more parent-rock signal preserved.');
- if(s(1)+s(2)>=30)return L('蒙皂石与蛭石较多——一般见于半干旱、干湿交替的环境，胀缩性黏土容易保存。','Smectite and vermiculite are prominent — typically semi-arid, seasonally wet-dry settings.');
+ const lead=js=>js.filter(j=>s(j)>=10).sort((a,b)=>s(b)-s(a)).map(j=>soilNames[j]).join(L('、',', '));
+ if(s(0)+s(6)+s(7)>=45)return L(lead([0,6,7])+'占优——这类组合常见于强风化土壤，雨水带走易溶成分、留下耐风化的残余矿物；也可能继承自母岩或古风化，不必然代表当地当前湿热。',lead([0,6,7])+' lead — a combination common in strongly weathered soils, where rain removes soluble parts and leaves resistant residues; it can also be inherited from parent rock or past weathering and does not by itself prove a humid climate today.');
+ if(s(3)+s(4)>=45)return L(lead([3,4])+'占优——一般对应风化程度较低、母岩信号保存较多的土壤。',lead([3,4])+' lead — typically less-weathered soils where more parent-rock signal is preserved.');
+ if(s(1)+s(2)>=30)return L(lead([1,2])+'较多——胀缩性黏土容易保存，一般见于干湿交替的环境。',lead([1,2])+' prominent — swelling clays are preserved, typically in seasonally wet-dry settings.');
  if(s(5)>=25)return L('石英占比较高——石英耐磨耐风化，常在搬运与筛洗后相对富集。','Quartz is prominent — hard and weathering-resistant, it concentrates after transport and winnowing.');
  const t=topOf(c,1)[0];return L(soilNames[t.j]+'占比最高（'+t.p.toFixed(1)+'%），其余组分见上方条形；成因解读需结合当地气候与母岩，不宜单点断言。',soilNames[t.j]+' is the largest group ('+t.p.toFixed(1)+'%); see the bars above for the rest. Interpretation needs local climate and parent rock, not a single-point verdict.');
 }
