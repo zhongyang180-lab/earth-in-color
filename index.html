@@ -24,7 +24,7 @@ nav button[aria-pressed=true]:before{content:"";position:absolute;bottom:-1px;le
 main{min-height:0;position:relative;width:100%;overscroll-behavior:none}#land{display:block;touch-action:none;user-select:none;width:100%;height:100%;cursor:crosshair;will-change:transform}body.interacting *,body.perf-low *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}#land.zoom{cursor:grab}#land.moving{cursor:grabbing}#land.drawing{cursor:none}
 #wait{position:absolute;inset:47% 0 auto;text-align:center;letter-spacing:.15em;color:#83582b}
 .loadTrack{width:min(280px,64vw);height:2px;margin:16px auto 10px;background:rgba(131,88,43,.22);border-radius:2px;overflow:hidden}.loadFill{display:block;height:100%;width:0;background:linear-gradient(90deg,#b07a3f,#e0aa62);transition:width .25s ease}.loadPct{font:500 13px/1.4 Georgia,serif;letter-spacing:.18em;color:#97713f}
-.mapbuttons{position:absolute;right:3.15vw;bottom:3%;display:flex;gap:5px;flex-direction:column;z-index:30}#mineToggle{width:auto;height:34px;border-radius:17px;padding:0 10px;gap:4px;font-weight:600;white-space:nowrap}#mineToggle[aria-pressed=false]{opacity:.55}
+.mapbuttons{position:absolute;right:3.15vw;bottom:3%;display:flex;gap:5px;flex-direction:column;z-index:30}#mineToggle{width:auto;height:34px;border-radius:17px;padding:0 10px;gap:4px;font-weight:600;white-space:nowrap}#mineToggle[aria-pressed=true]{color:var(--red);border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}#gMines[aria-pressed=true]{color:#ffd98a}
 .petal{width:34px;height:34px;border:1px solid var(--sep);border-radius:50%;justify-content:center;background:#f6f0e0f2;color:var(--ink)}
 .petal:hover,.quiet:hover,#washBar button:hover{border-color:var(--red);color:var(--red)}
 .petal svg{width:17px;height:17px}
@@ -1925,7 +1925,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.28-60</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.28-61</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M10 3h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17h-6z" style="fill:currentColor;stroke:none"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -7700,7 +7700,7 @@ cv.addEventListener('pointerup',e=>{
  minesSel=best;minesHover=best;mineTip(best,e.clientX,e.clientY);queue();
  if(best&&typeof inspect==='function')inspect(best.u,best.v)
 });
-function syncMineToggles(){for(const id of ['mineToggle','gMines']){const b=document.getElementById(id);if(b){b.setAttribute('aria-pressed',minesOn);b.style.opacity=minesOn?1:.72;b.innerHTML='⛏ '+(id==='gMines'?'<span>':'')+(ch?'矿区':'Mines')+(id==='gMines'?'</span>':'');b.title=ch?'矿区图层':'Mines layer';b.setAttribute('aria-label',b.title)}}}
+function syncMineToggles(){for(const id of ['mineToggle','gMines']){const b=document.getElementById(id);if(b){b.setAttribute('aria-pressed',minesOn);b.style.opacity=1;b.innerHTML='⛏ '+(id==='gMines'?'<span>':'')+(ch?'矿区':'Mines')+(id==='gMines'?'</span>':'');b.title=ch?'矿区图层':'Mines layer';b.setAttribute('aria-label',b.title)}}}
 new MutationObserver(()=>{syncMineToggles();mineLegend()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 function toggleMines(){
  minesOn=!minesOn;syncMineToggles();
