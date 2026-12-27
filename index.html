@@ -1923,7 +1923,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-24</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-25</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M10 3h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17h-6z" style="fill:currentColor;stroke:none"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -8158,7 +8158,7 @@ function deepenUpdate(){
   html+='<p class="frWhy">'+(en()?'Colour is led by '+soilNames[t[0].j].toLowerCase()+' in the topsoil clay estimate.':'颜色主要由表土黏粒估算中首位的'+soilNames[t[0].j]+'决定。')+'</p>'
  }else html='<p class="frBlank">'+(en()?'Ocean or no paired estimate here.':'此处为海洋或无配对估算。')+'</p>';
  html+='<details class="frLegend"><summary>'+(en()?'Mineral colours':'矿物颜色图例')+'</summary>'+soilNames.map((n,j)=>'<span><i style="--ore:'+soilColors[j]+'"></i>'+n+'</span>').join('')+'</details>';
- if(deepen.innerHTML!==html)deepen.innerHTML=html;
+ if(deepen._lastHtml!==html){const _wasOpen=!!(deepen.querySelector('.frLegend')||{}).open;deepen._lastHtml=html;deepen.innerHTML=_wasOpen?html.replace('<details class="frLegend">','<details class="frLegend" open>'):html}
  /* self-picked place name */
  const spot=window.__frSpot;if(window.__frSite<0&&spot){const n=nearest(spot[0],spot[1]);
   if(n){const gp=$('gPlace'),want=en()?(n.name+(n.country?', '+n.country:'')):(n.zhName?(n.zhName+(n.zhCountry?'，'+n.zhCountry:'')):n.zhCountry);
