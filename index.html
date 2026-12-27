@@ -1334,7 +1334,7 @@ header[inert],footer[inert]{opacity:.58;pointer-events:none}body:has(main[aria-b
 #redQuest{max-width:min(380px,88vw)}
 #redQuest .rqBtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #redQuest .rqBtns button{border:1px solid #ad8d56;background:#fff8e8;color:#5c341f;border-radius:10px;padding:9px 10px;font-size:13px;cursor:pointer;text-align:left;line-height:1.35}
-#redQuest .rqBtns button b{display:block;font-size:13.5px;color:#873c22}
+#redQuest .rqBtns button b{display:block;font-size:13.5px;color:#873c22;text-wrap:balance}/* fix62: theme title no orphan wrap */
 #redQuest .rqBtns button small{color:#7a6540;font-size:11px}
 #redQuest .rqBtns button:hover{background:#f7e8c8}
 #themeHub{font-size:13px;color:#873c22;font-weight:600;border:0;border-bottom:1px solid #a97d44;padding:2px}
@@ -1925,7 +1925,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.28-61</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.28-62</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M10 3h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17h-6z" style="fill:currentColor;stroke:none"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -8236,12 +8236,12 @@ function closePanel(){panel.hidden=true;document.body.classList.remove('play-ope
 $('playClose').onclick=closePanel;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&!document.querySelector('dialog[open]')){e.preventDefault();e.stopPropagation();closePanel()}},true);new MutationObserver(()=>{$('playClose').setAttribute('aria-label',document.documentElement.lang.startsWith('en')?'Close panel':'关闭面板')}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 function show(html){$('playBody').innerHTML=html;panel.hidden=false;document.body.classList.add('play-open')}
-const arc=document.createElement('canvas');arc.id='playArc';arc.hidden=true;document.body.append(arc);
+const arc=document.createElement('canvas');arc.id='playArc';arc.hidden=true;document.body.append(arc);document.addEventListener('pointermove',e=>{if(e.buttons&&!arc.hidden&&e.target.closest&&e.target.closest('#gemWorld'))clearArc()},true);/* fix62: arc is screen-fixed, rotating globe leaves it floating */
 function clearArc(){arc.hidden=true;try{arc.getContext('2d').clearRect(0,0,arc.width,arc.height)}catch(e){}}
 function drawArc(a,b){
  const gw=$('gemWorld');if(gw&&gw.hidden){clearArc();return}/* fix39: arc uses 3D viewPos, wrong over 2D map */
  arc.width=innerWidth;arc.height=innerHeight;arc.hidden=false;const g=arc.getContext('2d');
- try{const pa=GemAtlas.viewPos(a),pb=GemAtlas.viewPos(b);
+ try{const pa=GemAtlas.viewPos(a),pb=GemAtlas.viewPos(b);if(pa[2]<.05||pb[2]<.05){clearArc();return}/* fix62: backside point projects mirrored, arc became diagonal across globe */
   g.strokeStyle='#f3cd8a';g.lineWidth=3;g.setLineDash([8,6]);g.beginPath();
   g.moveTo(pa[0],pa[1]);g.quadraticCurveTo((pa[0]+pb[0])/2,Math.min(pa[1],pb[1])-140,pb[0],pb[1]);g.stroke();
   for(const[p,col]of[[pa,'#ff8a5c'],[pb,'#7fe0b2']]){g.setLineDash([]);g.beginPath();g.arc(p[0],p[1],8,0,7);g.fillStyle=col;g.fill();g.strokeStyle='#0b1c28';g.stroke()}
