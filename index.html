@@ -1923,7 +1923,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-28</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-29</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M10 3h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17h-6z" style="fill:currentColor;stroke:none"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -8131,7 +8131,7 @@ function abCol(title,lo,la){
  return '<div class="frCol"><h4>'+title+'</h4><p>'+(n?(en()?(n.name+(n.country?', '+n.country:'')):(n.zhName?(n.zhName+(n.zhCountry?'，'+n.zhCountry:'')):n.zhCountry)):'')+'<br>'+coord(lo,la,1)+'</p><h5>'+(en()?'Topsoil':'表土')+'</h5>'+top3Html(soil,k)+'<h5>'+(en()?'Subsoil':'底土')+'</h5>'+top3Html(deep,k)+'</div>';
 }
 function renderAB(ll,keepScroll){abB=ll.slice();const _st=sample?sample.scrollTop:0;
- abPanel.innerHTML='<button id="frABClose" type="button" aria-label="Close">×</button><h3>'+(en()?'A / B comparison':'A / B 两点对比')+'</h3><div class="frGrid">'+abCol('A',abA[0],abA[1])+abCol('B',abB[0],abB[1])+'</div>';
+ abPanel.innerHTML='<button id="frABClose" type="button" aria-label="'+(en()?'Close comparison':'关闭对比')+'">×</button><h3>'+(en()?'A / B comparison':'A / B 两点对比')+'</h3><div class="frGrid">'+abCol('A',abA[0],abA[1])+abCol('B',abB[0],abB[1])+'</div>';
  abPanel.hidden=false;$('frABClose').onclick=()=>{abPanel.hidden=true;abMarks()};abMarks();if(sample)sample.scrollTo({top:keepScroll?_st:abPanel.offsetTop-8,behavior:keepScroll?'auto':'smooth'})}
 $('frSetA').onclick=()=>{const ll=curLL();if(!ll)return;abA=ll.slice();abPanel.hidden=true;abB=null;abWords();abMarks()};
 $('frCompare').onclick=()=>{const ll=curLL();if(!ll||!abA||abSame(ll)){abWords();return}renderAB(ll)};
@@ -8202,7 +8202,7 @@ function interpret(c){
 }
 /* shared result/question card: left info zone */
 const panel=document.createElement('section');panel.id='playPanel';panel.hidden=true;
-panel.innerHTML='<button id="playClose" type="button" aria-label="Close">×</button><div id="playBody"></div>';
+panel.innerHTML='<button id="playClose" type="button" aria-label="'+(document.documentElement.lang.startsWith('en')?'Close panel':'关闭面板')+'">×</button><div id="playBody"></div>';
 document.body.append(panel);
 $('playClose').onclick=()=>{panel.hidden=true;document.body.classList.remove('play-open');guess.on=false;clearArc()};
 function show(html){$('playBody').innerHTML=html;panel.hidden=false;document.body.classList.add('play-open')}
@@ -8664,12 +8664,12 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
  function desktop(){return innerWidth>750}
  function clearInline(){for(const k of['left','top','right','bottom','transform','max-height'])sm.style.removeProperty(k)}
  function clamp(x,y){const r=sm.getBoundingClientRect();const w=Math.min(r.width||340,innerWidth-8);
-  return{x:Math.max(4,Math.min(x,Math.max(4,innerWidth-w-4))),y:Math.max(4,Math.min(y,Math.max(4,innerHeight-140)))}}
+  return{x:Math.max(4,Math.min(x,Math.max(4,innerWidth-w-4))),y:Math.max(4,Math.min(y,Math.max(4,innerHeight-420)))}}
  function apply(){if(!desktop()){clearInline();return}if(!pos||sm.hidden)return;const c=clamp(pos.x,pos.y);pos=c;
   sm.style.setProperty('left',c.x+'px','important');sm.style.setProperty('top',c.y+'px','important');
   sm.style.setProperty('right','auto','important');sm.style.setProperty('bottom','auto','important');
   sm.style.setProperty('transform','none','important');
-  sm.style.setProperty('max-height',Math.max(160,innerHeight-c.y-16)+'px','important')}
+  sm.style.setProperty('max-height',Math.max(160,innerHeight-c.y-150)+'px','important')}
  let drag=null;
  function down(e){if(!desktop()||e.button>0&&e.pointerType==='mouse')return;if(e.target.closest('button,a,input,select,textarea,details,summary'))return;
   const r=sm.getBoundingClientRect();drag={id:e.pointerId,dx:e.clientX-r.left,dy:e.clientY-r.top,moved:false};
@@ -8701,6 +8701,13 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
 @media(min-width:751px) and (min-height:851px){
  #gemWorld #gemIntro{max-height:calc(83dvh - 84px);overflow-y:auto;scrollbar-width:thin;padding-right:6px;box-sizing:border-box}
  #gemWorld #gemIntro::-webkit-scrollbar{width:4px}
+}
+</style>
+<style id="fix29-card-ab">
+/* fix29 2026-12-27: A/B actions sticky in card; A/B marks above right toolbar */
+@media(min-width:751px){
+ #sample #frABBar{position:sticky;bottom:-10px;z-index:2;background:#fbf4e5;padding:8px 0 10px;margin-top:10px}
+ .frABMark{z-index:90!important}
 }
 </style>
 </body></html>
