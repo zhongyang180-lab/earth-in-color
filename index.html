@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.__build="2026.12.27-23";window.__earlyAssets={};for(const u of['assets/hue2p.webp','assets/gemReliefP.bin','assets/top2p.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
+<script>window.__build="2026.12.27-34";window.__earlyAssets={};for(const u of['assets/hue2p.webp','assets/gemReliefP.bin','assets/top2p.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
 <style>
@@ -1311,7 +1311,7 @@ header[inert],footer[inert]{opacity:.58;pointer-events:none}body:has(main[aria-b
  #redCompare .rcFoot{margin-top:8px;padding-top:7px;font-size:11.5px;line-height:1.5}
  #redSame{padding:6px 13px;font-size:12px;margin-top:6px}
  #redCompareClose{top:4px;right:8px;font-size:20px}
- body:has(#redCompare:not([hidden])) #mineLegend,body:has(#redQuest:not([hidden])) #mineLegend,body:has(#redCompare:not([hidden])) #light,body:has(#redQuest:not([hidden])) #light{display:none!important}
+ body:has(#redCompare:not([hidden])) #mineLegend,body:has(#redQuest:not([hidden])) #mineLegend,body:has(#redCompare:not([hidden])) #light,body:has(#redQuest:not([hidden])) #light ,body:has(#redCompare:not([hidden])) .frABMark,body:has(#redQuest:not([hidden])) .frABMark{display:none!important}
  #mineLegend{top:122px!important;bottom:auto!important;left:8px!important;max-width:46vw!important}
  .mapbuttons{gap:4px;bottom:46px}
  .mapbuttons .petal{width:30px;height:30px}
@@ -1923,7 +1923,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-33</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-34</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M10 3h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17h-6z" style="fill:currentColor;stroke:none"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -4594,7 +4594,7 @@ function readCut(){
  const j=picked,src=stoneSlices(pxPicked)
  const text=(i)=>!src[i]?'—':fmt(src[i].a[j])
  legend.innerHTML=j<0?L('悬停或轻触晶面读比例　·　拖动转光','Hover or tap a facet  ·  Drag to turn the light'):
- '<i style="background:'+soilColors[j]+'"></i>'+shadeName(j)+'　'+L('表土 ','Top ')+text(0)+'　'+L('底土 ','Sub ')+text(1)+'<br><small>'+facetMeaning[j]+'</small>'
+ '<i style="background:'+soilColors[j]+'"></i>'+shadeName(j)+'　'+L('表土 ','Top ')+text(0)+'　'+L('底土 ','Sub ')+text(1)+'<br><small>'+facetMeaning[j][ch?0:1]+'</small>'
 }
 function cutScene(){
  if(tool!==2||locked||root.hidden)return
@@ -4637,15 +4637,15 @@ function pickCrystal(i){
  picked=i;$('iChips').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));readCut();cutScene()
 }
 const facetMeaning=[
- L('多见于强风化、淋溶较强的土壤，保肥能力通常较弱','Common in strongly weathered, leached soils; usually low nutrient retention'),
- L('吸水膨胀、失水收缩明显，保水保肥能力较强','Swells when wet and shrinks when dry; strong water and nutrient retention'),
- L('层状矿物，保水和吸附养分的能力较强','A layered mineral with strong water and nutrient retention'),
- L('含钾的层状矿物，可为土壤提供钾的来源','A potassium-bearing layered mineral; a potential source of soil potassium'),
- L('层状含铁镁矿物，多见于风化程度较低或母质影响明显的土壤','An iron-magnesium layered mineral, often in less-weathered or parent-material-dominated soils'),
- L('耐风化；占比高常表示其他矿物已被淋失，或母质本身富含石英','Weathering-resistant; a high share often means other minerals were leached, or the parent material is quartz-rich'),
- L('强风化、铝相对富集环境中的标志性矿物之一','A hallmark mineral of strongly weathered, aluminium-enriched settings'),
- L('给土壤带来红褐色调，在暖湿氧化环境中较常见','Stains soil red-brown; common in warm, oxidising environments'),
- L('八组之外未单列的部分','The unlisted remainder beyond the eight groups')]
+ ['多见于强风化、淋溶较强的土壤，保肥能力通常较弱','Common in strongly weathered, leached soils; usually low nutrient retention'],
+ ['吸水膨胀、失水收缩明显，保水保肥能力较强','Swells when wet and shrinks when dry; strong water and nutrient retention'],
+ ['层状矿物，保水和吸附养分的能力较强','A layered mineral with strong water and nutrient retention'],
+ ['含钾的层状矿物，可为土壤提供钾的来源','A potassium-bearing layered mineral; a potential source of soil potassium'],
+ ['层状含铁镁矿物，多见于风化程度较低或母质影响明显的土壤','An iron-magnesium layered mineral, often in less-weathered or parent-material-dominated soils'],
+ ['耐风化；占比高常表示其他矿物已被淋失，或母质本身富含石英','Weathering-resistant; a high share often means other minerals were leached, or the parent material is quartz-rich'],
+ ['强风化、铝相对富集环境中的标志性矿物之一','A hallmark mineral of strongly weathered, aluminium-enriched settings'],
+ ['给土壤带来红褐色调，在暖湿氧化环境中较常见','Stains soil red-brown; common in warm, oxidising environments'],
+ ['八组之外未单列的部分','The unlisted remainder beyond the eight groups']]
 let fpPair=null,fpBusy=false,cellPixel=null,hitFacesB=[],fpHome=null,fpReturn=null
 function fpOther(){if(!fpPair)return null;return pxPicked===fpPair.aK?{k:fpPair.bK,ll:fpPair.bLL}:pxPicked===fpPair.bK?{k:fpPair.aK,ll:fpPair.aLL}:null}
 function fpPlace(ll){
@@ -7689,7 +7689,7 @@ cv.addEventListener('pointerup',e=>{
  minesSel=best;minesHover=best;mineTip(best,e.clientX,e.clientY);queue();
  if(best&&typeof inspect==='function')inspect(best.u,best.v)
 });
-function syncMineToggles(){for(const id of ['mineToggle','gMines']){const b=document.getElementById(id);if(b){b.setAttribute('aria-pressed',minesOn);b.style.opacity=minesOn?1:.45;b.innerHTML='⛏ '+(id==='gMines'?'<span>':'')+(ch?'矿区':'Mines')+(id==='gMines'?'</span>':'');b.title=ch?'矿区图层':'Mines layer';b.setAttribute('aria-label',b.title)}}}
+function syncMineToggles(){for(const id of ['mineToggle','gMines']){const b=document.getElementById(id);if(b){b.setAttribute('aria-pressed',minesOn);b.style.opacity=minesOn?1:.72;b.innerHTML='⛏ '+(id==='gMines'?'<span>':'')+(ch?'矿区':'Mines')+(id==='gMines'?'</span>':'');b.title=ch?'矿区图层':'Mines layer';b.setAttribute('aria-label',b.title)}}}
 new MutationObserver(()=>{syncMineToggles();mineLegend()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 function toggleMines(){
  minesOn=!minesOn;syncMineToggles();
