@@ -1923,7 +1923,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-23</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-24</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M10 3h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17h-6z" style="fill:currentColor;stroke:none"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -4416,7 +4416,7 @@ function showRedCompare(reveal){
   +'<dt>'+tr('Texture source','取纹来源')+'</dt><dd>'+sampleName(s.p)+' · '+motif(s.p.a,s.p.b)+'</dd>'
   +'<dt>'+tr('Topsoil iron oxides (clay estimate)','表土铁氧化物（黏粒估算）')+'</dt><dd>'+(s.iron==null?tr('No estimate','缺测'):s.iron.toFixed(1)+'%')+'</dd>'
   +'<dt>'+tr('EMIT hematite (relative tone)','EMIT 赤铁矿（相对色阶）')+'</dt><dd>'+(s.hemTone==null?tr('No readable cell','无可用读数'):tone(s.hemTone))+'</dd>'
-  +'</dl>'+(s.hasS?'<div class="rcBars" aria-label="'+tr('Topsoil clay composition','表土黏粒组成')+'">'+soilNames.map((n,i)=>{let v=soil[s.p.vi+i*nland]/2.5;return '<div><span>'+n+'</span><i><b style="width:'+Math.min(100,v)+'%;background:'+soilColors[i]+'"></b></i><em>'+v.toFixed(1)+'%</em></div>'}).join('')+'</div>':'<p>'+tr('No topsoil estimate here.','此处无表土估算。')+'</p>')+'</div>';
+  +'</dl>'+(s.hasS?'<div class="rcBars" aria-label="'+tr('Topsoil clay composition','表土黏粒组成')+'">'+(()=>{let tot=0;const rows=soilNames.map((n,i)=>{let v=soil[s.p.vi+i*nland]/2.5;tot+=v;return '<div><span>'+n+'</span><i><b style="width:'+Math.min(100,v)+'%;background:'+soilColors[i]+'"></b></i><em>'+v.toFixed(1)+'%</em></div>'}).join('');const rest=Math.max(0,100-tot);return rows+'<div><span>'+tr('Unlisted','未列组分')+'</span><i><b style="width:'+Math.min(100,rest)+'%;background:#535e6f"></b></i><em>'+rest.toFixed(1)+'%</em></div>'})()+'</div>':'<p>'+tr('No topsoil estimate here.','此处无表土估算。')+'</p>')+'</div>';
  $('rcTitle').textContent=custom?tr('Your two points, side by side','自选两点，并排看'):tr('Two continents, one red?','两片大陆，同一种红？');
  $('rcQ').textContent=reveal?tr('Compare each source within itself.','各自同源比较。')
    :tr('Both chips look red. Do they come from the same observation? Reveal the sources, then verify with one ruler.','这两枚色签都偏红。你觉得它们来自同一种观测吗？先看取纹来源，再用同一把尺子验证。');
@@ -8057,7 +8057,7 @@ function place(){const inGlobe=gw&&!gw.hidden;const host=inGlobe?side:mb;if(host
 place();new MutationObserver(place).observe(gw,{attributes:true,attributeFilter:['hidden','class']});setInterval(place,1200)})();
 function searchWords(){const L=en()?'en':'zh';if(sBtn.dataset.lang!==L){sBtn.dataset.lang=L;sBtn.innerHTML='<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" style="flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.8 12.8 17 17"/></svg><span>'+(L==='en'?'Search place':'搜地名')+'</span>'}$('frInput').placeholder=en()?'Place name or lat, lon':'地名或纬度,经度';const fc=$('frClose');if(fc){fc.setAttribute('aria-label',en()?'Close search':'关闭搜索');fc.title=en()?'Close search':'关闭搜索'}}
 searchWords();
-function closeSearch(refocus){sPanel.hidden=true;sBtn.setAttribute('aria-expanded','false');if(refocus)sBtn.focus()} sBtn.onclick=()=>{if(sPanel.hidden){sPanel.hidden=false;sBtn.setAttribute('aria-expanded','true');loadP();$('frInput').focus()}else closeSearch(false)}; $('frClose').onclick=()=>closeSearch(true); sPanel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeSearch(true)}});
+function closeSearch(refocus){sPanel.hidden=true;sBtn.setAttribute('aria-expanded','false');if(refocus)sBtn.focus()} sBtn.onclick=()=>{if(sPanel.hidden){sPanel.hidden=false;sBtn.setAttribute('aria-expanded','true');loadP();$('frInput').focus()}else closeSearch(false)}; $('frClose').onclick=()=>closeSearch(true); sPanel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeSearch(true)}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sPanel.hidden&&!document.querySelector('dialog[open]')){e.preventDefault();e.stopPropagation();closeSearch(sPanel.contains(document.activeElement))}},true);
 function goPlace(lo,la){
  sPanel.hidden=true;sBtn.setAttribute('aria-expanded','false');
  const gw=$('gemWorld');
@@ -8166,7 +8166,7 @@ function deepenUpdate(){
    const gc=$('gCoords'),want2=coord(spot[0],spot[1],1)+' · '+(en()?'nearest settlement ':'最近居民点 ')+Math.round(n.km)+' km';
    if(gc&&gc.textContent!==want2)gc.textContent=want2;}}
 }
-setInterval(()=>{searchWords();abWords();samplePlace();deepenUpdate()},900);
+setInterval(()=>{searchWords();abWords();samplePlace();deepenUpdate()},900);new MutationObserver(()=>{searchWords();deepenUpdate()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 <script>
@@ -8431,7 +8431,7 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
   const bn=$('blendNote'); if(bn)bn.textContent='';
   const rb=$('reliefBadge'); if(rb){const ex=window.__globeRelief||30;rb.textContent=en()?('Relief ×'+ex+' illustrative (×1 true)'):('地形夸张 '+ex+'× 示意（1×真实）');rb.style.display=document.body.classList.contains('cosmos')?'block':'none'}
  }
- words(); setInterval(words,1200);
+ words(); setInterval(words,1200); new MutationObserver(words).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  // mine tip hard clear on view switch
  const hardClear=()=>{const el=$('mineTip');if(el){try{el.hidePopover&&el.hidePopover()}catch(e){}el.remove()}const an=$('mineAnchor');an&&an.remove();if(window.__clearMineSel)try{window.__clearMineSel()}catch(e){}};
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#foldUp,#gFlat'))setTimeout(hardClear,0)},true);
