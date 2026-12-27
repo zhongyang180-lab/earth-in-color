@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.__build="2026.12.27-38";window.__earlyAssets={};for(const u of['assets/hue2p.webp','assets/gemReliefP.bin','assets/top2p.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
+<script>window.__build="2026.12.27-39";window.__earlyAssets={};for(const u of['assets/hue2p.webp','assets/gemReliefP.bin','assets/top2p.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
 <style>
@@ -1924,7 +1924,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-38</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-39</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M10 3h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17h-6z" style="fill:currentColor;stroke:none"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -8225,6 +8225,7 @@ function show(html){$('playBody').innerHTML=html;panel.hidden=false;document.bod
 const arc=document.createElement('canvas');arc.id='playArc';arc.hidden=true;document.body.append(arc);
 function clearArc(){arc.hidden=true}
 function drawArc(a,b){
+ const gw=$('gemWorld');if(gw&&gw.hidden){clearArc();return}/* fix39: arc uses 3D viewPos, wrong over 2D map */
  arc.width=innerWidth;arc.height=innerHeight;arc.hidden=false;const g=arc.getContext('2d');
  try{const pa=GemAtlas.viewPos(a),pb=GemAtlas.viewPos(b);
   g.strokeStyle='#f3cd8a';g.lineWidth=3;g.setLineDash([8,6]);g.beginPath();
@@ -8326,11 +8327,11 @@ setInterval(()=>{
  if(eb){eb.textContent=L('寻找土壤类比地','Find a soil analogue');const tg=$('twinTags');if(tg){const sm=tg.querySelector('small');if(sm)sm.textContent=L('示例：','Examples: ');tg.querySelectorAll('[data-twin-tag]').forEach(btn=>{const pr=presets[+btn.dataset.twinTag];btn.textContent=en()?pr[1]:pr[0]})}return}
  const b=document.createElement('button');b.id='twinSearchBtn';b.type='button';b.className='playPill';
  b.textContent=L('寻找土壤类比地','Find a soil analogue');
- b.onclick=()=>{sp.hidden=true;sBtn.setAttribute('aria-expanded','false');const s=window.__frSpot;if(s)overview(s[0],s[1])};
+ b.onclick=()=>{sp.hidden=true;const sb=$('frSearchBtn');if(sb)sb.setAttribute('aria-expanded','false');let s=window.__frSpot;try{const gw=$('gemWorld');if(gw&&gw.hidden&&typeof loc!=='undefined'&&loc){const ll=inverse(loc[0],loc[1]);if(ll)s=ll}}catch(e){}if(s)overview(s[0],s[1])};
  const tags=document.createElement('div');tags.id='twinTags';
  tags.innerHTML='<small>'+L('示例：','Examples: ')+'</small>'+presets.map((p,i)=>'<button type="button" data-twin-tag="'+i+'">'+(en()?p[1]:p[0])+'</button>').join('');
  sp.append(b,tags);
- tags.querySelectorAll('[data-twin-tag]').forEach(btn=>btn.onclick=()=>{sp.hidden=true;sBtn.setAttribute('aria-expanded','false');const p=presets[+btn.dataset.twinTag];overview(p[2],p[3])});
+ tags.querySelectorAll('[data-twin-tag]').forEach(btn=>btn.onclick=()=>{sp.hidden=true;const sb=$('frSearchBtn');if(sb)sb.setAttribute('aria-expanded','false');const p=presets[+btn.dataset.twinTag];overview(p[2],p[3])});
  const inp=$('frInput');
  if(inp)inp.addEventListener('input',()=>{tags.style.display=inp.value.trim()?'none':'flex'});
 },1000);
