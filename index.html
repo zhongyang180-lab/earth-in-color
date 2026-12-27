@@ -1525,6 +1525,7 @@ header{z-index:40}
 #gemWorld #iChips button[aria-pressed=true]{border-color:#fffad6;color:#fff6dc;background:#2a2113aa}
 #iRead{min-height:2.6em;line-height:1.55;max-width:680px;margin:0 auto}
 #iDelta{font-size:13px;color:#ffdfac;margin-top:.5vh;line-height:1.55}
+#iDelta .fpPart{white-space:nowrap}
 #iDelta small{display:block;color:#a9bfc9;font-size:11px}
 #iActions{flex-wrap:wrap}
 @media(max-width:750px){
@@ -1925,7 +1926,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.28-62</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.28-63</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M10 3h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17h-6z" style="fill:currentColor;stroke:none"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -4671,8 +4672,8 @@ function fpDelta(){
  const pp=j=>((src[1].a[j]-src[0].a[j])/2.5)
  const signed=v=>(v>0?'+':'')+v.toFixed(1)
  const parts=[]
- if(pp(up)>=0.05)parts.push(soilNames[up]+' '+signed(pp(up))+L(' 个百分点（涨得最多）',' pp (largest rise)'))
- if(pp(down)<=-0.05)parts.push(soilNames[down]+' '+signed(pp(down))+L(' 个百分点（跌得最多）',' pp (largest fall)'))
+ if(pp(up)>=0.05)parts.push('<span class="fpPart">'+soilNames[up]+' '+signed(pp(up))+L(' 个百分点（涨得最多）',' pp (largest rise)')+'</span>')
+ if(pp(down)<=-0.05)parts.push('<span class="fpPart">'+soilNames[down]+' '+signed(pp(down))+L(' 个百分点（跌得最多）',' pp (largest fall)')+'</span>')
  if(!parts.length)return L('揭开表土后，八组占比基本不变（各组差异均小于 0.1 个百分点）。','Below the topsoil, all eight groups are essentially unchanged (each differs by less than 0.1 pp).')
   +'<small>'+L('底土减表土，八组黏粒估算。','Subsoil minus topsoil, eight clay groups.')+'</small>'
  return L('揭开表土后：','Below the topsoil: ')+parts.join('　·　')
