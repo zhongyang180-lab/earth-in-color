@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.__build="2026.12.27-19";window.__earlyAssets={};for(const u of['assets/hue2p.webp','assets/gemReliefP.bin','assets/top2p.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
+<script>window.__build="2026.12.27-20";window.__earlyAssets={};for(const u of['assets/hue2p.webp','assets/gemReliefP.bin','assets/top2p.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
 <style>
@@ -1844,7 +1844,7 @@ html[lang="en"] .mapbuttons #frSearchBtn{width:122px;min-width:122px}
 #twinTags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
 #twinTags button{border:1px solid #e9d49a66;background:#102431c9;color:#f9d496;border-radius:16px;padding:3px 12px;cursor:pointer;font:600 12px var(--sans)}
 /* playstack 2026-12-24: result card replaces left info card, no stacking */
-body.play-open #gemWorld :is(#gStudy,#gDeepen,#gModeKey,#mStart,#gThemeFold){display:none!important}
+body.play-open #gemWorld :is(#gStudy,#gDeepen,#gModeKey,#mStart,#gThemeFold,#gIntroTitle,#gLead){display:none!important}
 .playBtns button{height:36px;box-sizing:border-box;display:inline-flex;align-items:center}
 @media(max-width:750px){
  body.play-open #gemWorld :is(#gIntroTitle,#gLead){display:none!important}
@@ -1923,7 +1923,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-19</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-20</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H2V17H8M12 3H18V17H12M10 1V19M12 8 17 3M12 12 17 7M12 16 17 11"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -2837,7 +2837,7 @@ function fly(lon,lat,newZ){
 }
 
 
-let ch=!(new URLSearchParams(location.search).get('lang')==='en'||location.hash==='#en'||location.hash.startsWith('#en-'));const tr=(english,zh)=>ch?zh:english;
+let ch=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='en'||location.hash==='#en'||location.hash.startsWith('#en-'))return false;if(q==='zh')return true;try{return localStorage.getItem('eic-lang')!=='en'}catch(e){return true}})();const tr=(english,zh)=>ch?zh:english;
 const soilCN=soilNames.slice(),emCN=emitNames.slice(),soilEN=['Kaolinite','Smectite','Vermiculite','Illite + mica','Chlorite','Quartz','Gibbsite','Iron oxides'],emEN=['Calcite','Chlorite','Dolomite','Goethite','Gypsum','Hematite','Illite + muscovite','Kaolinite','Montmorillonite','Vermiculite'];
 const destinations=[
  ['Sahel','萨赫勒',-4,16,5.65,'Follow the red grains south into bands of green. Turn the light across the folds.','从北边的赤褐碎粒向南看，青绿色的片层在金色细线间起伏。'],
@@ -2925,7 +2925,7 @@ function setupDabs(){
  }
 }
 function translatePage(){
- document.documentElement.lang=ch?'zh-CN':'en';
+ document.documentElement.lang=ch?'zh-CN':'en';try{localStorage.setItem('eic-lang',ch?'zh':'en')}catch(e){}
  document.title=tr('Earth in Color · Seeing Earth Through Its Minerals','大地有色 · 从矿物组成重新看地球');
  document.querySelector('h1').textContent=tr('Earth in Color','大地有色');
  document.querySelector('header .en').textContent=tr('A GLOBAL MINERAL ATLAS','从矿物组成重新看地球');
@@ -8191,7 +8191,7 @@ function topOf(c,n){return c.map((p,j)=>({j,p})).sort((a,b)=>b.p-a.p).slice(0,n|
 const trad=['瓷土白','暖褐泥','金褐片','绢云灰','青灰石绿','浅砂黄','砖红铝土','赭土红'];
 const tradEn=['porcelain white','warm brown mud','golden-brown flakes','sericite grey','blue-grey stone green','pale sand yellow','brick-red bauxite','ochre red'];
 function placeName(lo,la){const n=nearest(lo,la);if(!n)return coord(lo,la,1);return en()?(n.name+(n.country?', '+n.country:'')):(n.zhName?(n.zhName+(n.zhCountry?'，'+n.zhCountry:'')):n.zhCountry)}
-function bars(c){return c.map((p,j)=>'<div class="playBar"><span>'+soilNames[j]+'</span><i><b style="width:'+Math.min(100,p*2)+'%;background:'+soilColors[j]+'"></b></i><em>'+p.toFixed(1)+'%</em></div>').join('')}
+function bars(c){const rest=Math.max(0,100-c.reduce((a,b)=>a+b,0));return c.map((p,j)=>'<div class="playBar"><span>'+soilNames[j]+'</span><i><b style="width:'+Math.min(100,p*2)+'%;background:'+soilColors[j]+'"></b></i><em>'+p.toFixed(1)+'%</em></div>').join('')+'<div class="playBar"><span>'+L('未列组分','Unlisted')+'</span><i><b style="width:'+Math.min(100,rest*2)+'%;background:#535e6f"></b></i><em>'+rest.toFixed(1)+'%</em></div>'}
 function interpret(c){
  const s=j=>c[j];
  if(s(0)+s(6)+s(7)>=45)return L('高岭石、三水铝石与铁氧化物占优——一般对应湿热强风化：雨水带走易溶成分，留下耐风化的残余矿物。','Kaolinite, gibbsite and iron oxides lead — typically intense humid weathering, where rain removes soluble parts and leaves resistant residues.');
@@ -8217,8 +8217,9 @@ function drawArc(a,b){
  }catch(e){}
 }
 /* ---------- geological twin ---------- */
-let twinBusy=false,twinData=null;
+let twinBusy=false,twinData=null,panelState=null;
 function overview(lo,la){
+ panelState={type:'overview',lo,la};
  const c0=comp(kOf(lo,la));
  if(window.__frGo)window.__frGo(lo,la);
  if(!c0&&(overview._t=(overview._t||0)+1)<=4){show('<h3>'+L('寻找土壤类比地','Mineral Twin')+'</h3><p>'+L('矿物数据加载中，稍候自动继续…','Mineral data loading; this will continue automatically…')+'</p>');setTimeout(()=>overview(lo,la),1500);return}
@@ -8253,14 +8254,14 @@ async function searchTwin(lo,la,c0){
  const top=[];
  for(const c of cands){if(top.every(t=>hav(t.lo,t.la,c.lo,c.la)>500))top.push(c);if(top.length>=3)break}
  if(!top.length){show('<h3>'+L('没找到','No match')+'</h3><p>'+L('2000 km 外没有可比格网，试试搜内陆城市。','No comparable cell beyond 2000 km — try an inland city.')+'</p>');return}
- twinData={lo,la,c0,top,rank:0,valid};
+ twinData={lo,la,c0,top,rank:0,valid};panelState={type:'twin'};
  renderTwin(true);
 }
 function renderTwin(fly){
  const{lo,la,c0,top,rank,valid}=twinData,b=top[rank],sim=b.sim*100;
  show('<h3>'+L('土壤类比地','Mineral Twin')+(rank?' · '+L('第','No.')+(rank+1)+L('名',''):'')+'</h3>'
   +'<div class="playTwin"><div><h4>'+placeName(lo,la)+'</h4><p>'+coord(lo,la,1)+'</p></div>'
-  +'<div class="playSim"><b>'+sim.toFixed(2)+'%</b><small>'+L('余弦相似度','cosine similarity')+'</small></div>'
+  +'<div class="playSim"><b>'+(sim>=99.95?'≈100':sim.toFixed(1))+'%</b><small>'+L('余弦相似度','cosine similarity')+'</small></div>'
   +'<div><h4>'+placeName(b.lo,b.la)+'</h4><p>'+coord(b.lo,b.la,1)+'<br>'+L('相距约','about')+' '+Math.round(hav(lo,la,b.lo,b.la)).toLocaleString()+' km</p></div></div>'
   +'<div class="playBars"><div>'+bars(c0)+'</div><div>'+bars(b.c)+'</div></div>'
   +'<p>'+interpret(c0)+'</p>'
@@ -8275,6 +8276,7 @@ function renderTwin(fly){
  $('twinBack').onclick=()=>{clearArc();if(window.__frGo)window.__frGo(lo,la)};
  $('twinSave').onclick=saveTwinCard;
 }
+new MutationObserver(()=>{if(panel.hidden||!panelState)return;if(panelState.type==='twin'&&twinData)renderTwin(false);else if(panelState.type==='overview')overview(panelState.lo,panelState.la)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 function saveTwinCard(){
  if(!twinData)return;const{lo,la,c0,top,rank}=twinData,b=top[rank],sim=b.sim*100;
  const cv=document.createElement('canvas');cv.width=1400;cv.height=900;const g=cv.getContext('2d');
@@ -8283,7 +8285,7 @@ function saveTwinCard(){
  g.fillText(L('土壤类比卡片','Mineral Twin Card'),700,105);
  g.font='32px sans-serif';
  g.fillText(placeName(lo,la)+'  ↔  '+placeName(b.lo,b.la),700,175);
- g.font='700 92px serif';g.fillStyle='#f3cd8a';g.fillText(sim.toFixed(2)+'%',700,300);
+ g.font='700 92px serif';g.fillStyle='#f3cd8a';g.fillText((sim>=99.95?'≈100':sim.toFixed(1))+'%',700,300);
  g.font='26px sans-serif';g.fillStyle='#f3e9d2';g.fillText(L('表土八组余弦相似度 · 相距约 ','cosine similarity · about ')+Math.round(hav(lo,la,b.lo,b.la)).toLocaleString()+' km',700,350);
  const drawBars=(c,x)=>{c.forEach((p,j)=>{const y=410+j*46;
    g.textAlign='left';g.font='24px sans-serif';g.fillStyle='#f3e9d2';g.fillText(soilNames[j],x,y);
