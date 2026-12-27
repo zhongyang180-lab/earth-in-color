@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.__build="2026.12.25-17";window.__earlyAssets={};for(const u of['assets/hue2.webp','assets/gemRelief.bin','assets/top2.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
+<script>window.__build="2026.12.27-19";window.__earlyAssets={};for(const u of['assets/hue2p.webp','assets/gemReliefP.bin','assets/top2p.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
 <style>
@@ -21,7 +21,7 @@ nav button[aria-pressed=true]:before{content:"";position:absolute;bottom:-1px;le
 .menu{gap:clamp(12px,1.6vw,30px)}
 .action{gap:6px;font-weight:500;font-size:14px;white-space:nowrap;padding:7px 0}.action svg,.btn svg,.petal svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
 #paint{color:var(--red)}#paint[aria-pressed=true]{border-bottom:1px solid}
-main{min-height:0;position:relative;width:100%;overscroll-behavior:none}#land{display:block;touch-action:none;user-select:none;width:100%;height:100%;cursor:crosshair;will-change:transform}body.interacting *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}#land.zoom{cursor:grab}#land.moving{cursor:grabbing}#land.drawing{cursor:none}
+main{min-height:0;position:relative;width:100%;overscroll-behavior:none}#land{display:block;touch-action:none;user-select:none;width:100%;height:100%;cursor:crosshair;will-change:transform}body.interacting *,body.perf-low *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}#land.zoom{cursor:grab}#land.moving{cursor:grabbing}#land.drawing{cursor:none}
 #wait{position:absolute;inset:47% 0 auto;text-align:center;letter-spacing:.15em;color:#83582b}
 .loadTrack{width:min(280px,64vw);height:2px;margin:16px auto 10px;background:rgba(131,88,43,.22);border-radius:2px;overflow:hidden}.loadFill{display:block;height:100%;width:0;background:linear-gradient(90deg,#b07a3f,#e0aa62);transition:width .25s ease}.loadPct{font:500 13px/1.4 Georgia,serif;letter-spacing:.18em;color:#97713f}
 .mapbuttons{position:absolute;right:3.15vw;bottom:3%;display:flex;gap:5px;flex-direction:column;z-index:30}#mineToggle{width:auto;height:34px;border-radius:17px;padding:0 10px;gap:4px;font-weight:600;white-space:nowrap}#mineToggle[aria-pressed=false]{opacity:.55}
@@ -1923,7 +1923,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.25-17</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-19</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H2V17H8M12 3H18V17H12M10 1V19M12 8 17 3M12 12 17 7M12 16 17 11"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -2256,8 +2256,15 @@ const sleepMs=ms=>new Promise(r=>setTimeout(r,ms));
 // verified, each attempt has a generous timeout, backoff grows with jitter,
 // and later attempts bypass the HTTP cache in case a cached copy is corrupt.
 // Real download progress for the first-screen assets (bytes received / total).
-const LOAD_SIZES={'hue2.webp':2612884,'top2.webp':468132,'gemRelief.bin':1809554,'lands.bin':49763};
-const LOAD_TOTAL=2612884+468132+1809554+49763,loadGot={};
+// Adaptive performance (Build-19): touch/tablet GPUs choke on full-DPR
+// rendering (dpi up to 3, 16Mpx budget, heavy fragment shader + many
+// backdrop-blur panels). Coarse-pointer devices start at dpi<=1.5 / 8Mpx;
+// a frame-time monitor then steps render scale down if frames stay slow
+// (and back up if there is headroom). Desktop fine-pointer is untouched.
+window.__coarsePointer=matchMedia('(pointer:coarse)').matches;
+window.__perfScale=1;
+const LOAD_SIZES={'hue2p.webp':101018,'top2p.webp':47222,'gemReliefP.bin':146881,'lands.bin':49763};
+const LOAD_TOTAL=101018+47222+146881+49763,loadGot={};
 const DATA_SIZES={'soils.bin':4601831,'lustre.bin':1546395,'spectra.bin':78299};
 const DATA_TOTAL=Object.values(DATA_SIZES).reduce((a,b)=>a+b,0),dataGot={};let dataDone=false;
 function renderDataPill(){
@@ -2338,6 +2345,36 @@ async function raster(id){
   }catch(e){err=e;await sleepMs(800*(i+1))}
  }
  throw err
+}
+// Progressive first paint (Build-18): quarter-size preview assets (~0.34MB
+// total vs ~4.9MB) spread the globe first; full-resolution assets download
+// in the background and replace the previews in place. Final clarity is
+// identical to before -- previews are only ever a temporary stand-in.
+async function rasterPreview(id){
+ const b=await fetchBlob('assets/'+id+'2p.webp',3,false);
+ let img;
+ try{img=await createImageBitmap(b)}catch(e){
+  img=new Image();img.src=URL.createObjectURL(b);
+  try{await img.decode()}finally{setTimeout(()=>URL.revokeObjectURL(img.src),60000)}
+ }
+ const c=surface(ww,hh),g=c.getContext('2d');
+ g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+ g.drawImage(img,0,0,ww,hh);c.__preview=true;return c
+}
+async function reliefPreview(){
+ const b=await fetchBlob('assets/gemReliefP.bin',3,false);
+ const small=new Uint8Array(await new Response(b.stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+ if(small.length!==768*384)throw Error('relief preview length '+small.length);
+ const out=new Uint8Array(3072*1536);
+ for(let y=0;y<1536;y++){
+  const sy=Math.min(383,(y+.5)/4-.5),y0=Math.max(0,Math.floor(sy)),y1=Math.min(383,y0+1),fy=Math.max(0,Math.min(1,sy-y0));
+  for(let x=0;x<3072;x++){
+   const sx=((x+.5)/4-.5+768)%768,x0=Math.floor(sx),x1=(x0+1)%768,fx=sx-x0;
+   const a=small[y0*768+x0],bb=small[y0*768+x1],cc=small[y1*768+x0],d=small[y1*768+x1];
+   out[y*3072+x]=Math.round((a*(1-fx)+bb*fx)*(1-fy)+(cc*(1-fx)+d*fx)*fy)
+  }
+ }
+ return out
 }
 // Limit parallel downloads: 6+ large files at once over HTTP/1.1 invites resets.
 async function loadPool(tasks,limit=3){
@@ -2465,9 +2502,18 @@ function litLayers(){if(j>=0)return palette();return [...palette(),lithicLight(m
 async function start(round=0){
  try{
   translatePage();
-  // Stage A (~4.9MB): enough to show the globe. Stage B (soils/lustre/spectra
-  // ~6.2MB) loads in the background and upgrades data textures when it lands.
-  const loaded=await loadPool([()=>raster('hue'),()=>unpack('gemRelief'),()=>raster('top'),()=>unpack('lands')],4);
+  // Stage A preview (~0.34MB): enough to show the globe at once, even on a
+  // slow cross-border link. Full-resolution paint/relief (~4.9MB) and Stage B
+  // mineral data (~6.2MB) then load in the background and replace/upgrade
+  // in place. If previews fail for any reason, fall back to full-res Stage A.
+  let loaded,previewStage=true;
+  try{
+   loaded=await loadPool([()=>rasterPreview('hue'),()=>reliefPreview(),()=>rasterPreview('top'),()=>unpack('lands')],4);
+  }catch(e){
+   console.error('preview stage failed, full-res fallback',e);previewStage=false;
+   loaded=await loadPool([()=>raster('hue'),()=>unpack('gemRelief'),()=>raster('top'),()=>unpack('lands')],4);
+  }
+  window.__previewStage=previewStage;
   window.__gemRelief=loaded[1];
   soil=new Uint8Array(9*nland);gleam=new Uint8Array(4*nland);em=new Uint8Array(220*720*11);landmask=loaded[3];
   images=[loaded[0],loaded[2],loaded[0],loaded[0]];deep=new Uint8Array(9*nland);
@@ -2477,6 +2523,16 @@ async function start(round=0){
   if(indexPrefix[hh-1]+landmask.slice(-512).reduce((a,b)=>a+bits[b],0)!==nland)throw Error('数据长度不匹配');
   loadDone=true;renderLoadProgress();ready=true;body.classList.add('ready');
   renderDataPill();
+  if(previewStage){
+   loadPool([()=>raster('hue'),()=>unpack('gemRelief'),()=>raster('top')],2).then(([h,rel,t])=>{
+    images[0]=h;images[1]=t;
+    if(images[2]&&images[2].__preview)images[2]=h;
+    if(images[3]&&images[3].__preview)images[3]=t;
+    if(rel.length===3072*1536&&window.__gemRelief)window.__gemRelief.set(rel);
+    window.__previewStage=false;window.__hiResReady=true;compKey='';queue();
+    try{GemAtlas.refreshPaint()}catch(e){console.error(e)}
+   }).catch(e=>console.error('hi-res upgrade failed, preview kept',e));
+  }
   loadPool([()=>unpack('soils'),()=>unpack('lustre'),()=>unpack('spectra')],3).then(([so,lu,sp])=>{
    if(so.length!==9*nland||lu.length!==4*nland||sp.length!==220*720*11)throw Error('数据长度不匹配');
    soil=so;gleam=lu;em=sp;window.__dataReady=true;dataDone=true;renderDataPill();initPerfWorker();
@@ -2563,7 +2619,7 @@ function camera(){
  X=W/2-K*mx;Y=H/2-K*my
 }
 function resize(){
- const b=cv.getBoundingClientRect();W=b.width;H=b.height;ratio=Math.max(1,Math.min(2.5,window.devicePixelRatio||1,Math.sqrt(16000000/Math.max(1,W*H))));
+ const b=cv.getBoundingClientRect();W=b.width;H=b.height;ratio=Math.max(1,Math.min(window.__coarsePointer?1.5:2.5,window.devicePixelRatio||1,Math.sqrt((window.__coarsePointer?8000000:16000000)/Math.max(1,W*H)))*window.__perfScale);
  cv.width=Math.round(W*ratio);cv.height=Math.round(H*ratio);camera();queue();if(tracing){cachedRoute=null;renderStrip()}
 }
 function queue(){if(!queued){queued=true;requestAnimationFrame(redraw)}}
@@ -6776,6 +6832,15 @@ function refreshDiffs(){
  if(tool===4)worldPanel()
  report();drawSoon()
 }
+function refreshPaint(){
+ // Full-resolution paint/relief replaced the first-paint previews: re-upload
+ // GPU textures 0/1/2 from the current images/reliefData. No-op before init
+ // (init packs whatever is current at that point).
+ if(!gl||!packTex)return;
+ gl.useProgram(program);
+ packTex(0,'paint',images[0]);packTex(1,'coating',images[1]);packTex(2,'elev',reliefData,1);
+ drawSoon()
+}
 function refreshData(){
  // Stage-B data arrived after first paint: rebuild marks/composition/tiles.
  if(!gl||!packTex||!rawTex)return;
@@ -6817,7 +6882,7 @@ function refreshData(){
 const resizeGem=()=>{
  if(sc)sc.cached=null
  if(root.hidden)return
- w=innerWidth;h=innerHeight;dpi=Math.max(1,Math.min(devicePixelRatio||1,3,Math.sqrt(16000000/(w*h))))
+ w=innerWidth;h=innerHeight;dpi=Math.max(1,Math.min(devicePixelRatio||1,window.__coarsePointer?1.5:3,Math.sqrt((window.__coarsePointer?8000000:16000000)/(w*h)))*window.__perfScale)
  narrow=w<=780||w/h<=10/11
  for(let c of [sky,screen,marks]){
   c.width=Math.round(w*dpi);c.height=Math.round(h*dpi)
@@ -6983,8 +7048,27 @@ function render(){
  if(!tool&&root.dataset.tiles!==String(modeTiles&&z>3.7)){root.dataset.tiles=String(modeTiles&&z>3.7);setTxt('gModeKey',modeTiles&&z>3.7?L('点晶体读数　·　上表土，下底土','Select a tile · Top above, sub below'):L('岩彩合绘　·　放大进入地形','Composite · Zoom into terrain'))}
  marker()
 }
+let perfFrames=0,perfSlow=0,perfFast=0,perfCooldown=0;
+function perfWatch(now,dtRaw){
+ if(now<perfCooldown||dtRaw<=0||dtRaw>250)return;
+ perfFrames++;
+ if(dtRaw>26)perfSlow++;else if(dtRaw<13)perfFast++;
+ if(perfFrames<50)return;
+ const slowRatio=perfSlow/perfFrames,fastRatio=perfFast/perfFrames;
+ perfFrames=0;perfSlow=0;perfFast=0;
+ if(slowRatio>.55&&window.__perfScale>.62){
+  window.__perfScale=Math.max(.62,window.__perfScale*.82);
+  document.body.classList.add('perf-low');perfCooldown=now+2500;
+  resizeGem();if(typeof resize==='function')resize();
+ }else if(fastRatio>.9&&window.__perfScale<1){
+  window.__perfScale=Math.min(1,window.__perfScale*1.12);
+  if(window.__perfScale>=.99)document.body.classList.remove('perf-low');
+  perfCooldown=now+4000;resizeGem();if(typeof resize==='function')resize();
+ }
+}
 function frame(now){
  ticket=0;if(root.hidden||!initialized)return
+ perfWatch(now,now-last);
  let dt=cl((now-last)/1000,0,.1);last=now
  flyFrame(now,dt);scFrame(now,dt)
  if(move){
@@ -7458,7 +7542,7 @@ async function init(){
   body.dataset.gem='ready';document.fonts.ready.then(()=>{report();drawSoon()});drawSoon()
  }catch(err){console.error(err);fail()}
 }
-return {init,fail,drawSoon,refreshDiffs,refreshData,viewPos:ll=>viewPos(ll),globeTool:()=>tool,globeHidden:()=>root.hidden}
+return {init,fail,drawSoon,refreshDiffs,refreshData,refreshPaint,viewPos:ll=>viewPos(ll),globeTool:()=>tool,globeHidden:()=>root.hidden}
 })()
 
 new ResizeObserver(resize).observe(document.querySelector('main'));start().then(()=>{if(ready)GemAtlas.init();else GemAtlas.fail()});
