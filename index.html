@@ -1923,7 +1923,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-32</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-33</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M10 3h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17h-6z" style="fill:currentColor;stroke:none"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -4499,7 +4499,7 @@ const presets=[
 const pigments=['#ff6933','#cd276d','#508aff','#ffb839','#09b47a','#25d7eb','#ffe7aa','#b52b15','#535e6f']
 const bins=new Uint32Array(256)
 const shadeName=i=>i<8?soilNames[i]:L('未列组分','Unlisted')
-const fmt=v=>v/2.5===0?'0%':(v/2.5).toFixed(1)+'%'
+const fmt=v=>(v/2.5).toFixed(1)+'%'
 const hasPair=k=>k>=0&&soil[k+nland*8]&&deep[k+nland*8]
 function measure(k,arr){
  if(k<0||!arr[8*nland+k])return null
@@ -7137,7 +7137,7 @@ function help(data=false){
  let out=''
  if(data){
   const p=pickPigment(...proj(...spot))
-  out='<small>'+coord(...spot,1)+'</small><h2>'+sampleName3()+'</h2><p>'+L('八组矿物在土壤黏粒中的估算占比。','Estimated fractions of soil clay.')+'</p>'
+  out='<small>'+coord(...spot,1)+'</small><h2>'+sampleName3()+'</h2><p>'+L('八组矿物与未列组分在土壤黏粒中的估算占比。','Estimated fractions of soil clay: eight groups plus the unlisted remainder.')+'</p>'
   out+='<div class="gline"><strong>'+L('矿物','Mineral')+'</strong><span>'+L('表土','Topsoil')+'</span><span>'+L('底土','Subsoil')+'</span></div>'
   let val=(arr,i)=>k<0||!arr[8*nland+k]?'—':(arr[k+i*nland]/2.5).toFixed(1)+'%'
   for(let i=0;i<8;i++)out+='<div class="gline"><b><i style="--ore:'+pigments[i]+'"></i>'+soilNames[i]+'</b><span>'+val(soil,i)+'</span><span>'+val(deep,i)+'</span></div>'
@@ -8166,7 +8166,7 @@ function deepenUpdate(){
    const gc=$('gCoords'),want2=coord(spot[0],spot[1],1)+' · '+(en()?'nearest settlement ':'最近居民点 ')+Math.round(n.km)+' km';
    if(gc&&gc.textContent!==want2)gc.textContent=want2;}}
 }
-window.__deepenUpdate=deepenUpdate;setInterval(()=>{searchWords();abWords();samplePlace();deepenUpdate()},900);new MutationObserver(()=>{searchWords();deepenUpdate()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+window.__deepenUpdate=deepenUpdate;setInterval(()=>{searchWords();abWords();samplePlace();deepenUpdate()},900);const _coordEl=$('coord');if(_coordEl)new MutationObserver(()=>{samplePlace();abWords()}).observe(_coordEl,{childList:true,characterData:true,subtree:true});new MutationObserver(()=>{searchWords();deepenUpdate()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 <script>
@@ -8322,7 +8322,7 @@ setInterval(()=>{
 const guess={on:false,round:0,score:0,target:null,awaiting:false};
 const gBtn=document.createElement('button');gBtn.id='guessSoilBtn';gBtn.type='button';
 function guessWords(){gBtn.textContent=L('由土寻源','Locate the soil')}
-guessWords();setInterval(guessWords,1500);
+guessWords();setInterval(guessWords,1500);new MutationObserver(()=>{twinWords();guessWords()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 (function place(){const m=$('mStart');if(m&&gBtn.parentNode!==m)m.append(gBtn)})();
 function randomTarget(){
  for(let i=0;i<400;i++){const lo=Math.random()*360-180,la=Math.asin(Math.random()*1.7-.85)*180/Math.PI;
