@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.__build="2026.12.27-48";window.__earlyAssets={};for(const u of['assets/hue2p.webp','assets/gemReliefP.bin','assets/top2p.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
+<script>window.__build="2026.12.27-49";window.__earlyAssets={};for(const u of['assets/hue2p.webp','assets/gemReliefP.bin','assets/top2p.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
 <style>
@@ -1925,7 +1925,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-48</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-49</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M10 3h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17h-6z" style="fill:currentColor;stroke:none"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -8106,7 +8106,7 @@ let abA=null,abB=null;
 const abBar=document.createElement('div');abBar.id='frABBar';
 abBar.innerHTML='<p id="frABStatus" role="status"></p><button id="frSetA" type="button"></button><button id="frCompare" type="button"></button>';
 const abPanel=document.createElement('div');abPanel.id='frAB';abPanel.hidden=true;
-if(sample)sample.append(abBar,abPanel);else document.body.append(abPanel);
+if(sample)sample.append(abPanel,abBar);else document.body.append(abPanel);
 const abMarkA=document.createElement('div');abMarkA.className='frABMark a';abMarkA.textContent='A';abMarkA.hidden=true;
 const abMarkB=document.createElement('div');abMarkB.className='frABMark b';abMarkB.textContent='B';abMarkB.hidden=true;
 document.body.append(abMarkA,abMarkB);
@@ -8143,7 +8143,7 @@ function abCol(title,lo,la){
 }
 function renderAB(ll,keepScroll){abB=ll.slice();const _st=sample?sample.scrollTop:0;
  abPanel.innerHTML='<button id="frABClose" type="button" aria-label="'+(en()?'Close comparison':'关闭对比')+'">×</button><h3>'+(en()?'A / B comparison':'A / B 两点对比')+'</h3><div class="frGrid">'+abCol('A',abA[0],abA[1])+abCol('B',abB[0],abB[1])+'</div>';
- abPanel.hidden=false;$('frABClose').onclick=()=>{abPanel.hidden=true;abMarks();if(sample)sample.scrollTo({top:0,behavior:'smooth'})};abMarks();if(sample){const _view=sample.clientHeight-104,_tgt=Math.max(0,abPanel.offsetTop+abPanel.offsetHeight-_view);sample.scrollTo({top:keepScroll?_st:_tgt,behavior:keepScroll?'auto':'smooth'})}}
+ abPanel.hidden=false;$('frABClose').onclick=()=>{abPanel.hidden=true;abMarks();if(sample)sample.scrollTo({top:0,behavior:'smooth'})};abMarks();if(sample){const _view=sample.clientHeight-16,_tgt=Math.max(0,abPanel.offsetTop+abPanel.offsetHeight-_view);sample.scrollTo({top:keepScroll?_st:_tgt,behavior:keepScroll?'auto':'smooth'})}}
 $('frSetA').onclick=()=>{const ll=curLL();if(!ll||!abHas(ll)||abSame(ll)){abWords();return}abA=ll.slice();abPanel.hidden=true;abB=null;abWords();abMarks()};
 $('frCompare').onclick=()=>{const ll=curLL();if(!ll||!abA||abSame(ll)||!abHas(ll)){abWords();return}renderAB(ll)};
 let abLang=null,lastCoordTxt=null;function samplePlace(){
@@ -8740,9 +8740,10 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
 <style id="fix29-card-ab">
 /* fix29 2026-12-27: A/B actions sticky in card; A/B marks above right toolbar */
 @media(min-width:751px){
- #sample{scroll-padding-bottom:104px}
+ #sample{scroll-padding-bottom:16px}
  #sample:has(#frAB:not([hidden])),#sample.right:has(#frAB:not([hidden])){max-height:calc(100dvh - 264px)!important}
- #sample #frAB{margin-bottom:110px;padding:10px 12px}
+ #sample:has(#frAB:not([hidden])) #frABBar{position:static}
+ #sample #frAB{margin-bottom:8px;padding:10px 12px}
  #frAB h3{margin-bottom:4px;font-size:14px}
  .frCol h4{margin-bottom:2px}.frCol h5{margin:5px 0 2px}.frCol p{font-size:11.5px;line-height:1.35}
  .frRow{padding:1px 0;font-size:12px;line-height:1.35}
