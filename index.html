@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.__build="2026.12.27-39";window.__earlyAssets={};for(const u of['assets/hue2p.webp','assets/gemReliefP.bin','assets/top2p.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
+<script>window.__build="2026.12.27-40";window.__earlyAssets={};for(const u of['assets/hue2p.webp','assets/gemReliefP.bin','assets/top2p.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
 <style>
@@ -1924,7 +1924,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-39</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-40</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M10 3h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17h-6z" style="fill:currentColor;stroke:none"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -2937,7 +2937,7 @@ function translatePage(){
  views.forEach((b,k)=>b.textContent=tr(['Composite','Topsoil','EMIT minerals'][k],['合绘','表土矿物','卫星矿物图'][k]));
  $('sSet').querySelector('h3').innerHTML=tr('Topsoil <small>5′ · Modelled clay composition</small>','表土矿物 <small>5′ · 黏粒组成估算</small>');
  $('eSet').querySelector('h3').innerHTML=tr('EMIT minerals <small>0.5° · Relative tones only</small>','卫星矿物图 <small>0.5° · 仅相对色阶</small>');
- for(let [id,en,zh] of [['turn','Turn the light by 45°','将光线旋转 45°'],['angle','Angle of the artistic light','艺术光效角度'],['read','How to read the map and sources','读图与数据来源'],['save','Save a print of the whole map','保存高清画幅'],['pure','Hide controls','净览'],['leave','Show controls','退出净览'],['hideSample','Close sample','收起色签'],['close','Close notes','关闭读图说明'],['plus','Zoom in','放大'],['minus','Zoom out','缩小'],['home','World view','回到世界'],['size','Brush size','笔径'],['strip','Sample position on transect','沿线取样位置'],['land','A world map of minerals. Zoom with the wheel or plus and minus keys. Select land to read.','世界矿物绘卷。按加减键缩放。点陆地解色。'],['routeSelect','Choose a transect','选择路线']]){label(id,tr(en,zh))}
+ for(let [id,en,zh] of [['turn','Turn the light by 45°','将光线旋转 45°'],['angle','Angle of the artistic light','艺术光效角度'],['read','How to read the map and sources','读图与数据来源'],['save','Save a print of the whole map','保存高清画幅'],['pure','Hide controls','净览'],['leave','Show controls','退出净览'],['hideSample','Close sample','收起色签'],['close','Close notes','关闭读图说明'],['plus','Zoom in','放大'],['minus','Zoom out','缩小'],['home','World view','回到世界'],['size','Brush size','笔径'],['strip','Sample position on transect','沿线取样位置'],['land','A world map of minerals. Zoom with the wheel or plus and minus keys. Select land to read.','世界矿物绘卷。按加减键缩放。点陆地解色。'],['routeSelect','Choose a transect','选择路线'],['iClose','Close fingerprint','关闭矿物指纹'],['redQuestClose','Close theme card','关闭主题卡'],['redCompareClose','Close comparison','关闭对照']]){label(id,tr(en,zh))}
  set('litTitle',tr('Turn light','转动光线'));
  $('light').setAttribute('aria-label',tr('Artistic lighting','艺术光效'));$('angle').title=tr('Drag to move highlights. Double click to reset.','拖动改变晶面反光，双击还原');
  $('land').removeAttribute('title');$('strip').removeAttribute('title');
@@ -8723,7 +8723,7 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
 <style id="fix29-card-ab">
 /* fix29 2026-12-27: A/B actions sticky in card; A/B marks above right toolbar */
 @media(min-width:751px){
- #sample #frABBar{position:sticky;bottom:-10px;z-index:2;background:#fbf4e5;padding:8px 0 10px;margin-top:10px}
+ #sample #frABBar{position:sticky;bottom:-10px;z-index:2;background:#fbf4e5;padding:8px 0 10px;margin-top:10px;border-top:1px solid #b98d4f66;box-shadow:0 -8px 14px -8px #071c2940}
  .frABMark{z-index:90!important}
 }
 </style>
