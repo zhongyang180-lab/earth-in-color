@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.__build="2026.12.27-42";window.__earlyAssets={};for(const u of['assets/hue2p.webp','assets/gemReliefP.bin','assets/top2p.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
+<script>window.__build="2026.12.27-43";window.__earlyAssets={};for(const u of['assets/hue2p.webp','assets/gemReliefP.bin','assets/top2p.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
 <style>
@@ -1843,6 +1843,7 @@ html[lang="en"] .mapbuttons #frSearchBtn{width:122px;min-width:122px}
 .playBar i b{display:block;height:100%;border-radius:4px}
 .playBar em{font-style:normal;text-align:right}
 #twinTags{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+#twinTags small{color:#d8c9a3;font-size:12px;flex:none}
 #twinTags button{border:1px solid #e9d49a66;background:#102431c9;color:#f9d496;border-radius:16px;padding:3px 12px;cursor:pointer;font:600 12px var(--sans)}
 /* playstack 2026-12-24: result card replaces left info card, no stacking */
 body.play-open #gemWorld :is(#gemIntro,#gStudy,#gDeepen,#gModeKey,#mStart,#gThemeFold,#gIntroTitle,#gLead,#scienceLine,#gRadius){display:none!important}
@@ -1924,7 +1925,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-42</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-43</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M10 3h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17h-6z" style="fill:currentColor;stroke:none"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -8377,6 +8378,17 @@ document.addEventListener('pointerup',e=>{
   const iv=setInterval(()=>{tries++;const s=window.__frSpot;
    if(!guess.awaiting){clearInterval(iv);return}
    if(s&&s.join(',')!==before){clearInterval(iv);reveal(s)}else if(tries>=10){clearInterval(iv);show('<p class="playNote">'+L('所选位置没有表土估算（海洋或缺测），不计分、不消耗本轮，请点有颜色的陆地重新判读。','No topsoil estimate there (ocean or gap) — no score, round not used. Select coloured land again.')+'</p>'+(guess.clueHtml||''));guess.awaiting=true}},350);
+},true);
+/* fix43: picking a new place on the map closes the analogue panel so the new sample card is not buried under it */
+document.addEventListener('pointerup',e=>{
+ if(panel.hidden||guess.on||!panelState||twinBusy||!downAt)return;
+ if(e.target.closest&&e.target.closest('#playPanel,#sample,#frSearch,button,input,select,a'))return;
+ if(Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>6)return;
+ const key=()=>{const m=(($('coord')||{}).textContent||'').match(/[0-9.]+°[NS][^0-9]*[0-9.]+°[EW]/);return (window.__frSpot?window.__frSpot.join(','):'')+'|'+(m?m[0]:'')};
+ const before=key();let tries=0;
+ const iv=setInterval(()=>{tries++;if(panel.hidden){clearInterval(iv);return}
+  if(key()!==before){clearInterval(iv);panel.hidden=true;document.body.classList.remove('play-open');clearArc();panelState=null}
+  else if(tries>=6)clearInterval(iv)},250);
 },true);
 function reveal(s){
  const gc0=(!window.__dataReady||!s)?null:comp(kOf(s[0],s[1])); // validate clicked coords directly, never stale __frK
