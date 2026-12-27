@@ -1926,7 +1926,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.28-65</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.28-66</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M10 3h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17h-6z" style="fill:currentColor;stroke:none"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -3659,7 +3659,7 @@ function depthLabels(){
  if(prof){const vals=i=>[top?soil[idx+i*nland]/2.5:null,low?deep[idx+i*nland]/2.5:null];
   const dom=arr=>{if(idx<0||!arr[8*nland+idx])return null;let k=0;for(let i=1;i<8;i++)if(arr[idx+i*nland]>arr[idx+k*nland])k=i;return k};
   const dt2=dom(soil),db2=dom(deep);
-  prof.innerHTML='<div class="profileCurrent" style="font-weight:700;margin-bottom:4px">'+tr('Current mineral · ','当前矿物 · ')+names[depthComponent]+'　'+tr('Topsoil ','表土 ')+fmt(a)+' / '+tr('Subsoil ','底土 ')+fmt(b)+(difference&&a!=null&&b!=null?'　Δ '+(delta>0?'+':'−')+Math.abs(delta).toFixed(1)+' pp':'')+'</div><div class="profileSchematic"><div style="background:'+(dt2==null?'#ddd':soilColors[dt2]+'55')+'">'+tr('Topsoil · 0–30 cm / A horizon','表土 · 0–30 cm / A 层')+'<br><b>'+(dt2==null?tr('No estimate','无估算'):soilNames[dt2])+'</b></div><div style="background:'+(db2==null?'#ddd':soilColors[db2]+'55')+'">'+tr('Subsoil · below 30 cm / B horizon','底土 · 30 cm 以下 / B 层')+'<br><b>'+(db2==null?tr('No estimate','无估算'):soilNames[db2])+'</b></div></div>'
+  prof.innerHTML='<div class="profileCurrent" style="font-weight:700;margin-bottom:4px">'+tr('Current mineral · ','当前矿物 · ')+'<span style="white-space:nowrap">'+names[depthComponent]+'</span>'+'　'+tr('Topsoil ','表土 ')+fmt(a)+' / '+tr('Subsoil ','底土 ')+fmt(b)+(difference&&a!=null&&b!=null?'　Δ '+(delta>0?'+':'−')+Math.abs(delta).toFixed(1)+' pp':'')+'</div><div class="profileSchematic"><div style="background:'+(dt2==null?'#ddd':soilColors[dt2]+'55')+'">'+tr('Topsoil · 0–30 cm / A horizon','表土 · 0–30 cm / A 层')+'<br><b>'+(dt2==null?tr('No estimate','无估算'):soilNames[dt2])+'</b></div><div style="background:'+(db2==null?'#ddd':soilColors[db2]+'55')+'">'+tr('Subsoil · below 30 cm / B horizon','底土 · 30 cm 以下 / B 层')+'<br><b>'+(db2==null?tr('No estimate','无估算'):soilNames[db2])+'</b></div></div>'
   +'<div class="profileBars">'+soilNames.map((n,i)=>{let [x,y]=vals(i);return '<div><span>'+n+'</span><i><b style="width:'+(x||0)+'%;background:'+soilColors[i]+'"></b><u style="width:'+(y||0)+'%;background:#173344"></u></i><em>'+(x==null?'—':x.toFixed(0))+' / '+(y==null?'—':y.toFixed(0))+'%</em></div>'}).join('')+'</div>'}
  $('horizon').setAttribute('aria-label',tr('Soil layers','土层对照'));
  $('land').setAttribute('aria-label',tr('Click on land to read the selected mineral in both soil layers','点陆地读取上下两层的黏粒矿物占比'));
@@ -8259,7 +8259,7 @@ function overview(lo,la){
  if(!c0){show('<h3>'+L('寻找土壤类比地','Mineral Twin')+'</h3><p>'+L('这里没有表土估算（海洋或缺测）。试试搜一座内陆城市，如北京、拉萨、杭州。','No topsoil estimate here (ocean or gap). Try an inland city such as Beijing, Lhasa or Hangzhou.')+'</p>');return}
  const t=topOf(c0,3);
  show('<h3>'+L('起点概览','Starting point')+'</h3><p class="playBig">'+placeName(lo,la)+'</p><p>'+coord(lo,la,1)+'</p>'
-  +t.map(d=>'<div class="playRow"><i style="--ore:'+soilColors[d.j]+'"></i><span>'+soilNames[d.j]+' · 「'+(en()?tradEn[d.j]:trad[d.j])+'」</span><em>'+d.p.toFixed(1)+'%</em></div>').join('')
+  +t.map(d=>'<div class="playRow"><i style="--ore:'+soilColors[d.j]+'"></i><span>'+soilNames[d.j]+' · '+(en()?'“'+tradEn[d.j]+'”':'「'+trad[d.j]+'」')+'</span><em>'+d.p.toFixed(1)+'%</em></div>').join('')
   +'<p class="playNote">'+L('表土八组黏粒估算前三。','Top three of eight topsoil clay estimates.')+'</p>'
   +'<div class="playBtns"><button id="twinGo" type="button">'+L('开始寻找类比地','Find analogue')+'</button></div>');
  $('twinGo').onclick=()=>searchTwin(lo,la,c0);
@@ -8774,7 +8774,7 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
 </style>
 <style id="fix60-twin-name-wrap">
 /* fix60 2026-12-28: analogue place names wrapped with last char alone (图利亚拉，马达加斯/加, Toliara, Madagasca/r) */
-.playTwin h4{font-size:12.5px;line-height:1.45;text-wrap:balance;overflow-wrap:normal;word-break:normal;hyphens:none}
+.profileCurrent{text-wrap:balance}#gemBook p{text-wrap:balance}.playTwin h4{font-size:12.5px;line-height:1.45;text-wrap:balance;overflow-wrap:normal;word-break:normal;hyphens:none}
 .playTwin>div{min-width:0}
 </style>
 </body></html>
