@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>window.__build="2026.12.27-22";window.__earlyAssets={};for(const u of['assets/hue2p.webp','assets/gemReliefP.bin','assets/top2p.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
+<script>window.__build="2026.12.27-23";window.__earlyAssets={};for(const u of['assets/hue2p.webp','assets/gemReliefP.bin','assets/top2p.webp','assets/lands.bin']){try{window.__earlyAssets[u]=fetch(u,{priority:'high'}).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()});window.__earlyAssets[u].catch(()=>{})}catch(e){}}</script>
 <title>大地有色</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32">
 <style>
@@ -1673,7 +1673,7 @@ footer{padding-bottom:calc(10px + var(--sab))}
 #frSearch input{width:100%;box-sizing:border-box;border-radius:10px;border:1px solid #e9d49a66;background:#0d2233;color:#fff4d4;padding:8px 10px;font:13px var(--sans)}
 #frResults{display:grid;gap:4px;margin-top:8px}
 #frResults button{text-align:left;border:0;border-radius:9px;padding:7px 9px;background:#ffffff14;color:#fff4d4;font:12.5px var(--sans);cursor:pointer}
-#frResults button:hover{background:#e7b978;color:#21190e}
+#frResults button:hover{background:#e7b978;color:#21190e} #frClose{flex:none;width:34px;height:34px;border-radius:10px;border:1px solid #e9d49a66;background:transparent;color:#fff4d4;font:17px/1 var(--sans);cursor:pointer;padding:0} #frClose:hover{background:#e7b978;color:#21190e}
 #frHover{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:210;pointer-events:none;background:#08151dd9;color:#fff4d4;border:1px solid #e9d49a44;border-radius:14px;padding:6px 12px;font:12px var(--sans);white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 #samplePlace{font-size:12px;opacity:.85;margin:2px 0 6px}
 #frABBar{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}#frABStatus{flex:1 0 100%;margin:0;font-size:11.5px;opacity:.85}
@@ -1923,8 +1923,8 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-22</span>
-<button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H2V17H8M12 3H18V17H12M10 1V19M12 8 17 3M12 12 17 7M12 16 17 11"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.27-23</span>
+<button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M10 3h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17h-6z" style="fill:currentColor;stroke:none"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
 </section></footer>
@@ -8050,16 +8050,16 @@ function domOf(arr,k){if(k<0||!arr[8*nland+k])return -1;let b=0;for(let j=1;j<8;
 /* --- search UI --- */
 const sBtn=document.createElement('button');sBtn.id='frSearchBtn';sBtn.type='button';
 const sPanel=document.createElement('div');sPanel.id='frSearch';sPanel.hidden=true;
-sPanel.innerHTML='<input id="frInput" type="search" autocomplete="off"><div id="frResults"></div>';
+sPanel.innerHTML='<div style="display:flex;gap:6px;align-items:center"><input id="frInput" type="search" autocomplete="off" style="flex:1;min-width:0"><button id="frClose" type="button" aria-label="关闭搜索">×</button></div><div id="frResults"></div>';sBtn.setAttribute('aria-expanded','false');sBtn.setAttribute('aria-controls','frSearch');
 document.body.append(sPanel);
 (function(){const side=document.getElementById('gSide'),mb=document.querySelector('.mapbuttons'),gw=document.getElementById('gemWorld');
 function place(){const inGlobe=gw&&!gw.hidden;const host=inGlobe?side:mb;if(host&&sBtn.parentNode!==host){if(inGlobe)host.prepend(sBtn);else host.prepend(sBtn)}}
 place();new MutationObserver(place).observe(gw,{attributes:true,attributeFilter:['hidden','class']});setInterval(place,1200)})();
-function searchWords(){const L=en()?'en':'zh';if(sBtn.dataset.lang!==L){sBtn.dataset.lang=L;sBtn.innerHTML='<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" style="flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.8 12.8 17 17"/></svg><span>'+(L==='en'?'Search place':'搜地名')+'</span>'}$('frInput').placeholder=en()?'Place name or lat, lon':'地名或纬度,经度'}
+function searchWords(){const L=en()?'en':'zh';if(sBtn.dataset.lang!==L){sBtn.dataset.lang=L;sBtn.innerHTML='<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" style="flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.8 12.8 17 17"/></svg><span>'+(L==='en'?'Search place':'搜地名')+'</span>'}$('frInput').placeholder=en()?'Place name or lat, lon':'地名或纬度,经度';const fc=$('frClose');if(fc){fc.setAttribute('aria-label',en()?'Close search':'关闭搜索');fc.title=en()?'Close search':'关闭搜索'}}
 searchWords();
-sBtn.onclick=()=>{sPanel.hidden=!sPanel.hidden;if(!sPanel.hidden){loadP();$('frInput').focus()}};
+function closeSearch(refocus){sPanel.hidden=true;sBtn.setAttribute('aria-expanded','false');if(refocus)sBtn.focus()} sBtn.onclick=()=>{if(sPanel.hidden){sPanel.hidden=false;sBtn.setAttribute('aria-expanded','true');loadP();$('frInput').focus()}else closeSearch(false)}; $('frClose').onclick=()=>closeSearch(true); sPanel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeSearch(true)}});
 function goPlace(lo,la){
- sPanel.hidden=true;
+ sPanel.hidden=true;sBtn.setAttribute('aria-expanded','false');
  const gw=$('gemWorld');
  if(gw&&!gw.hidden&&window.__frGo){window.__frGo(lo,la)}
  else{const [u,v]=proj(lo,la);zoom=4;mx=u;my=v;camera();queue();setTimeout(()=>{try{inspect(u,v)}catch(e){}},350)}
@@ -8303,16 +8303,18 @@ function twinWords(){twinBtn.textContent=L('寻找土壤类比地 →','Soil ana
 twinWords();setInterval(twinWords,1500);
 (function place(){const acts=$('gActs');if(acts&&twinBtn.parentNode!==acts)acts.append(twinBtn)})();
 twinBtn.onclick=()=>{if(window.__pauseSpin)window.__pauseSpin();const s=window.__frSpot;if(s)overview(s[0],s[1])};
-const presets=[[L('北京','Beijing'),116.4,39.9],[L('拉萨','Lhasa'),91.1,29.65],[L('杭州','Hangzhou'),120.15,30.25]];
+const presets=[['北京','Beijing',116.4,39.9],['拉萨','Lhasa',91.1,29.65],['杭州','Hangzhou',120.15,30.25]];
 setInterval(()=>{
- const sp=$('frSearch');if(!sp||$('twinSearchBtn'))return;
+ const sp=$('frSearch');if(!sp)return;
+ const eb=$('twinSearchBtn');
+ if(eb){eb.textContent=L('寻找土壤类比地','Find a soil analogue');const tg=$('twinTags');if(tg){const sm=tg.querySelector('small');if(sm)sm.textContent=L('示例：','Examples: ');tg.querySelectorAll('[data-twin-tag]').forEach(btn=>{const pr=presets[+btn.dataset.twinTag];btn.textContent=en()?pr[1]:pr[0]})}return}
  const b=document.createElement('button');b.id='twinSearchBtn';b.type='button';b.className='playPill';
  b.textContent=L('寻找土壤类比地','Find a soil analogue');
- b.onclick=()=>{sp.hidden=true;const s=window.__frSpot;if(s)overview(s[0],s[1])};
+ b.onclick=()=>{sp.hidden=true;sBtn.setAttribute('aria-expanded','false');const s=window.__frSpot;if(s)overview(s[0],s[1])};
  const tags=document.createElement('div');tags.id='twinTags';
- tags.innerHTML='<small>'+L('示例：','Examples: ')+'</small>'+presets.map((p,i)=>'<button type="button" data-twin-tag="'+i+'">'+p[0]+'</button>').join('');
+ tags.innerHTML='<small>'+L('示例：','Examples: ')+'</small>'+presets.map((p,i)=>'<button type="button" data-twin-tag="'+i+'">'+(en()?p[1]:p[0])+'</button>').join('');
  sp.append(b,tags);
- tags.querySelectorAll('[data-twin-tag]').forEach(btn=>btn.onclick=()=>{sp.hidden=true;const p=presets[+btn.dataset.twinTag];overview(p[1],p[2])});
+ tags.querySelectorAll('[data-twin-tag]').forEach(btn=>btn.onclick=()=>{sp.hidden=true;sBtn.setAttribute('aria-expanded','false');const p=presets[+btn.dataset.twinTag];overview(p[2],p[3])});
  const inp=$('frInput');
  if(inp)inp.addEventListener('input',()=>{tags.style.display=inp.value.trim()?'none':'flex'});
 },1000);
