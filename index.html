@@ -1277,7 +1277,7 @@ header[inert],footer[inert]{opacity:.58;pointer-events:none}body:has(main[aria-b
 #redCompare{position:absolute;left:50%;transform:translateX(-50%);bottom:19%;z-index:36;width:min(680px,94vw);max-height:62%;overflow:auto;background:#fbf4e5f7;border:1px solid #ad8d56;box-shadow:0 10px 44px #071c294d;padding:16px 20px 14px}
 #redCompare[hidden]{display:none}
 #redCompare h3{font:600 18px var(--ser);color:#173344;margin:0 28px 4px 0}
-#redCompare .rcQ{font-size:13px;color:#5c4a2e;line-height:1.6;margin:0 0 10px}
+#redCompare .rcQ{font-size:13px;color:#5c4a2e;line-height:1.6;margin:0 0 10px;text-wrap:balance}
 #redCompare .rcGrid{display:grid;grid-template-columns:1fr 1fr;gap:0}
 #redCompare .rcCard{padding:2px 16px 2px 0}
 #redCompare .rcCard+.rcCard{border-left:1px solid var(--sep,#d8c9a3);padding:2px 0 2px 16px}
@@ -1518,7 +1518,7 @@ header{z-index:40}
 #gInspect.comparing #iStone,#gInspect.comparing #iStoneB{height:clamp(170px,34vh,520px)}
 #iMid{flex:0 0 118px;text-align:center;color:#ffe6b7;font-size:12.5px;line-height:1.55}
 #iMid b{display:block;font:italic 26px Georgia;color:#fff2cb}
-#iMid small{display:block;color:#a9bfc9;font-size:10.5px;line-height:1.45;margin-top:4px}
+#iMid small{display:block;color:#a9bfc9;font-size:10.5px;line-height:1.45;margin-top:4px;text-wrap:balance}
 #gemWorld #iChips{flex-wrap:wrap;margin:-.6vh auto 1vh;max-width:640px}
 #gemWorld #iChips button{width:auto;height:26px;display:flex;align-items:center;gap:5px;padding:0 7px;border:1px solid #fce8c933;border-radius:14px;color:#f3e2bb;font-size:11.5px;background:#08151d88}
 #gemWorld #iChips button:before{width:10px;height:10px;flex:0 0 auto}
@@ -1926,7 +1926,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.28-67</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.28-68</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M10 3h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17h-6z" style="fill:currentColor;stroke:none"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -8442,7 +8442,7 @@ window.__play3={overview,startGuess:()=>gBtn.click(),guess};
  .quantLegend{display:flex;align-items:center;gap:7px;margin-top:6px;font-size:11px;white-space:nowrap}
  .quantLegend kbd{flex:1;height:10px;min-width:90px}
  .legendNote{font-size:11px;line-height:1.45;margin-top:4px;opacity:.85}
- #scienceLine{margin-top:10px;font-size:12.5px;line-height:1.55;color:#e8dcc0;max-width:430px}
+ #scienceLine{margin-top:10px;font-size:12.5px;line-height:1.55;color:#e8dcc0;max-width:430px;text-wrap:balance}
  #blendNote{border-top:1px solid var(--sep);margin-top:8px;padding-top:7px;font-size:11.5px;line-height:1.55;color:#67583e}
  #projLine{font-size:11px;opacity:.8;margin-left:10px;white-space:nowrap}
  #reliefBadge{position:fixed;right:calc(3.15vw + 170px);top:76px;z-index:65;background:rgba(8,21,29,.88);color:#ffe4b2;border:1px solid #e7b97888;border-radius:999px;padding:6px 12px;font:600 12px var(--sans);pointer-events:none}
