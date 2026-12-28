@@ -1926,7 +1926,7 @@ body.cosmos #mineLegend{display:none!important}
  </div>
  <div id="proof" aria-live="polite"></div></section><button id="legendFold" type="button" aria-expanded="false">矿物图例 ▸</button><div class="choices"><section class="set" id="sSet"><h3>表土矿物 <small>5′</small></h3><div class="row" id="soilPal"></div></section>
 <section class="set" id="eSet"><h3>卫星矿物图 <small>EMIT · 0.5°</small></h3><div class="row" id="emPal"></div></section></div>
-<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.28-69</span>
+<div class="guide" aria-live="polite" id="guide"><span id="hintText"></span><span id="buildVer" style="opacity:.55;font-size:11px;margin-left:10px">Build 2026.12.28-70</span>
 <button id="themeHub"></button><button id="twoReds"><i></i><i></i><span>两种红，哪里不同？</span></button><button id="compare" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="1.5"/><path d="M10 3h6a1.5 1.5 0 0 1 1.5 1.5v11A1.5 1.5 0 0 1 16 17h-6z" style="fill:currentColor;stroke:none"/></svg><span>底色对照</span></button></div><section id="pathBar" hidden>
 <div id="pathTop"><div id="statusPath"><label for="routeSelect" id="rTitle"></label><select id="routeSelect"></select></div><span id="routeIntro"></span><div class="pathActions"><select id="curveMineral" aria-label="沿线图模式"></select><button id="change"></button><button id="drawPath" aria-pressed="false"></button><button id="fitPath"></button><button id="exitPath"></button></div></div>
 <div id="profile"><label id="sBand"></label><label id="mBand"></label><label id="kmBand"></label><canvas id="strip" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"></canvas></div><div id="readout"></div>
@@ -5209,7 +5209,7 @@ function makeGuess(i=0){
  site=j;spot=p.slice(0,2);stopGlide();pointCamera(...spot,1,650);report()
  const k=pxPicked,A=measure(k,soil),B=measure(k,deep)
  const ans=B.best===0?1:0
- showPage('<small>01　/　02　　'+L('看表土，猜底土','GUESS THE LEADER')+'</small><h2>'+sampleName3()+'</h2><p>'+L('表土中，高岭石以 ','Kaolinite leads the topsoil at ')+fmt(A.a[0])+L(' 占首位。底土中，它的占比',' . In the subsoil, its share ')+(A.a[0]<B.a[0]?L('升至 ','rises to '):L('降至 ','falls to '))+'<strong>'+fmt(B.a[0])+'</strong>'+L('。它还能排第一吗？',' . Does it still lead?')+'</p><div class="jQuiz"><button id="jY">'+L('依然第一','Still first')+'</button><button id="jN">'+L('被其他矿物超过','Overtaken')+'</button></div><section id="jSolution" aria-live="polite"></section>'.replace('01　/　02',i?'02　/　02':'01　/　02'))
+ showPage('<small>01　/　02　　'+L('看表土，猜底土','GUESS THE LEADER')+'</small><h2>'+sampleName3()+'</h2><p>'+L('表土中，高岭石以 ','Kaolinite leads the topsoil at ')+fmt(A.a[0])+L(' 占首位。底土中，它的占比','. In the subsoil, its share ')+(A.a[0]<B.a[0]?L('升至 ','rises to '):L('降至 ','falls to '))+'<strong>'+fmt(B.a[0])+'</strong>'+L('。它还能排第一吗？','. Does it still lead?')+'</p><div class="jQuiz"><button id="jY">'+L('依然第一','Still first')+'</button><button id="jN">'+L('被其他矿物超过','Overtaken')+'</button></div><section id="jSolution" aria-live="polite"></section>'.replace('01　/　02',i?'02　/　02':'01　/　02'))
  if(i)$('gPages').firstElementChild.textContent='02　/　02　　'+L('看表土，猜底土','GUESS THE LEADER')
  function answer(choice){
   root.classList.remove('guessing')
